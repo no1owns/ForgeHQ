@@ -89,3 +89,14 @@ CL-005 (live-site implementation), CL-012 (real imagery), CL-014 (missing compon
 
 ## Creative philosophy | 2026-12-08
 - ART-001 | Approved | Precision without perfection. “Beauty is not the absence of imperfection. It is the relationship between order and irregularity.” Owner endorsed the principle and Pi as a conceptual reference, not a literal motif. Celebrate organic geometry, human craft, material honesty, intentional imperfection and continuous evolution. Retain human judgment in AI-assisted work; welcome achievable hyperrealism and purposeful abstraction. Original logo remains unchanged. Specific visual treatments and public manifesto copy are not separately approved. Recorded by ChatGPT in BRAND.md v0.3.2.
+
+## Art direction approval | 2026-12-08
+Owner explicitly approved all seven proposed principles; no items deferred and no additional feedback. Extends ART-001.
+- ART-002 | Approved | Organic geometry: order and irregularity.
+- ART-003 | Approved | Material intelligence: tangible, authentic material qualities.
+- ART-004 | Approved | Human process: evidence of making, experimentation and iteration.
+- ART-005 | Approved | Arc, dot and line graphic vocabulary; separate from the unchanged original logo (LOGO-003).
+- ART-006 | Approved | Controlled variation using digitized handmade source elements; procedural generator remains a future proposal, not an implementation approval.
+- ART-007 | Approved | Grounded photography and achievable hyperrealism; authentic sources and truthful provenance; purposeful abstraction remains welcome.
+- ART-008 | Approved | Physically inspired motion: formation, rhythm, trace, momentum and stillness.
+Specific assets, pattern parameters, layouts, image licenses, animation specifications and application designs remain subject to review. No new logo work, website modification, merge or deployment authorized. Recorded in BRAND.md v0.3.3.
