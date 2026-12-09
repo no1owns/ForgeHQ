@@ -28,3 +28,11 @@
 - Outstanding owner decisions: CL-006 accent text on Stone (affects Stone-theme headlines and Ink-theme hero slab); CL-007 size rule; CL-008 stone-light and ink-raised; CL-009 mark refinement and cross-reading wording; CL-010 Plate default; CL-011 mobile nav; CL-015 mark choice and artwork source; CL-016 canonical token file; CL-017 migration of authority; wording updates CL-001 to CL-003.
 - Implementation dependencies: regenerate tokens.css from tokens.json; React 18 and Google Fonts; approved copy before any artifact update; real Plate imagery with confirmed public rights; mark decision before a final vector; separate approval before any website or deployment work.
 - Next: ChatGPT reviews the committed files from this branch. Owner approves or rejects CL entries. Claude then applies approved artifact changes and re-snapshots, working only from approved IDs.
+
+## 2026-12-08 | ChatGPT | owner-approved reconciliation v0.3
+- Base: brand/shared-definition @ c7a03b0; PR #27 remains draft.
+- Owner approved CL-001–004, CL-006–011, CL-013, CL-015–017 as detailed in DECISIONS.md (logo exploration only, no final selection). GitHub now authoritative; Claude artifact downstream; canonical token file brand/design-system/tokens.json.
+- Updated BRAND.md, DECISIONS.md, WORKFLOW.md, AGENTS.md, CLAUDE.md and design-system/SOURCE.md to reflect approvals. No component, token, logo or website implementation changes in this pass.
+- Next creative task: inspect existing mark and comparison sheet; explore dot compositions retaining hand-drawn character without cross reading. A/B/C names have no artwork; do not present them as existing designs.
+- Next implementation batch for Claude: reconcile approved copy, accessible accent semantics, raised surfaces, Plate contain/crop, accessible mobile menu, regenerate CSS and DTCG exports, standalone previews as needed; test and report against approved IDs. Update detailed guidelines to remove superseded rules; sync artifact from GitHub. 
+- Still open: final logo choice; real case-study imagery; photography/motion; missing components; export compatibility and browser tests; PR merge and live-site implementation require separate approval.
