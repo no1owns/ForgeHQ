@@ -12,3 +12,6 @@ Current mark and lockups: `../../design-system/assets/Logo/`. The traced mark is
 
 ## Review constraints (owner)
 Keep the hand-drawn feel; refine the dot cluster so it does not read as a religious cross (DECISIONS.md CL-009). Selection needs owner approval (BRAND.md: do not select automatically).
+
+## Trail v1 | 2026-12-08
+Owner selected A / Trail after new ChatGPT concept exploration; Spark and Orbit retired. The earlier comparison sheet is historical. Six `trail-v1-*.svg` candidates use the exact original arc contours and outlined wordmark from the committed SVGs, replacing 11 original dot contours with five scaled copies of the original center dot. Placement in original 366 × 340 coordinates (x,y,r): (120,170,6), (157,168,8), (201,166,10), (255,163,13), (333,159,17). Radius is horizontal half-width. Open [trail-v1-review.html](trail-v1-review.html) locally for both themes, sizes and lockups. Candidate only; final vector review pending. No production files replaced.
