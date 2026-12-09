@@ -1,6 +1,6 @@
 # The Forge HQ | Shared brand definition
-Version: 0.2.0 · Baseline: 2026-12-08 · Status: proposed GitHub adoption
-Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. Upon owner approval of this migration, this file governs shared brand decisions; until then Claude's existing artifact remains authoritative. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
+Version: 0.3.0 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
+Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. GitHub is the authoritative brand source per CL-017. Until PR #27 is merged, use brand/shared-definition; after an owner-approved merge use the approved main revision. This file and the decision log govern creative decisions; [detailed guidelines](brand/design-system/README.md) and [canonical tokens](brand/design-system/tokens.json) provide implementation detail. Approved decisions take precedence over legacy snapshot wording. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
 - Name: The Forge HQ, in full everywhere.
@@ -51,10 +51,10 @@ Ink and Stone are the main surfaces; Ember is a rare spark, never a large surfac
 | ash | #AFA9A2 | Secondary text on ink |
 | forge-black | #120C09 | Launch moments only |
 | cream | #F3EEE6 | Launch text/paper |
-| stone-light | #E6E7E5 | Proposed light raised surface |
-| ink-raised | #243038 | Proposed dark raised surface |
+| stone-light | #E6E7E5 | Approved light raised surface |
+| ink-raised | #243038 | Approved dark raised surface |
 
-Use semantic tokens for surfaces, inverse surfaces, text, muted text, accent, rules and focus. Preserve the existing token names. Exact ember on stone is an existing creative decision but fails accessible text contrast even at large sizes; flag as unresolved, and do not ship inaccessible meaningful text. Do not silently substitute a colour. Use ink text on ember fills. Verify contrast on actual backgrounds.
+Use semantic tokens for surfaces, inverse surfaces, text, muted text, accent, rules and focus. Preserve the existing token names. Exact Ember is retained. On Stone and Stone Light, Ember is decorative only; meaningful text, including italic headline accents and link hover, must use accessible Ink or Graphite, including inverse Stone hero surfaces. The previous 64px exception is superseded. Amber remains accent text on Ink; Ember may be used on dark grounds only when actual contrast passes for its intended use. Use Ink text on Ember fills. Verify text, controls and focus contrast on actual backgrounds. Implementation pending.
 
 ## Typography
 - Instrument Serif regular/italic: display.
@@ -66,16 +66,16 @@ Use semantic tokens for surfaces, inverse surfaces, text, muted text, accent, ru
 - Existing rule: one italic accent phrase per headline. Flexibility is a proposal, not yet approved.
 
 ## Logo and graphic language
-Stacked and horizontal single-ink lockups; mark alone for favicon/avatar. Use ink on light surfaces and stone on dark. Minimum widths: stacked 140px, horizontal 200px, mark 24px. Clear space: 1/9 stacked width or 1/3 horizontal height. Never stretch, recolour to ember, add effects, or retype wordmark. Existing mark is traced from a hand-drawn raster; final dot-cluster direction is pending. Three alternatives A trail, B spark (Claude recommendation), C orbit. Do not select automatically.
+Stacked and horizontal single-ink lockups; mark alone for favicon/avatar. Use ink on light surfaces and stone on dark. Minimum widths: stacked 140px, horizontal 200px, mark 24px. Clear space: 1/9 stacked width or 1/3 horizontal height. Never stretch, recolour to ember, add effects, or retype wordmark. Existing mark is traced from a hand-drawn raster. Preserve its hand-drawn character and explore dot compositions that avoid a religious cross reading. A Trail, B Spark and C Orbit are names only; no artwork was found. No candidate is selected; final artwork requires owner approval.
 Motif: concentric hook arcs and dot cluster; retain stroke rhythm, maximum three arcs; no ember recolouring. No established icon set.
 
 ## Composition
 Editorial square layouts, hairline rules, no shadows or gradients. Spacing tokens: 4, 8, 16, 24, 40, 64, 96 px. Radius: 0 default, 2px image exception, round for dots/pills. One ember moment per view.
-Existing hero rule: oversized cropped mark on inverse slab, once per page. Existing work rule: true-colour Plates with mat, caption, title; 4:5 identity/print, 4:3 product/launch, 1:1 mark/type; maximum five per view. Never obscure client work or key text. More flexible hero/plate layouts are proposed, not approved.
+Existing hero rule: oversized cropped mark on inverse slab, once per page. Existing work rule: true-colour Plates with mat, caption, title; 4:5 identity/print, 4:3 product/launch, 1:1 mark/type; maximum five per view. Never obscure client work or key text. Plate defaults to contain; intentional crop is an explicit opt-in, subject to preserving key content and usage rights. Other flexible hero/plate layouts remain proposed.
 Photography, process imagery, video and motion direction remain open. Do not ship generic placeholder art.
 
 ## Digital components
-Existing export: Button, Link, Eyebrow, Headline, Panel, SiteHeader, Plate, Hero; React 18 browser bundle plus CSS. Logo and TypeScale are documented. Forms, footer and slides are missing. No Figma library exists in the supplied baseline. Existing custom tokens.json and generated tokens.css should be retained until interoperability migration is validated. DTCG export is proposed, not completed.
+Existing export: Button, Link, Eyebrow, Headline, Panel, SiteHeader, Plate, Hero; React 18 browser bundle plus CSS. Logo and TypeScale are documented. Forms, footer and slides are missing. No Figma library exists in the supplied baseline. SiteHeader requires accessible mobile navigation instead of hiding links. Canonical values live in brand/design-system/tokens.json in the existing list format. Generate CSS and DTCG-compatible exports from that file; do not independently edit derived copies. Export tooling and compatibility tests are pending. Update legacy sample copy to the approved strategy v0.2; detailed guidelines are linked rather than duplicated. These are approved requirements, not completed implementation.
 
 ## Portfolio and assets
 Publish only client work with confirmed public usage rights and accurate authorship. Do not invent client names, prices, outcomes or contacts. Preserve original client colours and content. NAS is archival, not a critical-path dependency; use approved lightweight previews and optimized web derivatives. Keep private asset pointers and confidential files outside this public repository.
