@@ -15,7 +15,7 @@
 
 ## 2026-12-08 | Claude | design system snapshot and reconciliation against BRAND.md v0.2
 - Base: `brand/shared-definition` @ 96f7adf (PR #27). No new branch; no merge, deploy or live-site change.
-- Added (34 files, 416 KB):
+- Added (design-system 36 files incl. SOURCE.md and SHA256SUMS; explorations 3 files):
   - `brand/design-system/`: README.md, tokens.json, components (bundle.js, bundle.css, index.d.ts, 10 component guides, 11 previews), assets/Logo (6 SVGs, original raster, README), SOURCE.md (provenance, exclusions), SHA256SUMS. Byte-identical to artifact version 1796780201-37ea; artwork and wording untouched.
   - `brand/explorations/logo/`: README.md, comparison-sheet.html and .png (existing mark and lockups at 24 to 192 px, all documented grounds, raster vs trace, empty A/B/C slots). Images are referenced from design-system/assets/Logo, not copied.
   - `brand/DECISIONS.md`: Claude reconciliation, CL-001 to CL-017. Replaces the older draft PR #28.
