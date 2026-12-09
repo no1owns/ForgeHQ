@@ -1,11 +1,41 @@
 # The Forge HQ | Shared brand definition
-Version: 0.1.0 · Baseline: 2026-12-08 · Status: proposed GitHub adoption
+Version: 0.2.0 · Baseline: 2026-12-08 · Status: proposed GitHub adoption
 Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. Upon owner approval of this migration, this file governs shared brand decisions; until then Claude's existing artifact remains authoritative. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
 - Name: The Forge HQ, in full everywhere.
-- Audience: founders first, established technology teams second.
-- Editorial direction: a small studio that makes identities worth keeping.
+- Category: independent multidisciplinary creative collective connecting strategy, design and technology.
+- Audience: a mix of founders, growth-stage and established organizations, creative agencies, independent businesses and creative teams. The original founder-first hierarchy is superseded by the owner's mixed-client direction.
+- Primary statement: **Ideas worth making. Brands worth building.**
+- Brand philosophy: **If it's worth making, it's worth forging.**
+- AI is a supporting differentiator, not the primary proposition.
+- Operating model: hybrid core creative leadership and a flexible network of specialists. Do not imply a staffed team or established partner network without verification.
+
+## Approved brand narrative
+The Forge HQ is an independent creative collective connecting strategy, design and technology.
+
+We help organizations define who they are, express what makes them distinct and build the creative foundations that allow them to evolve.
+
+Our practice brings together three complementary disciplines:
+
+- **Brand & strategy (Define):** Establishing clear identities, narratives and creative direction.
+- **Design & experience (Express):** Bringing brands to life across digital and physical environments.
+- **Systems & innovation (Evolve):** Building adaptable creative systems, tools and experiences.
+
+We bring together creative specialists around the needs of each project, combining thoughtful craftsmanship with systems thinking and emerging technology.
+
+Our work spans bespoke projects, ongoing creative partnerships and the development of original products and tools.
+
+If it's worth making, it's worth forging.
+
+## Approved commercial architecture
+| Division | Function | Revenue model |
+| --- | --- | --- |
+| Workshop | Bespoke creative projects | Project fees |
+| Partnerships | Ongoing creative collaboration | Retainers |
+| Foundry | Original products, tools and experiments | Sales, subscriptions and licensing |
+
+These are divisions of one collective, not separate brands. Revenue models describe intended offerings, not claims of current revenue. Website navigation, individual service packages and pricing remain unapproved.
 - Voice: short declarative sentences, concrete nouns, sentence case, no hype, exclamation marks or emoji. Capitals for labels and wordmark. Existing examples are illustrative copy, not verified business facts.
 
 ## Colour
