@@ -50,3 +50,8 @@
 ## 2026-12-08 | ChatGPT | creative philosophy approved
 - Owner approved Precision without perfection and the relationship between order and irregularity, with Pi as a conceptual reference (ART-001). Updated BRAND.md v0.3.2 and DECISIONS.md.
 - Next: develop graphic language, photography/illustration and motion proposals that express this philosophy without changing the original logo or using generic simulated craft. Distinguish authentic source materials from generated imagery. No implementation or deployment changes.
+
+## 2026-12-08 | ChatGPT | art direction approved
+- Owner approved ART-002–008 in full, with no deferrals or additional feedback. Updated BRAND.md v0.3.3 and decision log.
+- Next: create representative application studies (website composition, studio poster, presentation cover and social campaign) using the original logo and approved graphic vocabulary. Source genuine handmade materials or clearly label procedural studies; do not claim generated or third-party work as handmade originals. Review before production. Foundry graphic generator remains exploratory.
+- Documentation only; no assets, components, tokens, website, merge or deployment changed.
