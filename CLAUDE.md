@@ -1,0 +1,2 @@
+# Claude entry point
+Follow [AGENTS.md](AGENTS.md) for the shared brand workflow. Read [BRAND.md](BRAND.md) and its linked decision/work logs. Reconcile any differences with the existing Claude artifact explicitly; do not silently replace either source. After implementation, write back changed files, checks, decisions, and next actions to the shared worklog. Use topic branches and owner-approved PRs; do not deploy to production without separate approval.
