@@ -1,8 +1,8 @@
 # Design system snapshot: provenance
-Snapshot of the Claude design system artifact "The Forge HQ" (Design System type, version 1796780201-37ea, last change 2026-11-03 "Accent text uses exact ember #EF6C22; ember-deep removed"), committed 2026-12-08 by Claude. Files are byte-identical to the artifact's `project/` folder and asset store (checksums in `SHA256SUMS`). Artwork and wording are untouched, including copy that STR-001 to STR-004 now supersede (see CL-006 in ../DECISIONS.md).
+Snapshot of the Claude design system artifact "The Forge HQ" (Design System type, version 1796780201-37ea, last change 2026-11-03 "Accent text uses exact ember #EF6C22; ember-deep removed"), committed 2026-12-08 by Claude. Files are byte-identical to the artifact's `project/` folder and asset store (checksums in `SHA256SUMS`). Artwork and wording are untouched, including copy that STR-001 to STR-004 now supersede (see CL-001–004 in ../DECISIONS.md).
 
 ## Status
-Read-only reference. BRAND.md says the artifact stays authoritative until the owner approves migration. Do not edit both copies: until approval, change the artifact and re-snapshot here; after approval, this folder becomes the source and the artifact is re-synced from it.
+GitHub authority approved 2026-12-08 (CL-017). This folder is now the canonical implementation source, subject to approved decisions in BRAND.md and DECISIONS.md. The original imported files remain unchanged pending implementation; SHA256SUMS describes the original snapshot, not future revisions. Sync the Claude artifact downstream from GitHub; do not edit two independent sources. Canonical tokens: tokens.json; CSS and DTCG exports derived (CL-016). Use brand/shared-definition until separately approved merge.
 
 ## Layout (mirrors the artifact)
 - `README.md`: brand book (content, colour, type, layout, logo, imagery, components).
