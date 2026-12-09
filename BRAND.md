@@ -1,5 +1,5 @@
 # The Forge HQ | Shared brand definition
-Version: 0.3.1 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
+Version: 0.3.2 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
 Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. GitHub is the authoritative brand source per CL-017. Until PR #27 is merged, use brand/shared-definition; after an owner-approved merge use the approved main revision. This file and the decision log govern creative decisions; [detailed guidelines](brand/design-system/README.md) and [canonical tokens](brand/design-system/tokens.json) provide implementation detail. Approved decisions take precedence over legacy snapshot wording. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
@@ -37,6 +37,22 @@ If it's worth making, it's worth forging.
 
 These are divisions of one collective, not separate brands. Revenue models describe intended offerings, not claims of current revenue. Website navigation, individual service packages and pricing remain unapproved.
 - Voice: short declarative sentences, concrete nouns, sentence case, no hype, exclamation marks or emoji. Capitals for labels and wordmark. Existing examples are illustrative copy, not verified business facts.
+
+## Creative philosophy: Precision without perfection
+
+Beauty is not the absence of imperfection. It is the relationship between order and irregularity.
+
+Pi (π), an irrational number with a non-terminating, non-repeating decimal expansion, is a conceptual reference: mathematical precision does not require a neat or finite representation. This is a design philosophy, not a literal logo or visual motif.
+
+- Organic geometry: structure without rigid uniformity.
+- Human craftsmanship: skill without erasing individuality; preserve evidence of the hand.
+- Material honesty: celebrate the inherent qualities of the medium; avoid simulated craft presented as genuine.
+- Intentional imperfection: character rather than carelessness; precision, accessibility and quality still matter.
+- Continuous evolution: creative work can always develop further.
+
+Balance disciplined typography and layout with expressive, tactile and human-made elements. Resist generic synthetic aesthetics and gratuitously unrealistic or unachievable imagery. Hyperrealism achieved through human observation, skill and craft is welcome; deliberate surrealism and abstraction are not excluded. AI supports creative exploration and production, but human intention and judgment lead. Do not misrepresent generated work as handmade.
+
+This is an internal art-direction principle, not a replacement for approved public brand messaging. The original logo remains unchanged (LOGO-003). Specific photography, illustration, texture and motion treatments require further review.
 
 ## Colour
 Ink and Stone are the main surfaces; Ember is a rare spark, never a large surface.
