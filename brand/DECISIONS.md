@@ -4,17 +4,17 @@ Baseline imported from Claude export, 2026-12-08. Status terms: settled (recorde
 ## Settled in source
 - Full name; original founder-first audience hierarchy (superseded by STR-001 below).
 - Ink/Stone lead, exact Ember accent; Amber accent text on Ink.
-- Exact Ember on Stone was selected over a darker option; accessibility remains unresolved.
+- Exact Ember on Stone was selected over a darker option; text exception superseded by approved CL-006/007 below.
 - Cormorant Garamond wordmark; stacked/horizontal lockups.
 - Instrument Serif, Hanken Grotesk, DM Mono; editorial scale.
 - Mark-led hero; true-colour public client work in Plates.
 - Sentence case, italic accent phrase, mono labels, square layouts, hairlines, no shadows, one ember moment, display descender protection.
 
-## Proposed in source
-- stone-light #E6E7E5; ink-raised #243038.
+## Proposed in source (subsequently approved)
+- stone-light #E6E7E5; ink-raised #243038 (CL-008).
 
 ## Open from source
-- Final mark: A trail / B spark / C orbit; B recommended by Claude, owner choice pending.
+- Final mark: A Trail / B Spark / C Orbit are concept names only; no artwork found. Exploration approved; selection pending.
 - Real case-study Plates; photography/video direction; forms/footer/slides; placeholder facts; Figma library.
 
 ## ChatGPT audit proposals (not approved)
@@ -36,7 +36,7 @@ Approval reference: owner discovery answers, refinement selections and explicit 
 Affected file: BRAND.md. Recorded by ChatGPT. These approvals do not approve website navigation, logo alternatives, new visual rules, production deployment or migration/merge of PR #27.
 
 ## Claude reconciliation | 2026-12-08 | proposals, not approvals
-Compared BRAND.md v0.2.0 (branch `brand/shared-definition` @ 96f7adf) with the design system snapshot committed at `brand/design-system/` (artifact version 1796780201-37ea; provenance in `brand/design-system/SOURCE.md`). Existing artwork and approved decisions are untouched. No owner approval exists for any CL entry below. Contrast ratios computed from WCAG 2.x relative luminance. Format: ID | status | finding | proposal | affected files.
+Compared BRAND.md v0.2.0 (branch `brand/shared-definition` @ 96f7adf) with the design system snapshot committed at `brand/design-system/` (artifact version 1796780201-37ea; provenance in `brand/design-system/SOURCE.md`). Existing artwork and approved decisions are untouched. Historical reconciliation findings below are preserved; see subsequent owner approvals for current status. Contrast ratios computed from WCAG 2.x relative luminance. Format: ID | status | finding | proposal | affected files.
 
 ### A. Conflicts with approved strategy (STR-001 to STR-004)
 - CL-001 | conflict | Artifact README says "Speak first to founders" and its Cover and README voice samples say "Identities worth keeping, for founders worth backing". STR-001 settles a mixed audience and the primary statement "Ideas worth making. Brands worth building." | Rewrite audience line and samples to STR-001/002 once the owner approves the wording; keep "If it's worth making, it's worth forging." (already in README). | design-system/README.md, components/Cover/preview.html
@@ -67,3 +67,16 @@ Compared BRAND.md v0.2.0 (branch `brand/shared-definition` @ 96f7adf) with the d
 - CL-016 | open | Token source: the artifact's `tokens.json` uses a list format its page can read; DTCG map format would not load there. BRAND.md retains `tokens.json` and generated `tokens.css` until interoperability is validated. `tokens.css` is generated and absent from the snapshot. | Keep `design-system/tokens.json` as canonical on approval; produce DTCG as a derived export (`projects/brand-system-studio` can export; Figma and Tokens Studio compatibility untested).
 - CL-017 | proposed | Authority: until the owner approves migration, the artifact is authoritative and the repo copy is a snapshot (SOURCE.md). Future brand sessions read BRAND.md, this log and the worklog first; read `brand/design-system/` only for tokens or components, and record base branch and SHA.
 - Reconciled from earlier PR: the earlier draft PR #28 held an older reconciliation; this section replaces it.
+
+## Owner-approved reconciliation decisions | 2026-12-08
+Approval reference: explicit ChatGPT batch approval of all nine presented decision groups on 2026-12-08. Recorded by ChatGPT. These entries supersede historical proposals above; approval is not implementation.
+- CL-001–004 | Approved | Update legacy copy and samples to strategy v0.2; supersede earlier audience/positioning drafts; reuse only verified facts. 
+- CL-006–007 | Approved | Keep exact Ember; decorative only on Stone/Stone Light. Use accessible Ink/Graphite for meaningful text, including inverse hero and hover. Remove 64px text exception; validate actual contrast.
+- CL-008 | Approved | Stone Light #E6E7E5 and Ink Raised #243038.
+- CL-009 / CL-015 | Approved exploration only | Preserve hand-drawn character; explore dot compositions avoiding religious cross reading. A/B/C artwork absent; no logo selected.
+- CL-010 | Approved | Plate contain by default; explicit intentional crop variant preserving key content.
+- CL-011 | Approved | Accessible mobile navigation.
+- CL-013 | Approved | Link detailed guidelines rather than duplicate; reconcile legacy conflicts against approved decisions.
+- CL-016 | Approved | brand/design-system/tokens.json is canonical in existing list format; CSS and DTCG exports derived, compatibility testing pending.
+- CL-017 | Approved | GitHub authoritative; brand/shared-definition is the approved working ref until owner-approved merge; Claude artifact is downstream. 
+CL-005 (live-site implementation), CL-012 (real imagery), CL-014 (missing components and creative directions) remain outside this approval. No final logo selection, PR merge, website modification or deployment authorized. Affected: BRAND.md, WORKFLOW.md, AGENTS.md, CLAUDE.md, design-system/SOURCE.md and future implementation files.
