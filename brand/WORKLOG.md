@@ -41,3 +41,8 @@
 - Owner selected A / Trail; recorded LOGO-001. New execution LOGO-002 pending review.
 - Generated six SVG candidates directly from GitHub originals, preserving both arc subpaths exactly and outlined wordmark geometry; replaced dot contours with five scaled original center-dot shapes. Added standalone review HTML. Local raster review rendered from the matching supplied export using equivalent transformation; 16px is below documented minimum and smallest dots are faint. Final vector not approved.
 - Next: owner reviews Trail v1; after approval Claude promotes candidates to canonical assets and updates guides, previews, checksums and downstream artifact. No website or production asset changes; PR #27 remains draft.
+
+## 2026-12-08 | ChatGPT | original logo retained
+- Owner rejected Trail v1 and instructed retention of the original version. LOGO-003 supersedes LOGO-001 and LOGO-002. Logo exploration is closed; canonical logo assets and lockups remain unchanged. No candidate promotion, micro-mark or further redesign authorized.
+- Updated BRAND.md v0.3.1, DECISIONS.md and logo exploration README. Historical Trail files retained for audit only.
+- Next: develop graphic language and motifs using the original mark, followed by art direction and motion; Claude must exclude logo changes from the implementation batch. No merge, deployment or live-site change.
