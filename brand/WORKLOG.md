@@ -55,3 +55,8 @@
 - Owner approved ART-002–008 in full, with no deferrals or additional feedback. Updated BRAND.md v0.3.3 and decision log.
 - Next: create representative application studies (website composition, studio poster, presentation cover and social campaign) using the original logo and approved graphic vocabulary. Source genuine handmade materials or clearly label procedural studies; do not claim generated or third-party work as handmade originals. Review before production. Foundry graphic generator remains exploratory.
 - Documentation only; no assets, components, tokens, website, merge or deployment changed.
+
+## 2026-12-08 | ChatGPT | website experience direction and prototype
+- Owner endorsed refined hero composition, autonomous motion, responsive interaction, compact controls, guidance, portfolio scale and scroll reveals; requested subtle colour changes. Recorded WEB-001–003.
+- Added brand/explorations/website/living-canvas-v1.html, isolated review prototype using canonical logo references and approved font families. Scroll palette includes proposed Cream/Forge Black usage outside launch contexts; contrast guard avoids low-contrast intermediate combinations. Portfolio images are explicitly procedural layout placeholders, not client work. Detail dialogs demonstrate click behavior only.
+- Next: review in browser, refine controls and motion, replace placeholders with verified portfolio imagery and link real case-study routes; test responsive layouts, reduced motion, keyboard accessibility and performance. No production assets, website files, deployment settings or main branch modified.
