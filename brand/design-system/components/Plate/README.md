@@ -1,0 +1,3 @@
+A framed plate that shows one piece of work in its true colour on a raised mat, with a mono caption and a title.
+
+The consumer provides the image (`src`), alt text that describes the work, a zero-padded `number`, the `kind` of work, optionally a `year` and `title`, and a `ratio`: 4:5 for identity, poster and packaging, 4:3 for product and launch, 1:1 only for marks and type. Only show work the studio is free to show publicly. Never filter, tint, duotone, overlay, round, rotate or shadow the image, and never crop a logo or key text off the edge. Always keep the caption: plate number on the left, kind and year on the right. Show at most five plates in one view, with `space-4` between them, and use `size="sm"` for secondary plates beside one large `md` plate.

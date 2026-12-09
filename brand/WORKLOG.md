@@ -12,3 +12,19 @@
 - Next creative milestone: visual identity refinement. Review existing mark and A trail / B spark / C orbit alternatives at small and large scales; select only after owner review. Then address contrast and raised surfaces, hero/Plate flexibility, and photography/motion direction.
 - Blocker: alternative logo artwork has not been supplied in the export. Claude should provide a compact comparison preview from its existing artifact, not regenerate concepts unnecessarily.
 - Claude is onboard per owner; reconciliation findings have not yet been written to this branch. GitHub authority migration and PR merge remain pending. No production changes or deployment.
+
+## 2026-12-08 | Claude | design system snapshot and reconciliation against BRAND.md v0.2
+- Base: `brand/shared-definition` @ 96f7adf (PR #27). No new branch; no merge, deploy or live-site change.
+- Added (34 files, 416 KB):
+  - `brand/design-system/`: README.md, tokens.json, components (bundle.js, bundle.css, index.d.ts, 10 component guides, 11 previews), assets/Logo (6 SVGs, original raster, README), SOURCE.md (provenance, exclusions), SHA256SUMS. Byte-identical to artifact version 1796780201-37ea; artwork and wording untouched.
+  - `brand/explorations/logo/`: README.md, comparison-sheet.html and .png (existing mark and lockups at 24 to 192 px, all documented grounds, raster vs trace, empty A/B/C slots). Images are referenced from design-system/assets/Logo, not copied.
+  - `brand/DECISIONS.md`: Claude reconciliation, CL-001 to CL-017. Replaces the older draft PR #28.
+- Checks: SVG and PNG hashes match the artifact's recorded sha256; SVGs contain no scripts or external references; contrast ratios computed; Plate crop, mobile nav and link-hover issues confirmed in bundle.css; comparison sheet rendered and viewed. Not done: Figma or Tokens Studio import, token DTCG export, live browser test of components.
+- Excluded: artifact runtime and viewer code, private asset ids, generated tokens.css, proprietary fonts (none in the artifact; fonts load from Google Fonts), confidential or client files, NAS paths.
+- Status:
+  - Authority: artifact remains authoritative until the owner approves migration; repo is a snapshot (CL-017).
+  - Finding: alternatives A trail / B spark / C orbit have no artwork anywhere; none generated (CL-015).
+  - Finding: artifact copy and previews still carry the founder-first audience, "Six capabilities" and "small studio" wording that STR-001 to STR-004 supersede (CL-001 to CL-003).
+- Outstanding owner decisions: CL-006 accent text on Stone (affects Stone-theme headlines and Ink-theme hero slab); CL-007 size rule; CL-008 stone-light and ink-raised; CL-009 mark refinement and cross-reading wording; CL-010 Plate default; CL-011 mobile nav; CL-015 mark choice and artwork source; CL-016 canonical token file; CL-017 migration of authority; wording updates CL-001 to CL-003.
+- Implementation dependencies: regenerate tokens.css from tokens.json; React 18 and Google Fonts; approved copy before any artifact update; real Plate imagery with confirmed public rights; mark decision before a final vector; separate approval before any website or deployment work.
+- Next: ChatGPT reviews the committed files from this branch. Owner approves or rejects CL entries. Claude then applies approved artifact changes and re-snapshots, working only from approved IDs.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forge HQ logo comparison sheet</title>
+<!--
+Comparison sheet of EXISTING artwork only. No new concepts are drawn here.
+All images are the committed files in ../../design-system/assets/Logo/ (unaltered).
+Colours are the BRAND.md hex values. System fonts only; no font files are bundled.
+-->
+<style>
+:root{--ink:#132029;--stone:#d2d3cf;--stone-light:#e6e7e5;--ink-raised:#243038;--forge-black:#120c09;--cream:#f3eee6;--graphite:#383738;--ash:#afa9a2;--ember:#ef6c22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:14px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+main{width:1600px;margin:0 auto;padding:48px}
+h1{margin:0;font:400 44px/1 "Instrument Serif","Times New Roman",serif}
+h2{margin:48px 0 8px;font:400 12px/1.4 "DM Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid #13202938;padding-top:16px}
+p{margin:0 0 16px;max-width:96ch;color:var(--graphite)}
+.mono{font:400 11px/1.4 "DM Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.row{display:flex;gap:16px;align-items:stretch;flex-wrap:nowrap}
+.cell{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;border:1px solid #13202938}
+.cell .mono{opacity:.85}
+.sizes{display:flex;gap:24px;align-items:flex-end}
+.sizes figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+img{display:block}
+.on-stone{background:var(--stone);color:var(--ink)}
+.on-stone-light{background:var(--stone-light);color:var(--ink)}
+.on-ink{background:var(--ink);color:var(--stone)}
+.on-ink-raised{background:var(--ink-raised);color:var(--stone)}
+.on-forge{background:var(--forge-black);color:var(--cream)}
+.on-cream{background:var(--cream);color:var(--ink)}
+.slot{flex:1;border:1px dashed var(--graphite);padding:16px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--stone-light)}
+.slot b{font:400 38px/1 "Instrument Serif","Times New Roman",serif}
+.note{background:var(--ink);color:var(--stone);padding:16px;margin-top:24px}
+.note p{color:var(--stone);margin:0}
+</style>
+</head>
+<body>
+<main>
+<div class="mono">The Forge HQ · brand/explorations/logo · compares existing artwork only</div>
+<h1>Logo comparison sheet</h1>
+<p>Status: existing mark and lockups from the design system snapshot (artifact version 1796780201-37ea). Alternatives A trail, B spark and C orbit are named in BRAND.md but no artwork for them was supplied, so their slots below are empty by design. Nothing has been selected; mark selection needs owner review.</p>
+
+<h2>1. Existing mark at small and large sizes (traced from the hand-drawn raster)</h2>
+<p>Widths 24, 32, 48, 96 and 192 px; 24 px is the documented minimum for the mark alone. Ink file on light grounds, stone file on dark grounds.</p>
+<div class="row">
+  <div class="cell on-stone"><span class="mono">stone · ink file</span>
+    <div class="sizes">
+      <figure><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="24" alt="mark 24px"><span class="mono">24</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="32" alt="mark 32px"><span class="mono">32</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="48" alt="mark 48px"><span class="mono">48</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="96" alt="mark 96px"><span class="mono">96</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="192" alt="mark 192px"><span class="mono">192</span></figure>
+    </div></div>
+  <div class="cell on-ink"><span class="mono">ink · stone file</span>
+    <div class="sizes">
+      <figure><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="24" alt="mark 24px"><span class="mono">24</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="32" alt="mark 32px"><span class="mono">32</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="48" alt="mark 48px"><span class="mono">48</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="96" alt="mark 96px"><span class="mono">96</span></figure>
+      <figure><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="192" alt="mark 192px"><span class="mono">192</span></figure>
+    </div></div>
+</div>
+
+<h2>2. Documented grounds</h2>
+<p>Ink file on stone, stone-light and cream; stone file on ink, ink-raised and forge-black (per assets/Logo/README.md). stone-light and ink-raised are proposed tints, not approved.</p>
+<div class="row">
+  <div class="cell on-stone"><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="96" alt=""><span class="mono">stone #D2D3CF</span></div>
+  <div class="cell on-stone-light"><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="96" alt=""><span class="mono">stone-light #E6E7E5 (proposed)</span></div>
+  <div class="cell on-cream"><img src="../../design-system/assets/Logo/forge-mark-ink.svg" width="96" alt=""><span class="mono">cream #F3EEE6</span></div>
+  <div class="cell on-ink"><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="96" alt=""><span class="mono">ink #132029</span></div>
+  <div class="cell on-ink-raised"><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="96" alt=""><span class="mono">ink-raised #243038 (proposed)</span></div>
+  <div class="cell on-forge"><img src="../../design-system/assets/Logo/forge-mark-stone.svg" width="96" alt=""><span class="mono">forge-black #120C09</span></div>
+</div>
+
+<h2>3. Lockups at documented minimum and larger</h2>
+<p>Stacked minimum 140 px wide; horizontal minimum 200 px wide. Wordmark is outlined Cormorant Garamond 400 capitals; no font is needed.</p>
+<div class="row">
+  <div class="cell on-stone"><span class="mono">stacked · 140 / 280</span>
+    <div class="sizes"><img src="../../design-system/assets/Logo/forge-lockup-stacked-ink.svg" width="140" alt="stacked lockup 140px"><img src="../../design-system/assets/Logo/forge-lockup-stacked-ink.svg" width="280" alt="stacked lockup 280px"></div></div>
+  <div class="cell on-ink"><span class="mono">stacked · 140 / 280</span>
+    <div class="sizes"><img src="../../design-system/assets/Logo/forge-lockup-stacked-stone.svg" width="140" alt="stacked lockup 140px"><img src="../../design-system/assets/Logo/forge-lockup-stacked-stone.svg" width="280" alt="stacked lockup 280px"></div></div>
+</div>
+<div class="row" style="margin-top:16px">
+  <div class="cell on-stone"><span class="mono">horizontal · 200 / 440</span>
+    <div style="display:flex;flex-direction:column;gap:24px"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-ink.svg" width="200" alt="horizontal lockup 200px"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-ink.svg" width="440" alt="horizontal lockup 440px"></div></div>
+  <div class="cell on-ink"><span class="mono">horizontal · 200 / 440</span>
+    <div style="display:flex;flex-direction:column;gap:24px"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-stone.svg" width="200" alt="horizontal lockup 200px"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-stone.svg" width="440" alt="horizontal lockup 440px"></div></div>
+</div>
+
+<h2>4. Source raster beside the traced mark</h2>
+<p>The supplied raster is reference only; its wordmark reads "THE FORGE" and predates the full name. The traced mark is slightly soft at billboard size, as noted in assets/Logo/README.md.</p>
+<div class="row">
+  <div class="cell on-stone-light"><span class="mono">forge-logo-original.png · 1050 × 600 (reference)</span><img src="../../design-system/assets/Logo/forge-logo-original.png" width="525" alt="original supplied raster"></div>
+  <div class="cell on-stone"><span class="mono">forge-mark-ink.svg · traced, 340 px tall</span><img src="../../design-system/assets/Logo/forge-mark-ink.svg" height="340" alt="traced mark"></div>
+</div>
+
+<h2>5. Alternatives named in BRAND.md</h2>
+<p>Artwork not supplied. No concept was generated for this sheet. When the owner or ChatGPT supplies files, add them to this folder as <span class="mono">alt-a-trail.svg</span>, <span class="mono">alt-b-spark.svg</span>, <span class="mono">alt-c-orbit.svg</span> and place them in these slots at the same sizes as section 1.</p>
+<div class="row">
+  <div class="slot"><b>A · trail</b><span class="mono">artwork not supplied</span></div>
+  <div class="slot"><b>B · spark</b><span class="mono">artwork not supplied · Claude recommendation recorded in BRAND.md, no selection</span></div>
+  <div class="slot"><b>C · orbit</b><span class="mono">artwork not supplied</span></div>
+</div>
+<div class="note"><p class="mono">Open owner constraint, DECISIONS.md CL-009: refine the dot cluster so it does not read as a religious cross. Apply when reviewing the current mark and any candidate, at 24 px and at 192 px.</p></div>
+</main>
+</body>
+</html>
