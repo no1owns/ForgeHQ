@@ -36,3 +36,8 @@
 - Next creative task: inspect existing mark and comparison sheet; explore dot compositions retaining hand-drawn character without cross reading. A/B/C names have no artwork; do not present them as existing designs.
 - Next implementation batch for Claude: reconcile approved copy, accessible accent semantics, raised surfaces, Plate contain/crop, accessible mobile menu, regenerate CSS and DTCG exports, standalone previews as needed; test and report against approved IDs. Update detailed guidelines to remove superseded rules; sync artifact from GitHub. 
 - Still open: final logo choice; real case-study imagery; photography/motion; missing components; export compatibility and browser tests; PR merge and live-site implementation require separate approval.
+
+## 2026-12-08 | ChatGPT | Trail v1 vector candidate
+- Owner selected A / Trail; recorded LOGO-001. New execution LOGO-002 pending review.
+- Generated six SVG candidates directly from GitHub originals, preserving both arc subpaths exactly and outlined wordmark geometry; replaced dot contours with five scaled original center-dot shapes. Added standalone review HTML. Local raster review rendered from the matching supplied export using equivalent transformation; 16px is below documented minimum and smallest dots are faint. Final vector not approved.
+- Next: owner reviews Trail v1; after approval Claude promotes candidates to canonical assets and updates guides, previews, checksums and downstream artifact. No website or production asset changes; PR #27 remains draft.
