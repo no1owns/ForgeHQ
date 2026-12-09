@@ -80,3 +80,7 @@ Approval reference: explicit ChatGPT batch approval of all nine presented decisi
 - CL-016 | Approved | brand/design-system/tokens.json is canonical in existing list format; CSS and DTCG exports derived, compatibility testing pending.
 - CL-017 | Approved | GitHub authoritative; brand/shared-definition is the approved working ref until owner-approved merge; Claude artifact is downstream. 
 CL-005 (live-site implementation), CL-012 (real imagery), CL-014 (missing components and creative directions) remain outside this approval. No final logo selection, PR merge, website modification or deployment authorized. Affected: BRAND.md, WORKFLOW.md, AGENTS.md, CLAUDE.md, design-system/SOURCE.md and future implementation files.
+
+## Logo direction | 2026-12-08
+- LOGO-001 | Approved direction | Owner selected A / Trail as strongest and most balanced after reviewing newly generated conceptual comparison. Preserve existing arcs and wordmark; retire Spark and Orbit. CL-009/015 exploration direction resolved; production artwork approval pending.
+- LOGO-002 | Proposed execution | Trail v1: five increasingly sized dots along a gently rising trajectory, using scaled original irregular dot contour. Original arc subpaths and outlined wordmark unchanged. Six SVG candidates plus standalone review are in brand/explorations/logo/. Exact placement, count and size are designer proposals, not separately approved. Review 16/24/32/48/96px and minimum lockups. No production replacement until owner approves vector execution.
