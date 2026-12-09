@@ -1,5 +1,5 @@
 # The Forge HQ | Shared brand definition
-Version: 0.3.0 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
+Version: 0.3.1 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
 Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. GitHub is the authoritative brand source per CL-017. Until PR #27 is merged, use brand/shared-definition; after an owner-approved merge use the approved main revision. This file and the decision log govern creative decisions; [detailed guidelines](brand/design-system/README.md) and [canonical tokens](brand/design-system/tokens.json) provide implementation detail. Approved decisions take precedence over legacy snapshot wording. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
@@ -66,7 +66,7 @@ Use semantic tokens for surfaces, inverse surfaces, text, muted text, accent, ru
 - Existing rule: one italic accent phrase per headline. Flexibility is a proposal, not yet approved.
 
 ## Logo and graphic language
-Stacked and horizontal single-ink lockups; mark alone for favicon/avatar. Use ink on light surfaces and stone on dark. Minimum widths: stacked 140px, horizontal 200px, mark 24px. Clear space: 1/9 stacked width or 1/3 horizontal height. Never stretch, recolour to ember, add effects, or retype wordmark. Existing mark is traced from a hand-drawn raster. Preserve its hand-drawn character and explore dot compositions that avoid a religious cross reading. Owner selected A / Trail after new conceptual explorations on 2026-12-08 (LOGO-001). Spark and Orbit retired from active exploration. Trail v1 vector candidates are in [logo explorations](brand/explorations/logo/README.md); preserve original arc geometry and outlined wordmark, replace cross with directional organic dots. Final vector approval pending; existing production assets remain unchanged.
+Stacked and horizontal single-ink lockups; mark alone for favicon/avatar. Use ink on light surfaces and stone on dark. Minimum widths: stacked 140px, horizontal 200px, mark 24px. Clear space: 1/9 stacked width or 1/3 horizontal height. Never stretch, recolour to ember, add effects, or retype wordmark. Existing mark is traced from a hand-drawn raster. Owner rejected Trail v1 and directed retention of the original mark (LOGO-003, 2026-12-08). Preserve the existing hand-drawn arcs, original dot arrangement and outlined wordmark exactly as committed in [canonical logo assets](brand/design-system/assets/Logo/). Trail, Spark and Orbit are closed explorations, not production options. Do not redraw, simplify, alter or replace the logo unless the owner explicitly reopens this decision.
 Motif: concentric hook arcs and dot cluster; retain stroke rhythm, maximum three arcs; no ember recolouring. No established icon set.
 
 ## Composition
