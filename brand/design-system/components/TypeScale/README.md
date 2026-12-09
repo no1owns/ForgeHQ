@@ -1,0 +1,3 @@
+The type scale from `caption` to `display-xl`, each step set in its real face with its size and line height.
+
+The consumer provides a `surface` ground and loads the three faces (Instrument Serif, Hanken Grotesk, DM Mono) from Google Fonts. Use only these steps; never invent in-between sizes. Step the three largest display styles down to 56, 40 and 28px under 640px, keep body under 68 characters wide, and use the italic only for the single accent phrase in a headline. Never clip a display style: inside any container with `overflow: hidden` (a hero, a card, a reveal animation) add at least 0.16em of bottom padding, or the descenders of g, p, y and the tail of the Q are cut.

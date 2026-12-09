@@ -1,0 +1,3 @@
+A square button for the one action that matters on a view, with a secondary outline for the alternative.
+
+The consumer provides the label and, for navigation, an `href`. Use one `primary` button per view; it flips to ember on hover, which is that view's ember moment, so do not also place an ember dot nearby. Use `secondary` for the second action, `size="sm"` inside headers and cards, and `arrow` only for actions that go somewhere. Labels are sentence case and verb-led ("Start a project"). Never round the corners, add shadows, or fill a button with ember at rest. Disabled buttons drop to `text-muted` on `surface-raised` and are not focusable.

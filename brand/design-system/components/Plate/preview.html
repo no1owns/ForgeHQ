@@ -1,0 +1,22 @@
+<!-- @dsCard group="Surfaces" height=1060 subtitle="Large and small plates in true colour (placeholder art); Stone and Ink" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+.g{display:grid;grid-template-columns:1fr 1fr}
+.cell{background:var(--surface);color:var(--text);padding:var(--space-5) var(--space-4);box-sizing:border-box}
+.row{display:flex;gap:var(--space-3);align-items:flex-start}.row>div{width:280px}
+</style></head><body>
+<div id="root"></div>
+<script>
+var F=window.ForgeHQ,h=React.createElement;
+function art(inner){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">'+inner+'</svg>')}
+var POSTER=art('<rect width="400" height="500" fill="#f0b429"/><circle cx="200" cy="230" r="130" fill="#1b4965"/><rect x="40" y="410" width="320" height="18" fill="#111"/><rect x="40" y="440" width="150" height="18" fill="#111"/><circle cx="290" cy="150" r="34" fill="#f4efe6"/>');
+var PACK=art('<rect width="400" height="500" fill="#e9d8c4"/><polygon points="90,200 250,170 250,380 90,410" fill="#c0392b"/><polygon points="250,170 330,210 330,420 250,380" fill="#96291f"/><polygon points="90,200 250,170 330,210 170,245" fill="#e0675a"/>');
+var DUSK=art('<defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b53"/><stop offset=".6" stop-color="#b04a6b"/><stop offset="1" stop-color="#ff8c5a"/></linearGradient></defs><rect width="400" height="500" fill="url(#d)"/><circle cx="270" cy="300" r="58" fill="#ffc48a"/><polygon points="0,400 110,330 210,390 320,320 400,380 400,500 0,500" fill="#14102a"/>');
+function Cell(t){return h('div',{key:t,'data-theme':t,className:'cell'},h('div',{className:'row'},
+ h('div',null,h(F.Plate,{src:POSTER,alt:'Placeholder poster',number:'01',kind:'Identity',year:'MMXXVI',title:'Placeholder client'})),
+ h('div',null,h(F.Plate,{ratio:'4:3',src:DUSK,alt:'Placeholder launch image',number:'02',kind:'Launch',year:'MMXXVI',title:'Placeholder client'})),
+ h('div',null,h(F.Plate,{ratio:'1:1',src:PACK,alt:'Placeholder packaging',number:'03',kind:'Packaging',year:'MMXXVI',title:'Placeholder client'}))))}
+function App(){return h('div',null,['light','dark'].map(Cell))}
+ReactDOM.createRoot(document.getElementById('root')).render(App());
+</script></body></html>

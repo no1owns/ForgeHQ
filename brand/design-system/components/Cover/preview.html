@@ -1,0 +1,37 @@
+<!-- @dsCard height=320 -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400&family=Cormorant+Garamond:wght@400&display=swap">
+<style>
+html,body{margin:0}
+body{width:960px;height:320px;position:relative;overflow:hidden;background:var(--surface);color:var(--text)}
+svg{position:absolute;left:0;top:0;display:block}
+.slab{fill:var(--surface-inverse)} .ember{fill:var(--accent)} .raised{fill:var(--surface-raised)} .amber{fill:var(--amber)} .cut{fill:var(--surface)}
+.cutline{fill:none;stroke:var(--surface);stroke-width:8;stroke-linecap:round}
+.t{position:absolute;left:40px;bottom:40px;max-width:440px}
+h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:80px;line-height:.95;letter-spacing:-.01em;color:var(--text)}
+p{margin:16px 0 0;font-family:var(--font-sans);font-size:13px;line-height:1.4;color:var(--text-muted)}
+</style></head><body>
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+<!--
+blocks: surface-inverse slab 320x320, accent (ember) 160x128, surface-raised 160x96, amber 80x96; about 47% of the cover.
+arrangement: one tall slab with three satellites stacked on its right, bleeding off the top and right edges.
+pattern: literal motif, the logo's concentric arcs and cross of dots cut out of the slab in the ground colour, because the mark is arcs and dots.
+steps and radii: sides are multiples of 8 and 16; arc stroke is space-2 (8px); arcs at radii 80, 104, 128; dots at radii 4, 6, 8, 12.
+-->
+<rect class="slab" x="480" y="0" width="320" height="320"/>
+<rect class="ember" x="800" y="0" width="160" height="128"/>
+<rect class="raised" x="800" y="128" width="160" height="96"/>
+<rect class="amber" x="800" y="224" width="80" height="96"/>
+<path class="cutline" d="M713.4 55.1A128 128 0 1 0 760.3 203.8"/>
+<path class="cutline" d="M713.5 86.5A104 104 0 1 0 719.7 226.8"/>
+<path class="cutline" d="M705.5 114.1A80 80 0 1 0 685.9 225.5"/>
+<circle class="cut" cx="584" cy="160" r="4"/>
+<circle class="cut" cx="608" cy="160" r="6"/>
+<circle class="cut" cx="640" cy="160" r="12"/>
+<circle class="cut" cx="672" cy="160" r="6"/>
+<circle class="cut" cx="696" cy="160" r="4"/>
+<circle class="cut" cx="640" cy="120" r="8"/>
+<circle class="cut" cx="640" cy="200" r="8"/>
+<circle class="cut" cx="776" cy="160" r="8"/>
+</svg>
+<div class="t"><h1>The Forge<br>HQ</h1><p>Identities worth keeping, for founders worth backing.</p></div>
+</body></html>
