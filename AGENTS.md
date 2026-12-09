@@ -1,0 +1,2 @@
+# The Forge HQ agent entry point
+Read [BRAND.md](BRAND.md), [decision log](brand/DECISIONS.md), [workflow](brand/WORKFLOW.md), and [worklog](brand/WORKLOG.md) before brand-related work. Use the latest approved GitHub revision; while adoption is pending use branch brand/shared-definition. Do not treat proposals as approvals. Both agents may propose updates via branches/PRs; owner approval is required for brand decisions and merges. No confidential assets or live deployment without separate approval. Read only relevant additional files.
