@@ -1,5 +1,5 @@
 # The Forge HQ | Shared brand definition
-Version: 0.3.2 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
+Version: 0.3.3 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
 Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. GitHub is the authoritative brand source per CL-017. Until PR #27 is merged, use brand/shared-definition; after an owner-approved merge use the approved main revision. This file and the decision log govern creative decisions; [detailed guidelines](brand/design-system/README.md) and [canonical tokens](brand/design-system/tokens.json) provide implementation detail. Approved decisions take precedence over legacy snapshot wording. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
@@ -54,6 +54,28 @@ Balance disciplined typography and layout with expressive, tactile and human-mad
 
 This is an internal art-direction principle, not a replacement for approved public brand messaging. The original logo remains unchanged (LOGO-003). Specific photography, illustration, texture and motion treatments require further review.
 
+## Approved art direction
+
+The following principles operationalize Precision without perfection (ART-001). They apply across digital, physical and motion applications.
+
+### Visual territories
+- **Organic geometry (ART-002):** Precise underlying structures with imperfect execution; repetition, variation, irregular curves, organic spacing and subtle deviations.
+- **Material intelligence (ART-003):** Preserve authentic physical qualities of paper, graphite, ink, glass, metal, fabric and other materials through photography, scanning or reproduction.
+- **Human process (ART-004):** Celebrate sketches, working materials, experiments, iterations and the decisions behind finished work. Show genuine process, not fabricated evidence.
+
+### Graphic vocabulary and variation
+- **Arc, dot and line (ART-005):** Arcs suggest continuity and evolution; dots individuality and connection; lines structure and rhythm. Use these as independent graphic primitives, not alterations of the approved original logo. Existing logo-derived motif constraints remain in force.
+- **Controlled variation (ART-006):** Combine digitized handmade source elements with controlled procedural variation in density, spacing and irregularity. Maintain recognizable relationships to the identity. Procedural studies are not themselves handmade artwork; document source provenance. A dedicated generator is a potential future Foundry tool, not an approved implementation or product commitment.
+
+### Photography and illustration
+- **Grounded photography and achievable hyperrealism (ART-007):** Prioritize believable lighting, physical surfaces, authentic environments, individual human expression and material detail. Welcome extraordinary realism achieved through craft and observation. Prefer original photography, scanned materials and commissioned artwork where practical. Deliberate surrealism and abstraction remain valid; avoid gratuitously impossible imagery and generic synthetic effects. Do not misrepresent generated assets as human-made.
+- Reference imagery is inspiration only; obtain usage rights before publishing. Specific images, textures and illustration assets remain subject to review.
+
+### Motion
+- **Physically inspired motion (ART-008):** Formation (elements assemble), rhythm (repetition with subtle variation), trace (reveal construction), momentum (natural acceleration and deceleration), and stillness (allow compositions to settle). Avoid gratuitous floating objects, morphing and effects. Specific motion assets, timing, easing and implementation remain subject to review; respect reduced-motion preferences.
+
+Apply these territories selectively, balancing a disciplined editorial structure with expressive human character. No change to approved logo, palette, typography or public messaging. Illustrative studies and third-party references are not approved production assets.
+
 ## Colour
 Ink and Stone are the main surfaces; Ember is a rare spark, never a large surface.
 
@@ -88,7 +110,7 @@ Motif: concentric hook arcs and dot cluster; retain stroke rhythm, maximum three
 ## Composition
 Editorial square layouts, hairline rules, no shadows or gradients. Spacing tokens: 4, 8, 16, 24, 40, 64, 96 px. Radius: 0 default, 2px image exception, round for dots/pills. One ember moment per view.
 Existing hero rule: oversized cropped mark on inverse slab, once per page. Existing work rule: true-colour Plates with mat, caption, title; 4:5 identity/print, 4:3 product/launch, 1:1 mark/type; maximum five per view. Never obscure client work or key text. Plate defaults to contain; intentional crop is an explicit opt-in, subject to preserving key content and usage rights. Other flexible hero/plate layouts remain proposed.
-Photography, process imagery, video and motion direction remain open. Do not ship generic placeholder art.
+Photography, process imagery and motion follow the approved art-direction principles above; specific assets and video treatments remain open. Do not ship generic placeholder art.
 
 ## Digital components
 Existing export: Button, Link, Eyebrow, Headline, Panel, SiteHeader, Plate, Hero; React 18 browser bundle plus CSS. Logo and TypeScale are documented. Forms, footer and slides are missing. No Figma library exists in the supplied baseline. SiteHeader requires accessible mobile navigation instead of hiding links. Canonical values live in brand/design-system/tokens.json in the existing list format. Generate CSS and DTCG-compatible exports from that file; do not independently edit derived copies. Export tooling and compatibility tests are pending. Update legacy sample copy to the approved strategy v0.2; detailed guidelines are linked rather than duplicated. These are approved requirements, not completed implementation.
