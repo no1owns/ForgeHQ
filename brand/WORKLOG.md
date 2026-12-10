@@ -60,3 +60,12 @@
 - Owner endorsed refined hero composition, autonomous motion, responsive interaction, compact controls, guidance, portfolio scale and scroll reveals; requested subtle colour changes. Recorded WEB-001–003.
 - Added brand/explorations/website/living-canvas-v1.html, isolated review prototype using canonical logo references and approved font families. Scroll palette includes proposed Cream/Forge Black usage outside launch contexts; contrast guard avoids low-contrast intermediate combinations. Portfolio images are explicitly procedural layout placeholders, not client work. Detail dialogs demonstrate click behavior only.
 - Next: review in browser, refine controls and motion, replace placeholders with verified portfolio imagery and link real case-study routes; test responsive layouts, reduced motion, keyboard accessibility and performance. No production assets, website files, deployment settings or main branch modified.
+
+## 2026-12-10 | Claude | portfolio review prototype (private, uncommitted)
+- Objective: Portfolio Handoff. Retrieve, curate and place client artwork privately; build a private review prototype. Base: brand/shared-definition @ 56799b5, branch brand/portfolio-review (local only, not pushed).
+- Added brand/explorations/website/portfolio-review/ (index.html, case.html, portfolio.css, portfolio.js, projects.json, .gitignore). Code and schema only; derivatives in assets/portfolio/ are gitignored and no client artwork is committed. Pages are noindex and carry a "not cleared for publication" banner. Original lockup referenced from design-system/assets/Logo; no logo change (LOGO-003).
+- Curation (selected/candidate/excluded): Ambient 5/0/5, Gong 9/9/12, Still Spring 3/3/0, Elation 4/2/7, Lyft 4/5/7, Guardant 2/4/13, Apollo 19/13/28, Near Horizons 5/5/0, Expel 4/1/2, Byron 6/6/1. Placeholder copy accepted as example/exploration per owner.
+- Figma portfolio file populated on all project pages plus Overview, Selected Work, Website Studies, Motion (private).
+- Tests: Playwright desktop 1440 and mobile 390, keyboard focus order, reduced motion; no console errors or 404s, no horizontal scroll.
+- Unresolved: Guardant thin; Apollo looping deck, Canva master folder, Expel full deck, gong-016 (node 22:50 not found), gong-017/018 not retrieved; rights/privacy flags (real speakers, clinical and product claims, Near Horizons deal terms, Apollo credential and QR slides, Byron notes sidebars) need owner clearance.
+- Next: owner reviews prototype and clears publication per project. No push, PR, merge or deploy without approval.

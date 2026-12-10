@@ -1,0 +1,900 @@
+{
+ "status": "private-preview",
+ "note": "Not cleared for publication. Local derivatives only.",
+ "projects": [
+  {
+   "slug": "ambient-ai",
+   "title": "Ambient.ai",
+   "discipline": "Event and booth design",
+   "media": [
+    {
+     "id": "ambient-ai-001",
+     "src": "assets/portfolio/ambient-ai/ambient-ai-001.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2880,
+     "source_height": 1620,
+     "fit": "contain",
+     "caption": "3D booth rendering",
+     "alt": "Ambient.ai: 3D booth rendering",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "ambient-ai-002",
+     "src": "assets/portfolio/ambient-ai/ambient-ai-002.webp",
+     "width": 1170,
+     "height": 930,
+     "source_width": 1170,
+     "source_height": 930,
+     "fit": "contain",
+     "caption": "Hallway sign, 1170x930 native",
+     "alt": "Ambient.ai: Hallway sign, 1170x930 native",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "ambient-ai-005",
+     "src": "assets/portfolio/ambient-ai/ambient-ai-005.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2880,
+     "source_height": 1620,
+     "fit": "contain",
+     "caption": "Booth angle, rendering",
+     "alt": "Ambient.ai: Booth angle, rendering",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "ambient-ai-006",
+     "src": "assets/portfolio/ambient-ai/ambient-ai-006.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2880,
+     "source_height": 1620,
+     "fit": "contain",
+     "caption": "Distinct booth angle, rendering",
+     "alt": "Ambient.ai: Distinct booth angle, rendering",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "ambient-ai-015",
+     "src": "assets/portfolio/ambient-ai/ambient-ai-015.webp",
+     "width": 1920,
+     "height": 1553,
+     "source_width": 2880,
+     "source_height": 2330,
+     "fit": "contain",
+     "caption": "Hex pattern apparel exploration",
+     "alt": "Ambient.ai: Hex pattern apparel exploration",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "ambient-ai-001"
+  },
+  {
+   "slug": "gong",
+   "title": "Gong",
+   "discipline": "Campaign and brand graphics",
+   "media": [
+    {
+     "id": "gong-002",
+     "src": "assets/portfolio/gong/gong-002.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Bar chart creative",
+     "alt": "Gong: Bar chart creative",
+     "flags": [
+      "claims to verify"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-004",
+     "src": "assets/portfolio/gong/gong-004.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Value topics chart, dark variant",
+     "alt": "Gong: Value topics chart, dark variant",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-008",
+     "src": "assets/portfolio/gong/gong-008.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Channel chart, distinct layout",
+     "alt": "Gong: Channel chart, distinct layout",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-009",
+     "src": "assets/portfolio/gong/gong-009.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "SMB chart with yellow callout",
+     "alt": "Gong: SMB chart with yellow callout",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-010",
+     "src": "assets/portfolio/gong/gong-010.webp",
+     "width": 768,
+     "height": 192,
+     "source_width": 768,
+     "source_height": 192,
+     "fit": "contain",
+     "caption": "Product partner banner 768x192 native, illustration",
+     "alt": "Gong: Product partner banner 768x192 native, illustration",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-1-3652",
+     "src": "assets/portfolio/gong/gong-1-3652.webp",
+     "width": 730,
+     "height": 366,
+     "source_width": 730,
+     "source_height": 366,
+     "fit": "contain",
+     "caption": "Become a Product Partner illustration card, 730x366 native",
+     "alt": "Gong: Become a Product Partner illustration card, 730x366 native",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-int-0-3",
+     "src": "assets/portfolio/gong/gong-int-0-3.webp",
+     "width": 1920,
+     "height": 602,
+     "source_width": 2000,
+     "source_height": 627,
+     "fit": "contain",
+     "caption": "Integration page banner Your apps belong in Gong 2000x627",
+     "alt": "Gong: Integration page banner Your apps belong in Gong 2000x627",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-1-3667",
+     "src": "assets/portfolio/gong/gong-1-3667.webp",
+     "width": 710,
+     "height": 558,
+     "source_width": 710,
+     "source_height": 558,
+     "fit": "contain",
+     "caption": "Reveal podcast logo mark 710x558 native",
+     "alt": "Gong: Reveal podcast logo mark 710x558 native",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "gong-3-45",
+     "src": "assets/portfolio/gong/gong-3-45.webp",
+     "width": 720,
+     "height": 320,
+     "source_width": 720,
+     "source_height": 320,
+     "fit": "contain",
+     "caption": "Celebrate Revenue Intelligence Summit lockup 720x320 native",
+     "alt": "Gong: Celebrate Revenue Intelligence Summit lockup 720x320 native",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "gong-002"
+  },
+  {
+   "slug": "still-spring",
+   "title": "Still Spring",
+   "discipline": "Identity and website",
+   "media": [
+    {
+     "id": "still-spring-002",
+     "src": "assets/portfolio/still-spring/still-spring-002.webp",
+     "width": 1248,
+     "height": 403,
+     "source_width": 1248,
+     "source_height": 403,
+     "fit": "contain",
+     "caption": "Logo lockup 1248x403",
+     "alt": "Still Spring: Logo lockup 1248x403",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "still-spring-003",
+     "src": "assets/portfolio/still-spring/still-spring-003.webp",
+     "width": 1312,
+     "height": 1555,
+     "source_width": 1312,
+     "source_height": 1555,
+     "fit": "contain",
+     "caption": "Identity guidelines page",
+     "alt": "Still Spring: Identity guidelines page",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "still-spring-004",
+     "src": "assets/portfolio/still-spring/still-spring-004.webp",
+     "width": 1361,
+     "height": 3200,
+     "source_width": 1361,
+     "source_height": 3200,
+     "fit": "contain",
+     "caption": "Working Together page design",
+     "alt": "Still Spring: Working Together page design",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "still-spring-002"
+  },
+  {
+   "slug": "elation-health",
+   "title": "Elation Health",
+   "discipline": "Product marketing and print",
+   "media": [
+    {
+     "id": "elation-1-3491",
+     "src": "assets/portfolio/elation-health/elation-1-3491.webp",
+     "width": 1200,
+     "height": 1200,
+     "source_width": 1200,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Announcing Elation API square 1200x1200",
+     "alt": "Elation Health: Announcing Elation API square 1200x1200",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-102-13",
+     "src": "assets/portfolio/elation-health/elation-102-13.webp",
+     "width": 1200,
+     "height": 1200,
+     "source_width": 1200,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Elation + Rupa Health integration card 1200x1200",
+     "alt": "Elation Health: Elation + Rupa Health integration card 1200x1200",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-k-16-7",
+     "src": "assets/portfolio/elation-health/elation-k-16-7.webp",
+     "width": 1920,
+     "height": 1003,
+     "source_width": 2412,
+     "source_height": 1260,
+     "fit": "contain",
+     "caption": "Coffee on Us brochure spread 2412x1260",
+     "alt": "Elation Health: Coffee on Us brochure spread 2412x1260",
+     "flags": [
+      "claims to verify"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-k-114-2",
+     "src": "assets/portfolio/elation-health/elation-k-114-2.webp",
+     "width": 1920,
+     "height": 1003,
+     "source_width": 2412,
+     "source_height": 1260,
+     "fit": "contain",
+     "caption": "Brochure inside spread with Key Features",
+     "alt": "Elation Health: Brochure inside spread with Key Features",
+     "flags": [
+      "claims to verify"
+     ],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "elation-1-3491"
+  },
+  {
+   "slug": "lyft",
+   "title": "Lyft",
+   "discipline": "Event and webinar pages",
+   "media": [
+    {
+     "id": "lyft-new-1-2",
+     "src": "assets/portfolio/lyft/lyft-new-1-2.webp",
+     "width": 1440,
+     "height": 1962,
+     "source_width": 1440,
+     "source_height": 1962,
+     "fit": "contain",
+     "caption": "Full event page magenta colourway",
+     "alt": "Lyft: Full event page magenta colourway",
+     "flags": [
+      "placeholder copy"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "lyft-new-1-4",
+     "src": "assets/portfolio/lyft/lyft-new-1-4.webp",
+     "width": 1440,
+     "height": 1963,
+     "source_width": 1440,
+     "source_height": 1963,
+     "fit": "contain",
+     "caption": "Full event page purple, Lorem ipsum example",
+     "alt": "Lyft: Full event page purple, Lorem ipsum example",
+     "flags": [
+      "real person or speaker",
+      "placeholder copy"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "lyft-new-1-21",
+     "src": "assets/portfolio/lyft/lyft-new-1-21.webp",
+     "width": 1440,
+     "height": 1477,
+     "source_width": 1440,
+     "source_height": 1477,
+     "fit": "contain",
+     "caption": "Thank-you page with illustration",
+     "alt": "Lyft: Thank-you page with illustration",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "lyft-new-1-24",
+     "src": "assets/portfolio/lyft/lyft-new-1-24.webp",
+     "width": 1440,
+     "height": 699,
+     "source_width": 1440,
+     "source_height": 699,
+     "fit": "contain",
+     "caption": "Webinar hero with CTA",
+     "alt": "Lyft: Webinar hero with CTA",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "lyft-new-1-2"
+  },
+  {
+   "slug": "guardant-health",
+   "title": "Guardant Health",
+   "discipline": "Event invites and booth graphics",
+   "media": [
+    {
+     "id": "guardant-asco-D",
+     "src": "assets/portfolio/guardant-health/guardant-asco-D.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Blood-drop invite without person photo",
+     "alt": "Guardant Health: Blood-drop invite without person photo",
+     "flags": [
+      "claims to verify"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "guardant-asco-G",
+     "src": "assets/portfolio/guardant-health/guardant-asco-G.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Skyline venue invite, distinct",
+     "alt": "Guardant Health: Skyline venue invite, distinct",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "guardant-asco-D"
+  },
+  {
+   "slug": "apollo",
+   "title": "Apollo GraphQL Summit",
+   "discipline": "Event identity and screens",
+   "media": [
+    {
+     "id": "apollo-001-p01",
+     "src": "assets/portfolio/apollo/apollo-001-p01.webp",
+     "width": 1920,
+     "height": 234,
+     "source_width": 4301,
+     "source_height": 525,
+     "fit": "contain",
+     "caption": "Keynote screens exploration A (light bg pattern)",
+     "alt": "Apollo GraphQL Summit: Keynote screens exploration A (light bg pattern)",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-001-p02",
+     "src": "assets/portfolio/apollo/apollo-001-p02.webp",
+     "width": 1920,
+     "height": 234,
+     "source_width": 4301,
+     "source_height": 525,
+     "fit": "contain",
+     "caption": "Distinct keynote exploration B (dark, orange accent)",
+     "alt": "Apollo GraphQL Summit: Distinct keynote exploration B (dark, orange accent)",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-002-p1",
+     "src": "assets/portfolio/apollo/apollo-002-p1.webp",
+     "width": 1920,
+     "height": 1112,
+     "source_width": 2615,
+     "source_height": 1514,
+     "fit": "contain",
+     "caption": "Windows Above Entrance: orange panels + logo",
+     "alt": "Apollo GraphQL Summit: Windows Above Entrance: orange panels + logo",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-002-p2",
+     "src": "assets/portfolio/apollo/apollo-002-p2.webp",
+     "width": 1920,
+     "height": 1112,
+     "source_width": 2615,
+     "source_height": 1514,
+     "fit": "contain",
+     "caption": "Windows: dark panels with session titles",
+     "alt": "Apollo GraphQL Summit: Windows: dark panels with session titles",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-002-p3",
+     "src": "assets/portfolio/apollo/apollo-002-p3.webp",
+     "width": 1920,
+     "height": 1112,
+     "source_width": 2615,
+     "source_height": 1514,
+     "fit": "contain",
+     "caption": "Windows: orange arches with session titles",
+     "alt": "Apollo GraphQL Summit: Windows: orange arches with session titles",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-003-p1",
+     "src": "assets/portfolio/apollo/apollo-003-p1.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fit": "contain",
+     "caption": "Registration reception: Welcome Apollonauts, 1920x1080",
+     "alt": "Apollo GraphQL Summit: Registration reception: Welcome Apollonauts, 1920x1080",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-003-p3",
+     "src": "assets/portfolio/apollo/apollo-003-p3.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fit": "contain",
+     "caption": "Registration reception: Apollo logo screen",
+     "alt": "Apollo GraphQL Summit: Registration reception: Apollo logo screen",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-004-p1",
+     "src": "assets/portfolio/apollo/apollo-004-p1.webp",
+     "width": 1920,
+     "height": 1512,
+     "source_width": 1975,
+     "source_height": 1555,
+     "fit": "contain",
+     "caption": "Step-and-repeat wall, dark with 2024 New York City",
+     "alt": "Apollo GraphQL Summit: Step-and-repeat wall, dark with 2024 New York City",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-004-p3",
+     "src": "assets/portfolio/apollo/apollo-004-p3.webp",
+     "width": 1920,
+     "height": 1512,
+     "source_width": 1975,
+     "source_height": 1555,
+     "fit": "contain",
+     "caption": "Step-and-repeat wall, light colorway",
+     "alt": "Apollo GraphQL Summit: Step-and-repeat wall, light colorway",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-005-p7",
+     "src": "assets/portfolio/apollo/apollo-005-p7.webp",
+     "width": 1920,
+     "height": 5008,
+     "source_width": 2880,
+     "source_height": 7512,
+     "fit": "contain",
+     "caption": "Agenda meterboard, text-led layout without photos",
+     "alt": "Apollo GraphQL Summit: Agenda meterboard, text-led layout without photos",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-012",
+     "src": "assets/portfolio/apollo/apollo-012.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Agenda meter boards, three halls",
+     "alt": "Apollo GraphQL Summit: Agenda meter boards, three halls",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-013",
+     "src": "assets/portfolio/apollo/apollo-013.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Apollo lounge signage set: backdrop, meterboard, tabletop sign",
+     "alt": "Apollo GraphQL Summit: Apollo lounge signage set: backdrop, meterboard, tabletop sign",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-001-p03",
+     "src": "assets/portfolio/apollo/apollo-001-p03.webp",
+     "width": 1920,
+     "height": 234,
+     "source_width": 4301,
+     "source_height": 525,
+     "fit": "contain",
+     "caption": "Hall 1 keynote exploration: orange colourway, Lorem ipsum example screens (user OK'd placeholder)",
+     "alt": "Apollo GraphQL Summit: Hall 1 keynote exploration: orange colourway, Lorem ipsum example screens (user OK'd placeholder)",
+     "flags": [
+      "placeholder copy"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-001-p04",
+     "src": "assets/portfolio/apollo/apollo-001-p04.webp",
+     "width": 1920,
+     "height": 234,
+     "source_width": 4301,
+     "source_height": 525,
+     "fit": "contain",
+     "caption": "Hall 1 keynote exploration: light drip pattern, orange wordmark",
+     "alt": "Apollo GraphQL Summit: Hall 1 keynote exploration: light drip pattern, orange wordmark",
+     "flags": [
+      "placeholder copy"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-001-p07",
+     "src": "assets/portfolio/apollo/apollo-001-p07.webp",
+     "width": 1920,
+     "height": 234,
+     "source_width": 4301,
+     "source_height": 525,
+     "fit": "contain",
+     "caption": "Hall 1 keynote exploration: arch pattern",
+     "alt": "Apollo GraphQL Summit: Hall 1 keynote exploration: arch pattern",
+     "flags": [
+      "placeholder copy"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-019-s01",
+     "src": "assets/portfolio/apollo/apollo-019-s01.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Visual Identity V1.0 title slide",
+     "alt": "Apollo GraphQL Summit: Visual Identity V1.0 title slide",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-020-s01",
+     "src": "assets/portfolio/apollo/apollo-020-s01.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Welcome to GraphQL Summit reception screen",
+     "alt": "Apollo GraphQL Summit: Welcome to GraphQL Summit reception screen",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-020-s05",
+     "src": "assets/portfolio/apollo/apollo-020-s05.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Facilities wayfinding screen with icons",
+     "alt": "Apollo GraphQL Summit: Facilities wayfinding screen with icons",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-020-s07",
+     "src": "assets/portfolio/apollo/apollo-020-s07.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Sessions are being recorded screen",
+     "alt": "Apollo GraphQL Summit: Sessions are being recorded screen",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "apollo-001-p01"
+  },
+  {
+   "slug": "near-horizons",
+   "title": "Near Horizons",
+   "discipline": "Investor presentation design",
+   "media": [
+    {
+     "id": "near-horizons-001",
+     "src": "assets/portfolio/near-horizons/near-horizons-001.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Cover",
+     "alt": "Near Horizons: Cover",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-002",
+     "src": "assets/portfolio/near-horizons/near-horizons-002.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Positioning statement slide",
+     "alt": "Near Horizons: Positioning statement slide",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-005",
+     "src": "assets/portfolio/near-horizons/near-horizons-005.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Venture builder divider",
+     "alt": "Near Horizons: Venture builder divider",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-006",
+     "src": "assets/portfolio/near-horizons/near-horizons-006.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Investment approach divider",
+     "alt": "Near Horizons: Investment approach divider",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-009",
+     "src": "assets/portfolio/near-horizons/near-horizons-009.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Focus and opportunity divider",
+     "alt": "Near Horizons: Focus and opportunity divider",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "near-horizons-001"
+  },
+  {
+   "slug": "expel",
+   "title": "Expel",
+   "discipline": "Event presentation system",
+   "media": [
+    {
+     "id": "expel-001",
+     "src": "assets/portfolio/expel/expel-001.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "ELEVATE RKO26 opening slide with event mark",
+     "alt": "Expel: ELEVATE RKO26 opening slide with event mark",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-003",
+     "src": "assets/portfolio/expel/expel-003.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Welcome Back for Day 2 slide",
+     "alt": "Expel: Welcome Back for Day 2 slide",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-005",
+     "src": "assets/portfolio/expel/expel-005.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Power of AND narrative opener",
+     "alt": "Expel: Power of AND narrative opener",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-006",
+     "src": "assets/portfolio/expel/expel-006.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "AND narrative example, defenders pair",
+     "alt": "Expel: AND narrative example, defenders pair",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "expel-001"
+  },
+  {
+   "slug": "byron",
+   "title": "Byron",
+   "discipline": "Concept storyboards, not a finished film",
+   "media": [
+    {
+     "id": "byron-002",
+     "src": "assets/portfolio/byron/byron-002.webp",
+     "width": 1334,
+     "height": 750,
+     "source_width": 1334,
+     "source_height": 750,
+     "fit": "contain",
+     "caption": "Icon vocabulary",
+     "alt": "Byron: Icon vocabulary",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "byron-003",
+     "src": "assets/portfolio/byron/byron-003.webp",
+     "width": 1334,
+     "height": 750,
+     "source_width": 1334,
+     "source_height": 750,
+     "fit": "contain",
+     "caption": "Colour pills motion system",
+     "alt": "Byron: Colour pills motion system",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "byron-005",
+     "src": "assets/portfolio/byron/byron-005.webp",
+     "width": 1334,
+     "height": 750,
+     "source_width": 1334,
+     "source_height": 750,
+     "fit": "contain",
+     "caption": "Six-frame narrative part 1",
+     "alt": "Byron: Six-frame narrative part 1",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "byron-006",
+     "src": "assets/portfolio/byron/byron-006.webp",
+     "width": 1334,
+     "height": 750,
+     "source_width": 1334,
+     "source_height": 750,
+     "fit": "contain",
+     "caption": "Six-frame narrative part 2",
+     "alt": "Byron: Six-frame narrative part 2",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "byron-009",
+     "src": "assets/portfolio/byron/byron-009.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Trace the number to its source",
+     "alt": "Byron: Trace the number to its source",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "byron-012",
+     "src": "assets/portfolio/byron/byron-012.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Review made visible storyboard",
+     "alt": "Byron: Review made visible storyboard",
+     "flags": [],
+     "release": "private-preview"
+    }
+   ],
+   "cover": "byron-002"
+  }
+ ]
+}
