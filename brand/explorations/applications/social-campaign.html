@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The Forge HQ | Social campaign study (ART-011)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="applications.css">
+<style>
+.post{position:relative;display:flex;flex-direction:column;padding:64px;width:1080px}
+.post .field{position:absolute;left:0;top:0;width:100%}
+.post .lab{font:24px var(--mono);letter-spacing:.14em;text-transform:uppercase;position:relative}
+.post .body{position:relative;margin-top:auto}
+.post h2{font:400 144px/1 var(--display);margin:0 0 24px;padding-bottom:.16em}
+.post p.sup{font:400 32px/1.4 var(--sans);margin:0 0 40px;max-width:20em}
+.post .lk img{width:280px;height:auto;display:block}
+.post .hl{height:1px;background:currentColor;opacity:.3;margin:0 0 24px}
+.t-define{background:var(--stone);color:var(--ink)}.t-define p.sup{color:var(--graphite)}
+.t-express{background:var(--ink);color:var(--stone)}.t-express p.sup{color:var(--ash)}
+.t-evolve{background:var(--stone-light);color:var(--ink)}.t-evolve p.sup{color:var(--graphite)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:flex-start}
+.cap{max-width:68ch;color:var(--stone)}
+</style></head><body>
+<div class="study-head"><h1>Social campaign study: Define. Express. Evolve.</h1><span class="mono">ART-011 · 1080 × 1350 · 1080 × 1080 · 1080 × 1920 · private review</span></div>
+<p class="prov"><b>Provenance.</b> Authentic: canonical lockups (unmodified SVG) and the approved discipline architecture and copy. Procedural: the line, dot and arc fields are seeded geometry from procedural.js, <b>not handmade</b>. Static by default; the optional six-second sequence (formation, rhythm, stillness) runs on request and never under reduced motion. Colours per piece: Define Stone and Ink, Express Ink and Stone (one Ember dot), Evolve Stone Light and Ink (Ember appears once per piece only on Ink).</p>
+<div class="stage"><button class="btn" id="seq" aria-pressed="false">Play six-second sequence</button>
+<p class="cap">Three disciplines. One creative practice. The Forge HQ brings together strategy, design and technology to help brands define, express and evolve.</p>
+<div id="rows"></div></div>
+<script src="procedural.js"></script><script src="fit.js"></script>
+<script>
+var P=[{k:'define',lab:'01 / Brand &amp; strategy',h:'Define.',s:'Find what makes you distinct.',mode:'line',seed:3,lk:'ink',colors:{stroke:'#132029',ember:'#132029'}},
+{k:'express',lab:'02 / Design &amp; experience',h:'Express.',s:'Bring that difference to life.',mode:'dot',seed:4,lk:'stone',colors:{stroke:'#d2d3cf',ember:'#ef6c22'}},
+{k:'evolve',lab:'03 / Systems &amp; innovation',h:'Evolve.',s:'Build for what comes next.',mode:'arc',seed:6,lk:'ink',colors:{stroke:'#132029',ember:'#132029'}}];
+var F=[['1080 × 1350 primary',1350],['1080 × 1080',1080],['1080 × 1920',1920]],root=document.getElementById('rows');
+F.forEach(function(fm){var h=document.createElement('h2');h.className='mono';h.textContent=fm[0];h.style.margin='0 0 16px';root.appendChild(h);var row=document.createElement('div');row.className='row';row.style.marginBottom='64px';
+P.forEach(function(p){var wrap=document.createElement('div');wrap.className='fit-wrap';wrap.dataset.max='0.3';wrap.dataset.maxh='640';
+var gh=Math.round(fm[1]*(fm[1]===1920?0.56:0.5));
+wrap.innerHTML='<div class="fit" data-w="1080" data-h="'+fm[1]+'"><article class="post t-'+p.k+' board" style="height:'+fm[1]+'px" aria-label="'+p.h+' '+p.s+'"><div class="field" style="height:'+gh+'px">'+ForgeProcedural.svg(1080,gh,{mode:p.mode,seed:p.seed,variation:80,pathLength:true,colors:p.colors,label:'Procedural '+p.mode+' field'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" ')+'</div><span class="lab">'+p.lab+'</span><div class="body"><div class="hl"></div><h2>'+p.h+'</h2><p class="sup">'+p.s+'</p><div class="lk"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-'+p.lk+'.svg" alt="The Forge HQ"></div></div></article></div>';
+row.appendChild(wrap);});root.appendChild(row);});
+var b=document.getElementById('seq');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.disabled=true;b.textContent='Sequence off (reduced motion)'}
+b.onclick=function(){document.querySelectorAll('.post').forEach(function(a){a.classList.remove('play');void a.offsetWidth;a.style.setProperty('--dur','2600ms');a.style.setProperty('--stagger','40ms');a.classList.add('play')});b.setAttribute('aria-pressed','true');setTimeout(function(){b.setAttribute('aria-pressed','false')},6000)};
+window.dispatchEvent(new Event('resize'));
+</script></body></html>

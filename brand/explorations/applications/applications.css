@@ -1,0 +1,30 @@
+/* The Forge HQ | application studies (private review). Tokens mirror brand/design-system/tokens.json. */
+:root{--ink:#132029;--ink-raised:#243038;--stone:#d2d3cf;--stone-light:#e6e7e5;--ember:#ef6c22;--amber:#e8aa4e;--ash:#afa9a2;--graphite:#383738;
+--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;
+--display:"Instrument Serif","Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#0c141a;color:var(--stone);font:16px/1.5 var(--sans)}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.study-head{padding:var(--space-4) var(--space-5);border-bottom:1px solid #2b3a43;display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);justify-content:space-between;align-items:baseline}
+.study-head h1{margin:0;font:400 28px/1.2 var(--display)}
+.mono{font:12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.prov{max-width:68ch;padding:var(--space-3) var(--space-5);color:var(--ash);font-size:14px}
+.prov b{color:var(--stone);font-weight:600}
+.stage{padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
+.fit{transform-origin:top left}
+.fit-wrap{overflow:hidden}
+.btn{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0 var(--space-4);border:1px solid var(--stone);background:transparent;color:var(--stone);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--stone);color:var(--ink)}
+/* artboard base */
+.board{position:relative;overflow:hidden}
+.board svg.field{position:absolute;display:block}
+.board .lockup{display:block;height:auto}
+.hair{height:1px;background:currentColor;opacity:.3}
+.italic{font-style:italic}
+.d-serif{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;padding-bottom:.16em}
+/* formation: stroke draw-in using pathLength=1 */
+.play .prim{animation:form var(--dur,800ms) ease-out both;animation-delay:calc(var(--i) * var(--stagger,12ms))}
+@keyframes form{from{opacity:0}to{}}
+.play path.prim{stroke-dasharray:1;stroke-dashoffset:1;animation-name:draw}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.play .prim{animation:none!important;stroke-dashoffset:0!important}}

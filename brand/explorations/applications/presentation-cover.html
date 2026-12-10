@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The Forge HQ | Presentation cover study (ART-010)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="applications.css">
+<style>
+.cover{width:1920px;height:1080px;background:var(--ink);color:var(--stone);position:relative;padding:96px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;grid-template-rows:auto 1fr auto}
+.cover .lab{font:14px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.cover .top{grid-column:1/-1;display:flex;justify-content:space-between}
+.cover .title{grid-column:1/7;align-self:center;position:relative}
+.cover h1{font:400 96px/1.02 var(--display);margin:0 0 24px;padding-bottom:.16em;color:var(--stone)}
+.cover p.sup{font:400 28px/1.4 var(--sans);color:var(--ash);margin:0 0 40px;max-width:24em}
+.cover .gfx{grid-column:7/-1;grid-row:2;position:relative;margin-left:24px}
+.cover .gfx svg{width:100%;height:100%;display:block}
+.cover .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(210,211,207,.22);padding-top:24px}
+.cover .foot img{width:240px;height:auto;display:block}
+.cover .ctl{position:absolute;left:96px;top:96px}
+</style></head><body>
+<div class="study-head"><h1>Presentation cover study</h1><span class="mono">ART-010 · 1920 × 1080 · private review</span></div>
+<p class="prov"><b>Provenance.</b> Authentic: canonical Stone lockup (unmodified SVG) and approved copy. Procedural: the arc field is seeded geometry from procedural.js. Slide content is live DOM text and SVG, so it is editable. The default is static; the optional 800 ms formation runs when you press the button (and never under reduced motion).</p>
+<div class="stage"><button class="btn" id="play" aria-pressed="false">Play 800 ms formation</button>
+<div class="fit-wrap" data-max="0.85"><div class="fit" data-w="1920" data-h="1080">
+<section class="cover" id="cv" aria-label="Presentation cover: Ideas worth making.">
+<div class="top"><span class="lab">01 / Studio introduction</span><span class="lab">Strategy / Design / Technology</span></div>
+<div class="title"><h1>Ideas <span class="italic">worth making.</span></h1><p class="sup">An independent creative collective.</p></div>
+<div class="gfx" id="gx"></div>
+<div class="foot"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-stone.svg" alt="The Forge HQ"><span class="lab">The Forge HQ</span></div>
+</section></div></div></div>
+<script src="procedural.js"></script><script src="fit.js"></script>
+<script>
+document.getElementById('gx').innerHTML=ForgeProcedural.svg(840,620,{mode:'arc',seed:5,variation:78,pathLength:true,colors:{stroke:'#d2d3cf',ember:'#ef6c22'},label:'Procedural arc field'});
+var b=document.getElementById('play'),cv=document.getElementById('cv');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.disabled=true;b.textContent='Formation off (reduced motion)'}
+b.onclick=function(){cv.classList.remove('play');void cv.offsetWidth;cv.style.setProperty('--dur','800ms');cv.classList.add('play');b.setAttribute('aria-pressed','true');setTimeout(function(){b.setAttribute('aria-pressed','false')},1200)};
+</script></body></html>

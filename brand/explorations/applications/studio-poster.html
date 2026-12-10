@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The Forge HQ | Studio poster study (ART-009)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="applications.css">
+<style>
+@page{size:420mm 594mm;margin:0}
+.poster{width:420mm;height:594mm;background:var(--stone);color:var(--ink);position:relative;padding:24mm;display:grid;grid-template-columns:repeat(6,1fr);column-gap:6mm;grid-template-rows:1fr auto;overflow:hidden}
+.poster .field{left:0;top:0;width:100%;height:300mm}
+.poster .top{grid-column:1/-1;position:relative;display:flex;justify-content:space-between;font:10pt var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.poster .low{grid-column:1/-1;grid-row:2;position:relative}
+.poster h2{font:400 112pt/1 var(--display);margin:0 0 12mm;padding-bottom:.16em;letter-spacing:-.01em}
+.poster .rowline{display:grid;grid-template-columns:repeat(6,1fr);column-gap:6mm;border-top:.3mm solid rgba(19,32,41,.4);padding-top:8mm}
+.poster p.stmt{grid-column:1/5;margin:0;font:16pt/1.5 var(--sans);max-width:68ch}
+.poster .lk{grid-column:5/-1;justify-self:end;align-self:end}
+.poster .lk img{width:70mm;height:auto;display:block}
+.poster .mono2{font:10pt var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.poster .emb{position:absolute;right:24mm;top:150mm;width:14mm;height:14mm;border-radius:999px;background:var(--ember)}
+@media print{body{background:none}.study-head,.prov,.noprint{display:none}.stage{padding:0}.fit{transform:none!important}.fit-wrap{width:auto!important;height:auto!important}}
+</style></head><body>
+<div class="study-head noprint"><h1>Studio poster study</h1><span class="mono">ART-009 · A2 portrait 420 × 594 mm · private review</span></div>
+<p class="prov noprint"><b>Provenance.</b> Authentic: the canonical Ink lockup (unmodified SVG) and the approved manifesto copy. Procedural: the line field is seeded geometry from procedural.js, a controlled study, <b>not a handmade scan</b>. Genuine ink drawings or graphite studies can replace it when supplied. The Ember circle is decorative only on Stone. Print: use the browser print dialog, paper A2, no margins.</p>
+<div class="stage"><div class="fit-wrap" data-max="0.62" data-maxh="900"><div class="fit" data-w="1587" data-h="2245" style="width:420mm;height:594mm">
+<article class="poster" aria-label="Studio poster: Precision without perfection">
+<div id="pf" class="field" style="position:absolute"></div>
+<div class="top"><span>The Forge HQ</span><span>Strategy / Design / Technology</span></div>
+<i class="emb" aria-hidden="true"></i>
+<div class="low"><h2>Precision <span class="italic">without perfection.</span></h2>
+<div class="rowline"><p class="stmt">Beauty is not the absence of imperfection. It is the relationship between order and irregularity.</p>
+<div class="lk"><img src="../../design-system/assets/Logo/forge-lockup-horizontal-ink.svg" alt="The Forge HQ"></div></div></div>
+</article></div></div></div>
+<script src="procedural.js"></script><script src="fit.js"></script>
+<script>
+var host=document.getElementById('pf');
+host.innerHTML=ForgeProcedural.svg(1587,1134,{mode:'line',seed:7,variation:70,colors:{stroke:'#132029',ember:'#132029'},label:'Procedural line field, not a handmade scan'});
+var s=host.firstChild;s.style.width='100%';s.style.height='100%';s.setAttribute('preserveAspectRatio','xMidYMid slice');
+</script></body></html>

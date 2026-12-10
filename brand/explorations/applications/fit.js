@@ -1,0 +1,3 @@
+/* Scale fixed-size artboards (.fit, with data-w/data-h) to the available width for on-screen review. Print and export use the unscaled size. */
+(function(){function run(){document.querySelectorAll('.fit-wrap').forEach(function(w){var f=w.querySelector('.fit');var W=+f.dataset.w,H=+f.dataset.h;var max=+(w.dataset.max||0.9);var avail=Math.min(w.parentNode.clientWidth,window.innerWidth-80);var s=Math.min(max,avail/W);if(w.dataset.maxh){s=Math.min(s,+w.dataset.maxh/H)}f.style.transform='scale('+s+')';w.style.width=(W*s)+'px';w.style.height=(H*s)+'px';});}
+window.addEventListener('resize',run);window.addEventListener('load',run);run();})();
