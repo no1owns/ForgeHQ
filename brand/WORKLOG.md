@@ -76,3 +76,8 @@
 - Expel now 11 selected / 7 candidate / 20 excluded: adds collage, report-cover showcase, web-page mockup grid, booth-photo mix and video-stills layouts. Roadmap, win-rate and upcoming-campaign slides stay withheld.
 - Rights flags: customer logos on Expel slides, Near Horizons track-record figures and third-party logos, territory map shareability, team-portrait consent.
 - Not yet reviewed: Expel deck slides 45 to 67. No push, PR, merge or deploy.
+
+## 2026-12-10 | Claude | Elation display ads added to private review (uncommitted)
+- Source: owner-supplied Display Ads Figma (Practice Checklist and Developer campaigns). Added five section boards at 1x native proportions (no upscaling): square and rectangle, leaderboard, skyscraper, Developer orange (selected) and Developer blue (candidate, colour-only variant). Elation now 8 selected / 3 candidate / 7 excluded.
+- Flags: photos are credited by filename (Debra Snyder, Willa Kveta and others), so image licensing needs owner confirmation; Developer sizes are small on the board. Mobile sizes not exported yet.
+- QA rerun clean (desktop and mobile). No push, PR, merge or deploy.

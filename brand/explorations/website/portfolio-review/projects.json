@@ -309,6 +309,58 @@
       "claims to verify"
      ],
      "release": "private-preview"
+    },
+    {
+     "id": "elation-ad-board-square-rectangle",
+     "src": "assets/portfolio/elation-health/elation-ad-board-square-rectangle.webp",
+     "width": 1920,
+     "height": 1183,
+     "source_width": 2480,
+     "source_height": 1528,
+     "fit": "contain",
+     "caption": "Practice Checklist display ads, square and rectangle sizes (200x200 to Netboard 580x400), board at 1x native proportions",
+     "alt": "Elation Health: Practice Checklist display ads, square and rectangle sizes (200x200 to Netboard 580x400), board at 1x native proportions",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-ad-board-leaderboard",
+     "src": "assets/portfolio/elation-health/elation-ad-board-leaderboard.webp",
+     "width": 1920,
+     "height": 780,
+     "source_width": 2480,
+     "source_height": 1008,
+     "fit": "contain",
+     "caption": "Practice Checklist leaderboard sizes (468x60 to billboard 970x250)",
+     "alt": "Elation Health: Practice Checklist leaderboard sizes (468x60 to billboard 970x250)",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-ad-board-skyscraper",
+     "src": "assets/portfolio/elation-health/elation-ad-board-skyscraper.webp",
+     "width": 1598,
+     "height": 1528,
+     "source_width": 1598,
+     "source_height": 1528,
+     "fit": "contain",
+     "caption": "Practice Checklist skyscraper sizes (120x600 to 300x1050)",
+     "alt": "Elation Health: Practice Checklist skyscraper sizes (120x600 to 300x1050)",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "elation-ad-board-developer-orange",
+     "src": "assets/portfolio/elation-health/elation-ad-board-developer-orange.webp",
+     "width": 1920,
+     "height": 1183,
+     "source_width": 2480,
+     "source_height": 1528,
+     "fit": "contain",
+     "caption": "Developer display ads, cream field, orange CTA",
+     "alt": "Elation Health: Developer display ads, cream field, orange CTA",
+     "flags": [],
+     "release": "private-preview"
     }
    ],
    "cover": "elation-1-3491"
