@@ -1,5 +1,5 @@
 # The Forge HQ | Shared brand definition
-Version: 0.3.3 · Baseline: 2026-12-08 · Status: owner-approved GitHub authority; implementation pending
+Version: 0.3.4 · Baseline: 2026-12-10 · Status: owner-approved GitHub authority; website and applications specified, private prototype only
 Source: Claude design-system export dated 2026-12-08. This is a readable baseline, not a replacement for its implementation files. GitHub is the authoritative brand source per CL-017. Until PR #27 is merged, use brand/shared-definition; after an owner-approved merge use the approved main revision. This file and the decision log govern creative decisions; [detailed guidelines](brand/design-system/README.md) and [canonical tokens](brand/design-system/tokens.json) provide implementation detail. Approved decisions take precedence over legacy snapshot wording. See [decisions](brand/DECISIONS.md) and [workflow](brand/WORKFLOW.md).
 
 ## Identity and audience
@@ -117,6 +117,13 @@ Existing export: Button, Link, Eyebrow, Headline, Panel, SiteHeader, Plate, Hero
 
 ## Portfolio and assets
 Publish only client work with confirmed public usage rights and accurate authorship. Do not invent client names, prices, outcomes or contacts. Preserve original client colours and content. NAS is archival, not a critical-path dependency; use approved lightweight previews and optimized web derivatives. Keep private asset pointers and confidential files outside this public repository.
+
+## Approved applications and website specification (v0.3.4)
+Recorded 2026-12-10 from the owner-approved creative direction handoff (`brand/CREATIVE-DIRECTION.md`); approval IDs and the owner's verbatim approvals are in brand/DECISIONS.md (WEB-004 to WEB-010, ART-009 to ART-011, COPY-001 to COPY-004, PORT-001 to PORT-003). The handoff holds the full specifications; this section summarises them and does not replace them.
+- Website: living canvas hero on Ink with exact copy "Ideas worth making. Brands worth building." (second sentence italic), label "Strategy / Design / Technology", then "Selected work." Scroll palette Ink, Ink Raised, Stone, Stone Light, Ink with contrast-safe discrete switches. Reveal 88% scale, 24px offset, 65% opacity to settled, desktop only; reduced motion shows static plates.
+- Portfolio sequence (PORT-001): Ambient.ai, Gong, Still Spring, Apollo, Elation Health, Lyft, Near Horizons, Guardant Health, Expel, Byron. Publication is gated by project clearance (PORT-003) and per-plate checks.
+- Applications: studio poster (A2), presentation cover (1920 x 1080), three-part social campaign (Define, Express, Evolve), each from canonical tokens, type and lockups. Procedural graphics must be labelled as procedural, never as handmade.
+- Status: specified and built only as private review studies. Not launched, not published, not merged. LOGO-003 stands: original lockups only.
 
 ## Scope
 Website is the first application. Future proposals include presentation, document, campaign, social, paid media, email, print, motion, Figma/Canva libraries and agent interoperability. These are not completed capabilities.
