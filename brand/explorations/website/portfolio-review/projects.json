@@ -673,6 +673,58 @@
      "alt": "Apollo GraphQL Summit: Sessions are being recorded screen",
      "flags": [],
      "release": "private-preview"
+    },
+    {
+     "id": "apollo-loop-welcome",
+     "src": "assets/portfolio/apollo/apollo-loop-welcome.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Looping welcome slide: venue and date on arched pattern",
+     "alt": "Apollo GraphQL Summit: Looping welcome slide: venue and date on arched pattern",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-loop-social",
+     "src": "assets/portfolio/apollo/apollo-loop-social.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Looping social slide: hashtag call-out on arch pattern",
+     "alt": "Apollo GraphQL Summit: Looping social slide: hashtag call-out on arch pattern",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-loop-birthday",
+     "src": "assets/portfolio/apollo/apollo-loop-birthday.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Looping attendee celebration slide: event notice with 5-years badge",
+     "alt": "Apollo GraphQL Summit: Looping attendee celebration slide: event notice with 5-years badge",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "apollo-loop-candles",
+     "src": "assets/portfolio/apollo/apollo-loop-candles.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Looping celebration slide: five-candle arch motif with 5-years badge",
+     "alt": "Apollo GraphQL Summit: Looping celebration slide: five-candle arch motif with 5-years badge",
+     "flags": [],
+     "release": "private-preview"
     }
    ],
    "cover": "apollo-001-p01"
@@ -709,6 +761,34 @@
      "release": "private-preview"
     },
     {
+     "id": "near-horizons-003",
+     "src": "assets/portfolio/near-horizons/near-horizons-003.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Team slide with named partners, portfolio logos and track-record figures",
+     "alt": "Near Horizons: Team slide with named partners, portfolio logos and track-record figures",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-004",
+     "src": "assets/portfolio/near-horizons/near-horizons-004.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Origin timeline with named founders",
+     "alt": "Near Horizons: Origin timeline with named founders",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
      "id": "near-horizons-005",
      "src": "assets/portfolio/near-horizons/near-horizons-005.webp",
      "width": 1920,
@@ -735,6 +815,21 @@
      "release": "private-preview"
     },
     {
+     "id": "near-horizons-008",
+     "src": "assets/portfolio/near-horizons/near-horizons-008.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Complementary skills slide with founders photo",
+     "alt": "Near Horizons: Complementary skills slide with founders photo",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
      "id": "near-horizons-009",
      "src": "assets/portfolio/near-horizons/near-horizons-009.webp",
      "width": 1920,
@@ -744,6 +839,71 @@
      "fit": "contain",
      "caption": "Focus and opportunity divider",
      "alt": "Near Horizons: Focus and opportunity divider",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-deck-n12",
+     "src": "assets/portfolio/near-horizons/near-horizons-deck-n12.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Photo + statement layout (boats photo, sun mark)",
+     "alt": "Near Horizons: Photo + statement layout (boats photo, sun mark)",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-deck-n19",
+     "src": "assets/portfolio/near-horizons/near-horizons-deck-n19.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Case study layout: portrait + product screenshot (Sleuth Insights)",
+     "alt": "Near Horizons: Case study layout: portrait + product screenshot (Sleuth Insights)",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-deck-n05",
+     "src": "assets/portfolio/near-horizons/near-horizons-deck-n05.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Timeline diagram layout",
+     "alt": "Near Horizons: Timeline diagram layout",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-deck-n23",
+     "src": "assets/portfolio/near-horizons/near-horizons-deck-n23.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Chart layout",
+     "alt": "Near Horizons: Chart layout",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "near-horizons-deck-n37",
+     "src": "assets/portfolio/near-horizons/near-horizons-deck-n37.webp",
+     "width": 1920,
+     "height": 1079,
+     "source_width": 2000,
+     "source_height": 1124,
+     "fit": "contain",
+     "caption": "Circular photo + statement layout",
+     "alt": "Near Horizons: Circular photo + statement layout",
      "flags": [],
      "release": "private-preview"
     }
@@ -804,6 +964,103 @@
      "fit": "contain",
      "caption": "AND narrative example, defenders pair",
      "alt": "Expel: AND narrative example, defenders pair",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-team-grid",
+     "src": "assets/portfolio/expel/expel-full-team-grid.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Team headshot grid, 18 named-staff portraits without names",
+     "alt": "Expel: Team headshot grid, 18 named-staff portraits without names",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-two-people",
+     "src": "assets/portfolio/expel/expel-full-two-people.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Two named team members with roles on brand wave",
+     "alt": "Expel: Two named team members with roles on brand wave",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-quote-strike",
+     "src": "assets/portfolio/expel/expel-full-quote-strike.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Customer-quote slide with intentional strikethrough edits",
+     "alt": "Expel: Customer-quote slide with intentional strikethrough edits",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-engage-collage",
+     "src": "assets/portfolio/expel/expel-full-engage-collage.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Collage layout: webinar, exec board, event photos",
+     "alt": "Expel: Collage layout: webinar, exec board, event photos",
+     "flags": [
+      "real person or speaker"
+     ],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-demand-reports",
+     "src": "assets/portfolio/expel/expel-full-demand-reports.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Asset-showcase layout: report covers",
+     "alt": "Expel: Asset-showcase layout: report covers",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-progress-booth",
+     "src": "assets/portfolio/expel/expel-full-progress-booth.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Mixed layout: email/landing mockups + trade-show booth photo",
+     "alt": "Expel: Mixed layout: email/landing mockups + trade-show booth photo",
+     "flags": [],
+     "release": "private-preview"
+    },
+    {
+     "id": "expel-full-capture-pages",
+     "src": "assets/portfolio/expel/expel-full-capture-pages.webp",
+     "width": 1920,
+     "height": 1080,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Web page mockups grid by funnel type",
+     "alt": "Expel: Web page mockups grid by funnel type",
      "flags": [],
      "release": "private-preview"
     }

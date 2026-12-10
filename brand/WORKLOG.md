@@ -69,3 +69,10 @@
 - Tests: Playwright desktop 1440 and mobile 390, keyboard focus order, reduced motion; no console errors or 404s, no horizontal scroll.
 - Unresolved: Guardant thin; Apollo looping deck, Canva master folder, Expel full deck, gong-016 (node 22:50 not found), gong-017/018 not retrieved; rights/privacy flags (real speakers, clinical and product claims, Near Horizons deal terms, Apollo credential and QR slides, Byron notes sidebars) need owner clearance.
 - Next: owner reviews prototype and clears publication per project. No push, PR, merge or deploy without approval.
+
+## 2026-12-10 | Claude | imagery-first broadening for Near Horizons and Expel (uncommitted)
+- Owner direction: prioritise imagery and layout range; exclude only sensitive-info slides (names and real people allowed).
+- Near Horizons now 13 selected / 5 candidate / 3 excluded: adds photo+statement, case study with product screenshot, timeline diagram, research chart and matrix chart layouts. Deal terms, fund economics, investments and returns slides stay withheld.
+- Expel now 11 selected / 7 candidate / 20 excluded: adds collage, report-cover showcase, web-page mockup grid, booth-photo mix and video-stills layouts. Roadmap, win-rate and upcoming-campaign slides stay withheld.
+- Rights flags: customer logos on Expel slides, Near Horizons track-record figures and third-party logos, territory map shareability, team-portrait consent.
+- Not yet reviewed: Expel deck slides 45 to 67. No push, PR, merge or deploy.
