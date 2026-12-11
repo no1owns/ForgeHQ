@@ -155,3 +155,34 @@ header.site nav a[aria-current=page]{text-decoration:underline;text-underline-of
  .hero .ctrl #jump{display:none}
  .hero .hint{display:none}
 }
+
+/* Continuous editorial gallery: a shared surface, artwork-led rhythm. */
+#work,.work-head,#projects{background:var(--stone-light);color:var(--ink);--surface:var(--stone-light);--text:var(--ink);--text-muted:var(--graphite);--rule:#13202938;--focus:var(--ink)}
+.work-head{padding-bottom:var(--space-5)}
+#projects .project{padding:var(--space-5) var(--margin) var(--space-7);background:transparent;color:var(--text)}
+#projects .project + .project{padding-top:var(--space-5)}
+#projects .tcap{border-top:1px solid var(--rule);margin-top:var(--space-3)}
+#projects .project:last-child{padding-bottom:var(--space-6)}
+#work .more{padding-top:var(--space-3);padding-bottom:var(--space-7)}
+/* One gallery ground throughout a case study, including its navigation. */
+#case{background:var(--ink);color:var(--stone)}
+#case .case-sec,#case .pager{background:var(--ink);color:var(--stone)}
+#case .case-sec[aria-label="The work"]{padding-bottom:var(--space-4)}
+#case .gallery{row-gap:var(--space-5);align-items:start}
+#case .gallery figure{min-width:0}
+#case .gallery figcaption{overflow-wrap:anywhere}
+#case .next{padding-top:var(--space-6)}
+/* Every agency footer uses the homepage's Ink surface and Stone lockup. */
+footer.site-foot{--surface:var(--ink);--text:var(--stone);--text-muted:var(--ash);--rule:#d2d3cf38;--focus:var(--amber);background:var(--surface);color:var(--text)}
+footer.site-foot nav{column-gap:var(--space-4);row-gap:0}
+footer.site-foot a{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .work-head{padding-bottom:var(--space-4)}
+ #projects .project,#projects .project + .project{padding-top:var(--space-3);padding-bottom:var(--space-6)}
+ #projects .project:last-child{padding-bottom:var(--space-5)}
+ #work .more{padding-bottom:var(--space-6)}
+ #case .gallery{row-gap:var(--space-4)}
+ footer.site-foot{align-items:flex-start;flex-direction:column;gap:var(--space-3)}
+ footer.site-foot nav{width:100%}
+ footer.site-foot small{flex-basis:auto}
+}
