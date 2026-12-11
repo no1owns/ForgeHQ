@@ -1,156 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ForgeHQ — Brand System Design &amp; Strategy</title>
-  <meta name="description" content="ForgeHQ builds design infrastructure that supports the growth of your company. Brand systems, identity, and strategy for growth-stage companies.">
-  <link rel="canonical" href="https://theforgehq.com/">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0a0a0a">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ForgeHQ">
-  <meta property="og:url" content="https://theforgehq.com/">
-  <meta property="og:title" content="ForgeHQ — Brand System Design & Strategy">
-  <meta property="og:description" content="We build design infrastructure that supports the growth of your company.">
-  <meta property="og:image" content="https://theforgehq.com/images/social_share.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ForgeHQ — Brand System Design & Strategy">
-  <meta name="twitter:description" content="We build design infrastructure that supports the growth of your company.">
-  <meta name="twitter:image" content="https://theforgehq.com/images/social_share.jpg">
-  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Forge HQ | Ideas worth making. Brands worth building.</title>
+<meta name="description" content="The Forge HQ is an independent creative collective connecting strategy, design and technology to help organizations define who they are, express what makes them distinct and evolve.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://theforgehq.com/">
+<meta name="theme-color" content="#132029">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Forge HQ"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Forge HQ | Ideas worth making. Brands worth building."><meta property="og:description" content="The Forge HQ is an independent creative collective connecting strategy, design and technology to help organizations define who they are, express what makes them distinct and evolve."><meta property="og:url" content="https://theforgehq.com/">
+<meta property="og:image" content="https://theforgehq.com/assets/site/icons/social-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Forge HQ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Forge HQ | Ideas worth making. Brands worth building."><meta name="twitter:description" content="The Forge HQ is an independent creative collective connecting strategy, design and technology to help organizations define who they are, express what makes them distinct and evolve."><meta name="twitter:image" content="https://theforgehq.com/assets/site/icons/social-share.png">
+<link rel="icon" href="assets/site/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="assets/site/icons/apple-touch-icon.png"><link rel="manifest" href="assets/site/icons/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css"></head>
 <body>
-
-<!-- Nav -->
-<header class="top-nav">
-  <a href="#" class="nav-brand">
-    <img src="images/forgehq-logo.png" alt="ForgeHQ mark">
-    <span class="nav-wordmark">ForgeHQ</span>
-  </a>
-  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Start a project</a></li>
-  </ul>
-</header>
-
-<!-- Hero -->
-<section class="hero">
-  <p class="hero-eyebrow reveal">Brand System Design &amp; Strategy</p>
-  <h1 class="hero-headline reveal">We build <em>design infrastructure</em> that supports the growth of your company.</h1>
-  <p class="hero-sub reveal">
-    Brand Systems <span>&middot;</span> Strategy <span>&middot;</span> Identity
-  </p>
-  <a href="#contact" class="btn-primary reveal">Start a project</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a href="./" aria-label="The Forge HQ, home"><img src="assets/site/logo/forge-lockup-horizontal-stone.svg" alt="The Forge HQ" width="200" height="40"></a>
+<button class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Primary"><a href="./" aria-current="page">Home</a><a href="work/">Work</a><a href="about/">About</a><a href="contact/">Contact</a></nav></header>
+<main id="main">
+<section class="hero s-ink" aria-labelledby="h1">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="copy"><p class="lab mono">Strategy / Design / Technology</p>
+<h1 id="h1">Ideas worth making.<br><em>Brands worth building.</em></h1></div>
+<div class="ctrl" role="group" aria-label="Canvas controls">
+<div class="grp" role="group" aria-label="Graphic mode"><button type="button" data-mode="arc" aria-pressed="true">Arc</button><button type="button" data-mode="dot" aria-pressed="false">Dot</button><button type="button" data-mode="line" aria-pressed="false">Line</button></div>
+<label>Variation <input id="var" type="range" min="0" max="100" value="85" aria-label="Variation"></label>
+<button type="button" id="remix">Remix</button>
+<button type="button" id="pause" aria-pressed="false">Pause</button>
+<button type="button" id="jump">Work</button></div>
+<p class="hint">Move or touch the canvas to reshape it.</p>
 </section>
-
-<!-- Clients ticker -->
-<div class="clients-band">
-  <span class="clients-label">Trusted by</span>
-  <div class="clients-ticker" aria-label="Clients">
-    <span>Lyft</span><span class="dot"></span>
-    <span>Guardant Health</span><span class="dot"></span>
-    <span>Elation Health</span><span class="dot"></span>
-    <span>Gong</span><span class="dot"></span>
-    <span>Ambient</span><span class="dot"></span>
-    <span>Lyft</span><span class="dot"></span>
-    <span>Guardant Health</span><span class="dot"></span>
-    <span>Elation Health</span><span class="dot"></span>
-    <span>Gong</span><span class="dot"></span>
-    <span>Ambient</span><span class="dot"></span>
-  </div>
+<section class="band intro s-raised" aria-labelledby="pos">
+<h2 id="pos">The Forge HQ is an independent creative collective connecting strategy, design and technology.</h2>
+<p>We help organizations define who they are, express what makes them distinct and build the creative foundations that allow them to evolve.</p>
+<div class="cta"><a href="#work">Explore our work</a><a href="contact/">Start a conversation</a></div>
+</section>
+<div id="work" tabindex="-1">
+<section class="band work-head s-raised"><h2>Selected work</h2><p>Different challenges. Different expressions. A collection of work spanning brands, experiences and creative systems.</p></section>
+<div id="projects"><noscript><section class="band s-raised"><p>Scripts are off. Open a project:</p><ul><li><a href="work/case.html?p=ambient-ai">Ambient.ai</a></li><li><a href="work/case.html?p=gong">Gong</a></li><li><a href="work/case.html?p=still-spring">Still Spring</a></li><li><a href="work/case.html?p=apollo">Apollo</a></li><li><a href="work/case.html?p=elation-health">Elation Health</a></li><li><a href="work/case.html?p=lyft">Lyft</a></li><li><a href="work/case.html?p=near-horizons">Near Horizons</a></li><li><a href="work/case.html?p=guardant-health">Guardant Health</a></li><li><a href="work/case.html?p=expel">Expel</a></li><li><a href="work/case.html?p=byron">Byron</a></li></ul></section></noscript></div>
+<div class="more s-light"><a href="work/">View all work</a></div>
 </div>
-
-<!-- Services -->
-<section id="services" class="services">
-  <p class="section-label reveal">What we do</p>
-  <h2 class="section-heading reveal">Design that compounds<br>in value over time.</h2>
-
-  <div class="services-grid">
-
-    <div class="service-card reveal">
-      <div class="service-num">01</div>
-      <h3 class="service-name">Brand System Design</h3>
-      <p class="service-desc">Visual identity, design tokens, component libraries, and style guides built to scale. A cohesive system your team can use without losing the thread.</p>
-    </div>
-
-    <div class="service-card reveal">
-      <div class="service-num">02</div>
-      <h3 class="service-name">Brand Strategy</h3>
-      <p class="service-desc">Positioning, narrative architecture, and the strategic framework to align your brand with your business goals — and keep them aligned as you grow.</p>
-    </div>
-
-    <div class="service-card reveal">
-      <div class="service-num">03</div>
-      <h3 class="service-name">Identity &amp; Expression</h3>
-      <p class="service-desc">Logos, marks, typography, and the full visual language that makes your company instantly recognizable across every surface and touchpoint.</p>
-    </div>
-
-    <div class="service-card reveal">
-      <div class="service-num">04</div>
-      <h3 class="service-name">Design Infrastructure</h3>
-      <p class="service-desc">Governance models, documentation, and team enablement that turn your brand system into a living asset — not a one-time deliverable.</p>
-    </div>
-
-  </div>
+<section class="band s-stone" aria-labelledby="disc"><h2 class="eyebrow" id="disc">What we do</h2>
+<div class="disc">
+<div><p class="eyebrow">Define</p><h3>Brand &amp; strategy</h3><p>Establishing clear identities, narratives and creative direction.</p></div>
+<div><p class="eyebrow">Express</p><h3>Design &amp; experience</h3><p>Bringing brands to life across digital and physical environments.</p></div>
+<div><p class="eyebrow">Evolve</p><h3>Systems &amp; innovation</h3><p>Building adaptable creative systems, tools and experiences.</p></div></div>
 </section>
-
-<!-- About / Approach -->
-<section id="about" class="approach">
-  <div class="approach-rule reveal"></div>
-  <p class="approach-statement reveal">"Great design systems don't just look good — they remove friction from every decision your team makes."</p>
-  <p class="approach-body reveal">ForgeHQ partners with growth-stage companies to create design infrastructure that compounds in value over time. We work upstream — at the level of systems, strategy, and structure — so your brand stays coherent no matter how fast you scale.</p>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="contact">
-  <h2 class="contact-heading reveal">Let's build<br>something <em>lasting.</em></h2>
-  <p class="contact-sub reveal">Tell us about your company and where you're headed. We'll take it from there.</p>
-  <a href="mailto:hello@theforgehq.com" class="contact-email reveal">hello@theforgehq.com</a>
-</section>
-
-<!-- Footer -->
-<footer>
-  <a href="#" class="footer-brand">
-    <img src="images/forgehq-logo.png" alt="ForgeHQ">
-    <span class="footer-wordmark">ForgeHQ</span>
-  </a>
-  <p class="footer-copy">&copy; 2025 ForgeHQ. All rights reserved.</p>
-</footer>
-
-<script>
-(function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var links = document.querySelector('.nav-links');
-  if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.classList.toggle('is-active');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('open');
-        toggle.classList.remove('is-active');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
-})();
-</script>
-
-</body>
-</html>
+<section class="band collective s-light" aria-labelledby="col"><h2 id="col">Good ideas deserve thoughtful execution.</h2>
+<div><p>We bring together creative specialists around the needs of each project, combining thoughtful craftsmanship with systems thinking and emerging technology.</p><p><a href="about/">About the collective</a></p></div></section>
+<section class="band contact s-ink" id="contact" aria-labelledby="c1"><h2 id="c1">Let's make something <em><span class="dot" aria-hidden="true"></span>worth making.</em></h2>
+<p>Have a project in mind, an idea to explore or a creative challenge to solve? We'd like to hear about it.</p>
+<div class="cta"><a href="contact/">Start a conversation</a></div></section>
+</main>
+<footer class="site-foot s-ink"><a href="./" aria-label="The Forge HQ, home"><img src="assets/site/logo/forge-lockup-horizontal-stone.svg" alt="The Forge HQ" width="200" height="40"></a>
+<nav aria-label="Footer"><a href="./">Home</a><a href="work/">Work</a><a href="about/">About</a><a href="contact/">Contact</a><a href="mailto:hello@theforgehq.com">hello@theforgehq.com</a></nav>
+<small>&copy; The Forge HQ</small></footer>
+<script src="assets/site/procedural.js"></script><script src="assets/site/site.js"></script>
+<script>PortfolioReview.home(5);PortfolioReview.menu();</script>
+</body></html>

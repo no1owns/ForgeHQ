@@ -1,4 +1,4 @@
-/* Private portfolio review. Specs: WEB-004 to WEB-010, PORT-001. Tokens mirror brand/design-system/tokens.json. */
+/* The Forge HQ site styles. Specs: WEB-004 to WEB-010, PORT-001. Tokens mirror brand/design-system/tokens.json. */
 :root{--ink:#132029;--ink-raised:#243038;--stone:#d2d3cf;--stone-light:#e6e7e5;--ember:#ef6c22;--amber:#e8aa4e;--ash:#afa9a2;--graphite:#383738;
 --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;
 --display:"Instrument Serif","Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
@@ -20,7 +20,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{padding-left:var(--margin);padding-right:var(--margin)}
 .mono,.eyebrow{font:12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .eyebrow{margin:0;color:var(--text-muted)}
-.banner{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:var(--space-2) var(--margin);background:var(--ink-raised);color:var(--ash);border-bottom:1px solid #d2d3cf38}
 /* header */
 header.site{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--margin);background:var(--ink);color:var(--stone)}
 header.site img{height:40px;width:auto;display:block;min-width:200px}
@@ -123,3 +122,19 @@ footer{padding:var(--space-5) var(--margin);font:12px var(--mono);letter-spacing
  .band{padding:var(--space-6) var(--margin)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal-on .plate{transform:none!important;opacity:1!important}}
+/* site-wide footer and homepage additions */
+footer.site-foot{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;justify-content:space-between;padding:var(--space-5) var(--margin);border-top:1px solid var(--rule)}
+footer.site-foot img{height:40px;width:auto;display:block;min-width:200px}
+footer.site-foot nav{display:flex;gap:var(--space-4);flex-wrap:wrap}
+footer.site-foot a{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer.site-foot a:hover{text-decoration:underline}
+footer.site-foot small{flex-basis:100%;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+header.site nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.collective{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+.collective h2{grid-column:1/span 7;font:400 clamp(40px,5vw,72px)/1.05 var(--display);margin:0;padding-bottom:.1em}
+.collective div{grid-column:9/span 4}
+.collective p{font-size:19px;margin:0 0 var(--space-3)}
+.more{display:flex;justify-content:center;padding:var(--space-6) var(--margin)}
+.more a{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;padding:0 var(--space-4);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.more a:hover{text-decoration:underline}
+@media (max-width:900px){.collective h2,.collective div{grid-column:1/-1}}
