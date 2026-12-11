@@ -193,8 +193,19 @@ window.PortfolioReview = (function () {
     }).catch(function () { main.appendChild(el('div', { 'class': 'case-head' }, [el('h1', { text: 'Project data could not load' })])); });
   }
 
+  /* WEB-012: one-time formation; static markup remains visible without JS. */
+  function closingMotion() {
+    var section = document.getElementById('closing');
+    if (!section || !('IntersectionObserver' in window) || !matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { section.classList.add('formed'); observer.disconnect(); }
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+    observer.observe(section.querySelector('.close-grid'));
+  }
+
   /* CL-011 accessible mobile menu. */
   function menu() {
+    closingMotion();
     var b = document.getElementById('menu'), n = document.getElementById('nav'); if (!b) return;
     b.addEventListener('click', function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
