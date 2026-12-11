@@ -1,0 +1,566 @@
+{
+ "note": "Per-plate review result. pass = shown. omit = repeat, not shown. Owner approved licences, consent, credit and published data on 2026-12-11.",
+ "kinds": [
+  "Finished",
+  "Exploration",
+  "Mockup",
+  "Process",
+  "Motion"
+ ],
+ "projects": {
+  "ambient-ai": {
+   "cover": "ambient-ai-001",
+   "plates": [
+    {
+     "id": "ambient-ai-001",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Exhibition booth, 3D rendering, front view."
+    },
+    {
+     "id": "ambient-ai-002",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Hallway sign for a trade-show booth."
+    },
+    {
+     "id": "ambient-ai-005",
+     "status": "omit",
+     "kind": "Mockup",
+     "caption": ""
+    },
+    {
+     "id": "ambient-ai-006",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Exhibition booth, 3D rendering, side view."
+    },
+    {
+     "id": "ambient-ai-015",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Hexagon pattern study for apparel."
+    }
+   ]
+  },
+  "gong": {
+   "cover": "gong-1-3652",
+   "plates": [
+    {
+     "id": "gong-002",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data graphic, bar chart."
+    },
+    {
+     "id": "gong-004",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "gong-008",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data graphic, channel comparison."
+    },
+    {
+     "id": "gong-009",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data graphic with callout."
+    },
+    {
+     "id": "gong-010",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "gong-1-3652",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Programme banner illustration."
+    },
+    {
+     "id": "gong-int-0-3",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Integration page banner."
+    },
+    {
+     "id": "gong-1-3667",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Podcast logo mark."
+    },
+    {
+     "id": "gong-3-45",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Summit event lockup."
+    }
+   ]
+  },
+  "still-spring": {
+   "cover": "still-spring-002",
+   "plates": [
+    {
+     "id": "still-spring-002",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Logo lockup."
+    },
+    {
+     "id": "still-spring-003",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Identity guidelines, working draft."
+    },
+    {
+     "id": "still-spring-004",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Website page design."
+    }
+   ]
+  },
+  "elation-health": {
+   "cover": "elation-1-3491",
+   "plates": [
+    {
+     "id": "elation-1-3491",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Social tile announcing a product API."
+    },
+    {
+     "id": "elation-102-13",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Partner integration announcement card."
+    },
+    {
+     "id": "elation-k-16-7",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Brochure, outside spread."
+    },
+    {
+     "id": "elation-k-114-2",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Brochure, inside spread."
+    },
+    {
+     "id": "elation-ad-board-square-rectangle",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Display ads, square and rectangle sizes."
+    },
+    {
+     "id": "elation-ad-board-leaderboard",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Display ads, leaderboard sizes."
+    },
+    {
+     "id": "elation-ad-board-skyscraper",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Display ads, skyscraper sizes."
+    },
+    {
+     "id": "elation-ad-board-developer-orange",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Display ads, developer campaign."
+    }
+   ]
+  },
+  "lyft": {
+   "cover": "lyft-new-1-24",
+   "plates": [
+    {
+     "id": "lyft-new-1-2",
+     "status": "omit",
+     "kind": "Mockup",
+     "caption": ""
+    },
+    {
+     "id": "lyft-new-1-4",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Webinar event page, placeholder copy."
+    },
+    {
+     "id": "lyft-new-1-21",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Webinar thank-you page, placeholder copy."
+    },
+    {
+     "id": "lyft-new-1-24",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Webinar landing hero, placeholder copy."
+    }
+   ]
+  },
+  "guardant-health": {
+   "cover": "guardant-asco-D",
+   "plates": [
+    {
+     "id": "guardant-asco-D",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Event invitation, social format."
+    },
+    {
+     "id": "guardant-asco-G",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Venue invitation, social format."
+    }
+   ]
+  },
+  "apollo": {
+   "cover": "apollo-002-p1",
+   "plates": [
+    {
+     "id": "apollo-001-p01",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Keynote screen exploration, light pattern."
+    },
+    {
+     "id": "apollo-001-p02",
+     "status": "omit",
+     "kind": "Exploration",
+     "caption": ""
+    },
+    {
+     "id": "apollo-002-p1",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Window graphics above the entrance."
+    },
+    {
+     "id": "apollo-002-p2",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Window graphics with session titles."
+    },
+    {
+     "id": "apollo-002-p3",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "apollo-003-p1",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Registration reception screen."
+    },
+    {
+     "id": "apollo-003-p3",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "apollo-004-p1",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Step-and-repeat wall."
+    },
+    {
+     "id": "apollo-004-p3",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "apollo-005-p7",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "apollo-012",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Agenda boards for three halls."
+    },
+    {
+     "id": "apollo-013",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Lounge signage set."
+    },
+    {
+     "id": "apollo-001-p03",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Keynote screen exploration, orange, placeholder copy."
+    },
+    {
+     "id": "apollo-001-p04",
+     "status": "omit",
+     "kind": "Exploration",
+     "caption": ""
+    },
+    {
+     "id": "apollo-001-p07",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Keynote screen exploration, arch pattern, placeholder copy."
+    },
+    {
+     "id": "apollo-019-s01",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Visual identity title slide, exploration."
+    },
+    {
+     "id": "apollo-020-s01",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Welcome screen."
+    },
+    {
+     "id": "apollo-020-s05",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Wayfinding screen with icons."
+    },
+    {
+     "id": "apollo-020-s07",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Information screen."
+    },
+    {
+     "id": "apollo-loop-welcome",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "apollo-loop-social",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Looping social call-out slide."
+    },
+    {
+     "id": "apollo-loop-birthday",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Looping celebration slide."
+    },
+    {
+     "id": "apollo-loop-candles",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Looping celebration slide with arch motif."
+    }
+   ]
+  },
+  "near-horizons": {
+   "cover": "near-horizons-001",
+   "plates": [
+    {
+     "id": "near-horizons-001",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Pitch deck cover."
+    },
+    {
+     "id": "near-horizons-002",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Positioning statement slide."
+    },
+    {
+     "id": "near-horizons-003",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Team slide."
+    },
+    {
+     "id": "near-horizons-004",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Origin timeline."
+    },
+    {
+     "id": "near-horizons-005",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Section divider."
+    },
+    {
+     "id": "near-horizons-006",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "near-horizons-008",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Statement slide with founders photo."
+    },
+    {
+     "id": "near-horizons-009",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "near-horizons-deck-n12",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Photo and statement layout."
+    },
+    {
+     "id": "near-horizons-deck-n19",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Case study layout."
+    },
+    {
+     "id": "near-horizons-deck-n05",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Timeline diagram layout."
+    },
+    {
+     "id": "near-horizons-deck-n23",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Chart layout."
+    },
+    {
+     "id": "near-horizons-deck-n37",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    }
+   ]
+  },
+  "expel": {
+   "cover": "expel-001",
+   "plates": [
+    {
+     "id": "expel-001",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Event identity opening slide."
+    },
+    {
+     "id": "expel-003",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Event identity welcome slide."
+    },
+    {
+     "id": "expel-005",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Narrative opener slide."
+    },
+    {
+     "id": "expel-006",
+     "status": "omit",
+     "kind": "Finished",
+     "caption": ""
+    },
+    {
+     "id": "expel-full-team-grid",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Team portrait grid."
+    },
+    {
+     "id": "expel-full-two-people",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Team spotlight layout."
+    },
+    {
+     "id": "expel-full-quote-strike",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Customer quote layout, edited live."
+    },
+    {
+     "id": "expel-full-engage-collage",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Collage of channels and events."
+    },
+    {
+     "id": "expel-full-demand-reports",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Report cover showcase."
+    },
+    {
+     "id": "expel-full-progress-booth",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Mixed layout with event booth photo."
+    },
+    {
+     "id": "expel-full-capture-pages",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Web page mockups by funnel stage."
+    }
+   ]
+  },
+  "byron": {
+   "cover": "byron-002",
+   "plates": [
+    {
+     "id": "byron-002",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Icon vocabulary study for a product explainer."
+    },
+    {
+     "id": "byron-003",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Colour and shape motion system study."
+    },
+    {
+     "id": "byron-005",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Storyboard frames 1 to 3, concept sketches."
+    },
+    {
+     "id": "byron-006",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Storyboard frames 4 to 6, concept sketches."
+    },
+    {
+     "id": "byron-009",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Storyboard scene, trace a value to its source."
+    },
+    {
+     "id": "byron-012",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Storyboard scene, make the review visible."
+    }
+   ]
+  }
+ }
+}

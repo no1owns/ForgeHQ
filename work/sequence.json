@@ -1,0 +1,118 @@
+{
+ "note": "Homepage sequence, tile titles, tags, captions and widths.",
+ "sequence": [
+  {
+   "slug": "ambient-ai",
+   "title": "Ambient.ai",
+   "tags": [
+    "Express"
+   ],
+   "caption": "Brand expression across exhibition and environmental graphics.",
+   "layout": "full",
+   "surface": "raised"
+  },
+  {
+   "slug": "gong",
+   "title": "Gong",
+   "tags": [
+    "Express",
+    "Evolve"
+   ],
+   "caption": "Campaigns and creative assets across multiple touchpoints.",
+   "layout": "offset-78",
+   "side": "right",
+   "surface": "raised"
+  },
+  {
+   "slug": "still-spring",
+   "title": "Still Spring",
+   "tags": [
+    "Define",
+    "Express"
+   ],
+   "caption": "A thoughtful identity and digital experience for a coaching practice.",
+   "layout": "editorial-88",
+   "side": "left",
+   "surface": "stone"
+  },
+  {
+   "slug": "apollo",
+   "title": "Apollo",
+   "tags": [
+    "Express",
+    "Evolve"
+   ],
+   "caption": "A visual experience for GraphQL Summit.",
+   "layout": "full",
+   "surface": "stone"
+  },
+  {
+   "slug": "elation-health",
+   "title": "Elation Health",
+   "tags": [
+    "Express",
+    "Evolve"
+   ],
+   "caption": "Healthcare brand communication across digital and physical channels.",
+   "layout": "offset-78",
+   "side": "right",
+   "surface": "light"
+  },
+  {
+   "slug": "lyft",
+   "title": "Lyft",
+   "tags": [
+    "Express"
+   ],
+   "caption": "Creative communication for digital and event experiences.",
+   "layout": "editorial-88",
+   "side": "left",
+   "surface": "light"
+  },
+  {
+   "slug": "near-horizons",
+   "title": "Near Horizons",
+   "tags": [
+    "Define",
+    "Express"
+   ],
+   "caption": "Visual storytelling for a venture-building proposition.",
+   "layout": "offset-78",
+   "side": "right",
+   "surface": "light"
+  },
+  {
+   "slug": "guardant-health",
+   "title": "Guardant Health",
+   "tags": [
+    "Express"
+   ],
+   "caption": "Exhibition graphics and brand applications for healthcare.",
+   "layout": "editorial-88",
+   "side": "left",
+   "surface": "light"
+  },
+  {
+   "slug": "expel",
+   "title": "Expel",
+   "tags": [
+    "Express",
+    "Evolve"
+   ],
+   "caption": "A visual system for an event presentation experience.",
+   "layout": "offset-78",
+   "side": "right",
+   "surface": "light"
+  },
+  {
+   "slug": "byron",
+   "title": "Byron",
+   "tags": [
+    "Express"
+   ],
+   "caption": "Motion direction and storyboard development for a product explainer.",
+   "layout": "full",
+   "surface": "light"
+  }
+ ]
+}
