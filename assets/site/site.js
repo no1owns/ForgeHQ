@@ -43,23 +43,66 @@ window.PortfolioReview = (function () {
     return i;
   }
 
-  /* WEB-006 scroll reveal. Desktop only, one-way (never shrinks on exit), transform and opacity only. */
+  /* WEB-006: one-way, eased reveal, measured against untransformed layout.
+     Mobile and reduced motion remain fully visible. Keyboard focus settles a tile. */
   function reveal(plates) {
-    if (reduced || !matchMedia('(min-width: 901px)').matches) return;
-    document.documentElement.classList.add('reveal-on');
-    var items = plates.map(function (n) { return { n: n, p: 0 }; }), tick = false;
+    if (!plates.length) return;
+    var desktop = matchMedia('(min-width: 901px)'), motion = matchMedia('(prefers-reduced-motion: reduce)');
+    var items = plates.map(function (n) { return { n: n, anchor: n.closest('.tile') || n.parentNode, p: 0 }; }), tick = 0;
+    function settle(it, p) {
+      it.p = p;
+      it.n.style.setProperty('--p', p.toFixed(3));
+      if (p >= 1) it.n.classList.add('settled');
+    }
     function update() {
-      tick = false; var vh = innerHeight;
+      tick = 0;
+      if (!desktop.matches || motion.matches) return;
+      var vh = innerHeight;
       items.forEach(function (it) {
         if (it.p >= 1) return;
-        var top = it.n.getBoundingClientRect().top;
-        var p = Math.max(0, Math.min(1, (vh * 0.98 - top) / (vh * 0.4)));
-        if (p > it.p) { it.p = p; it.n.style.setProperty('--p', p.toFixed(3)); }
+        var top = it.anchor.getBoundingClientRect().top;
+        var raw = Math.max(0, Math.min(1, (vh * 0.98 - top) / (vh * 0.4)));
+        var p = raw * raw * (3 - 2 * raw);
+        if (p > it.p) settle(it, p);
       });
     }
-    function req() { if (!tick) { tick = true; requestAnimationFrame(update); } }
-    items.forEach(function (it) { it.n.style.setProperty('--p', '0'); });
-    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
+    function req() { if (!tick && desktop.matches && !motion.matches) tick = requestAnimationFrame(update); }
+    function sync() {
+      var enabled = desktop.matches && !motion.matches;
+      document.documentElement.classList.toggle('reveal-on', enabled);
+      if (!enabled) { if (tick) cancelAnimationFrame(tick); tick = 0; items.forEach(function (it) { settle(it, 1); }); }
+      else req();
+    }
+    items.forEach(function (it) {
+      settle(it, 0);
+      it.anchor.addEventListener('focusin', function () { settle(it, 1); });
+    });
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    desktop.addEventListener('change', sync); motion.addEventListener('change', sync);
+    sync(); update();
+  }
+
+  /* Case-study images settle once, without scaling or cropping the artwork. */
+  function galleryMotion(gallery) {
+    if (!('IntersectionObserver' in window)) return;
+    var desktop = matchMedia('(min-width: 901px)'), motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!desktop.matches || motion.matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('plate-entered'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.05 });
+    Array.prototype.forEach.call(gallery.children, function (fig, i) {
+      if (i === 0 || fig.getBoundingClientRect().top < innerHeight) return;
+      fig.classList.add('plate-pending'); observer.observe(fig);
+    });
+    function disable() {
+      if (!desktop.matches || motion.matches) {
+        observer.disconnect();
+        gallery.querySelectorAll('.plate-pending').forEach(function (fig) { fig.classList.remove('plate-pending'); });
+      }
+    }
+    desktop.addEventListener('change', disable); motion.addEventListener('change', disable);
   }
 
   /* WEB-008 hero controls and WEB-010 behaviour. */
@@ -105,12 +148,12 @@ window.PortfolioReview = (function () {
           el('span', { 'class': 'open', text: 'Open case study', 'aria-hidden': 'true' })
         ]);
         var a = el('a', { 'class': 'tile', href: WORK + 'case.html?p=' + encodeURIComponent(s.slug), 'aria-label': s.title + '. ' + s.tags.join(' and ') + '. ' + s.caption + ' Open case study.' }, [fig, cap]);
-        var cls = 'project ' + s.layout + (s.side === 'right' ? ' side-right' : '') + ' s-' + (s.surface === 'raised' ? 'raised' : s.surface === 'stone' ? 'stone' : 'light');
+        var cls = 'project ' + s.layout + (s.side === 'right' ? ' side-right' : '');
         host.appendChild(el('section', { 'class': cls, 'aria-label': s.title }, [a]));
       });
       reveal(plates);
     }).catch(function () {
-      host.appendChild(el('section', { 'class': 'band s-raised' }, [el('p', { text: 'Project data could not load. Open a project directly:' }),
+      host.appendChild(el('section', { 'class': 'band s-light' }, [el('p', { text: 'Project data could not load. Open a project directly:' }),
         el('p', {}, [el('a', { href: WORK + 'case.html?p=ambient-ai', text: 'Ambient.ai' })])]));
     });
   }
@@ -141,7 +184,7 @@ window.PortfolioReview = (function () {
         var cap = el('figcaption', {}, [el('span', { 'class': 'kind', text: m.kind }), el('span', { text: m.caption })]);
         g.appendChild(el('figure', { 'class': wide ? 'wide' : '' }, [img(m), cap]));
       });
-      main.appendChild(g);
+      main.appendChild(g); galleryMotion(g);
       /* The Outcome section is omitted: no verified outcome is available (COPY-002). */
       var nx = list[(i + 1) % list.length];
       main.appendChild(el('section', { 'class': 'case-sec next' }, [el('p', { 'class': 'eyebrow', text: 'Next project' }),
@@ -150,8 +193,19 @@ window.PortfolioReview = (function () {
     }).catch(function () { main.appendChild(el('div', { 'class': 'case-head' }, [el('h1', { text: 'Project data could not load' })])); });
   }
 
+  /* WEB-012: one-time formation; static markup remains visible without JS. */
+  function closingMotion() {
+    var section = document.getElementById('closing');
+    if (!section || !('IntersectionObserver' in window) || !matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { section.classList.add('formed'); observer.disconnect(); }
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+    observer.observe(section.querySelector('.close-grid'));
+  }
+
   /* CL-011 accessible mobile menu. */
   function menu() {
+    closingMotion();
     var b = document.getElementById('menu'), n = document.getElementById('nav'); if (!b) return;
     b.addEventListener('click', function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
