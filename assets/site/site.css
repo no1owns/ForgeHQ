@@ -203,3 +203,36 @@ footer.site-foot a{overflow-wrap:anywhere}
 }
 @media(hover:none){.tile:hover .open{transform:none}}
 .hero canvas{touch-action:pan-y}
+
+/* WEB-012 / ART-011: reusable discipline-led closing section. */
+.forge-close{background:var(--ink);color:var(--stone);padding:var(--space-7) var(--margin) var(--space-6);--surface:var(--ink);--text:var(--stone);--text-muted:var(--ash);--rule:#d2d3cf38;--focus:var(--amber)}
+.forge-close .close-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);margin:var(--space-4) 0 var(--space-6)}
+.forge-close .close-item{min-width:0}
+.forge-close .close-art{display:block;width:100%;height:auto;aspect-ratio:4/3;color:var(--stone);overflow:hidden}
+.forge-close .close-item h3{font:400 clamp(38px,5vw,80px)/1 var(--display);margin:var(--space-3) 0 var(--space-2);padding-bottom:.12em}
+.forge-close .close-item p{margin:0;color:var(--stone);font-size:clamp(16px,1.6vw,21px)}
+.forge-close .close-invite{border-top:1px solid var(--rule);padding-top:var(--space-5)}
+.forge-close .close-invite h2{font:400 clamp(48px,8vw,96px)/1 var(--display);max-width:15em;margin:0 0 var(--space-3);padding-bottom:.16em}
+.forge-close .close-invite p{font-size:21px;max-width:58ch;margin:0}
+.forge-close .close-invite .cta{margin-top:var(--space-4)}
+.forge-close .close-art path,.forge-close .close-art circle{stroke-linecap:round;stroke-linejoin:round}
+@keyframes forge-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes forge-dot-form{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ .forge-close.formed .close-art path{stroke-dasharray:1;animation:forge-trace 900ms cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0)*24ms)}
+ .forge-close.formed .close-art circle{transform-box:fill-box;transform-origin:center;animation:forge-dot-form 600ms ease-out both;animation-delay:calc(var(--i,0)*12ms)}
+ .forge-close.formed .close-invite{animation:forge-settle 520ms ease-out both;animation-delay:380ms}
+}
+@media(max-width:900px){
+ .forge-close{padding:var(--space-6) var(--margin) var(--space-5)}
+ .forge-close .close-grid{gap:var(--space-4);margin-bottom:var(--space-5)}
+}
+@media(max-width:600px){
+ .forge-close .close-grid{grid-template-columns:1fr;gap:var(--space-4)}
+ .forge-close .close-item{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);column-gap:var(--space-3);align-items:center}
+ .forge-close .close-art{grid-row:span 2}
+ .forge-close .close-item h3{align-self:end;margin:0 0 var(--space-2);font-size:40px}
+ .forge-close .close-item p{align-self:start}
+ .forge-close .close-invite h2{font-size:clamp(44px,12vw,64px)}
+ .forge-close .close-invite p{font-size:18px}
+}
