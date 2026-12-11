@@ -82,6 +82,8 @@ window.PortfolioReview = (function () {
     }); });
     document.getElementById('var').addEventListener('input', function (e) { f.set('variation', +e.target.value); });
     document.getElementById('remix').addEventListener('click', function () { f.remix(); });
+    var ex = document.getElementById('explore'), ct = document.getElementById('ctrl');
+    if (ex) ex.addEventListener('click', function () { var o = ct.classList.toggle('open'); ex.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     document.getElementById('jump').addEventListener('click', function () {
       var w = document.getElementById('work'); w.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); w.focus({ preventScroll: true });
     });
