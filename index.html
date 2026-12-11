@@ -22,7 +22,9 @@
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="copy"><p class="lab mono">Strategy / Design / Technology</p>
 <h1 id="h1">Ideas worth making.<br><em>Brands worth building.</em></h1></div>
-<div class="ctrl" role="group" aria-label="Canvas controls">
+<button type="button" class="explore" id="explore" aria-expanded="false" aria-controls="ctrl">Explore the canvas</button>
+<a class="hero-work" href="#work">Selected work</a>
+<div class="ctrl" id="ctrl" role="group" aria-label="Canvas controls">
 <div class="grp" role="group" aria-label="Graphic mode"><button type="button" data-mode="arc" aria-pressed="true">Arc</button><button type="button" data-mode="dot" aria-pressed="false">Dot</button><button type="button" data-mode="line" aria-pressed="false">Line</button></div>
 <label>Variation <input id="var" type="range" min="0" max="100" value="85" aria-label="Variation"></label>
 <button type="button" id="remix">Remix</button>
