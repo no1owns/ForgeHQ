@@ -74,7 +74,8 @@ header.site nav a:hover{text-decoration:underline}
 .tile:hover h3,.tile:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
 .tile:focus-visible{outline:2px solid var(--focus);outline-offset:8px}
 /* WEB-006 reveal, desktop only, enabled by JS */
-.reveal-on .plate{will-change:transform,opacity;transform:translateY(calc((1 - var(--p,1)) * 24px)) scale(calc(.88 + .12 * var(--p,1)));opacity:calc(.65 + .35 * var(--p,1));transform-origin:50% 100%}
+.reveal-on .plate{transform:translateY(calc((1 - var(--p,1)) * 24px)) scale(calc(.88 + .12 * var(--p,1)));opacity:calc(.65 + .35 * var(--p,1));transform-origin:50% 100%;transition:transform 120ms ease-out,opacity 120ms ease-out}
+.reveal-on .plate.settled,.reveal-on .tile:focus-within .plate{transform:none;opacity:1}
 /* contact + footer */
 .contact h2{font:400 clamp(56px,8vw,96px)/1.0 var(--display);margin:0 0 var(--space-4);padding-bottom:.16em;max-width:12em}
 .contact p{max-width:52ch;font-size:21px}
@@ -186,3 +187,19 @@ footer.site-foot a{overflow-wrap:anywhere}
  footer.site-foot nav{width:100%}
  footer.site-foot small{flex-basis:auto}
 }
+
+/* ART-008: formation, momentum and stillness. Content stays legible. */
+@keyframes forge-settle{from{transform:translateY(8px)}to{transform:translateY(0)}}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ .hero .copy{animation:forge-settle 520ms cubic-bezier(.22,.61,.36,1) both}
+ .gallery figure.plate-pending img{transform:translateY(12px);opacity:.85;transition:transform 500ms cubic-bezier(.22,.61,.36,1),opacity 400ms ease-out}
+ .gallery figure.plate-entered img{transform:none;opacity:1}
+ .reveal-on .tile .tcap{transition:transform 240ms ease-out}
+ .reveal-on .tile:has(.plate:not(.settled)) .tcap{transform:translateY(4px)}
+ .reveal-on .tile:focus-within .tcap{transform:none}
+}
+@media(max-width:900px),(prefers-reduced-motion:reduce){
+ .reveal-on .plate,.gallery figure.plate-pending img,.reveal-on .tile .tcap{transform:none!important;opacity:1!important;transition:none!important}
+}
+@media(hover:none){.tile:hover .open{transform:none}}
+.hero canvas{touch-action:pan-y}
