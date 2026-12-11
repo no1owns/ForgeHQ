@@ -105,12 +105,12 @@ window.PortfolioReview = (function () {
           el('span', { 'class': 'open', text: 'Open case study', 'aria-hidden': 'true' })
         ]);
         var a = el('a', { 'class': 'tile', href: WORK + 'case.html?p=' + encodeURIComponent(s.slug), 'aria-label': s.title + '. ' + s.tags.join(' and ') + '. ' + s.caption + ' Open case study.' }, [fig, cap]);
-        var cls = 'project ' + s.layout + (s.side === 'right' ? ' side-right' : '') + ' s-' + (s.surface === 'raised' ? 'raised' : s.surface === 'stone' ? 'stone' : 'light');
+        var cls = 'project ' + s.layout + (s.side === 'right' ? ' side-right' : '');
         host.appendChild(el('section', { 'class': cls, 'aria-label': s.title }, [a]));
       });
       reveal(plates);
     }).catch(function () {
-      host.appendChild(el('section', { 'class': 'band s-raised' }, [el('p', { text: 'Project data could not load. Open a project directly:' }),
+      host.appendChild(el('section', { 'class': 'band s-light' }, [el('p', { text: 'Project data could not load. Open a project directly:' }),
         el('p', {}, [el('a', { href: WORK + 'case.html?p=ambient-ai', text: 'Ambient.ai' })])]));
     });
   }
