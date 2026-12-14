@@ -236,3 +236,23 @@ footer.site-foot a{overflow-wrap:anywhere}
  .forge-close .close-invite h2{font-size:clamp(44px,12vw,64px)}
  .forge-close .close-invite p{font-size:18px}
 }
+
+/* Cover-only dimensional studies. Original published artwork; no invented client screens. */
+.cover-composition{position:relative;isolation:isolate;width:100%;aspect-ratio:16/10;overflow:hidden;display:block;container-type:inline-size}
+.cover-composition .cover-art{position:absolute;overflow:hidden;transform-origin:center;box-shadow:0 1.1cqw 2.6cqw #101c2030}
+.cover-composition .cover-art img{display:block;width:100%;height:auto;max-height:none;object-fit:initial;border-radius:0}
+.cover-still-spring{background:#dcebe7}
+.cover-still-spring .cover-art-1{left:5.5%;top:8%;width:68%;height:65%;z-index:2;border:0.7cqw solid #193b3f;border-radius:1.3cqw 1.3cqw .7cqw .7cqw;background:#f8f7f2;transform:perspective(130cqw) rotateY(7deg) rotateZ(-3deg)}
+.cover-still-spring .cover-art-2{left:8%;top:77%;width:53%;z-index:3;padding:2.5%;background:#f8f7f2;transform:rotate(-4deg)}
+.cover-still-spring .cover-art-3{right:4%;top:22%;width:29%;height:59%;z-index:4;background:#f8f7f2;border:.4cqw solid #f8f7f2;transform:perspective(110cqw) rotateY(-10deg) rotateZ(6deg)}
+.cover-apollo{background:#26383d}
+.cover-apollo .cover-art-1{left:5%;top:9%;width:65%;z-index:2;border:.35cqw solid #f1f1ee;transform:perspective(140cqw) rotateY(10deg) rotateZ(-3deg)}
+.cover-apollo .cover-art-2{right:5%;top:45%;width:53%;z-index:4;border:.45cqw solid #101f26;transform:perspective(125cqw) rotateY(-12deg) rotateZ(4deg)}
+.cover-apollo .cover-art-3{right:5%;top:7%;width:36%;z-index:1;transform:perspective(120cqw) rotateY(-10deg) rotateZ(5deg)}
+@supports not (width:1cqw){
+ .cover-composition .cover-art{box-shadow:0 8px 20px #101c2030}
+ .cover-still-spring .cover-art-1{transform:rotate(-3deg);border:3px solid #193b3f}
+ .cover-still-spring .cover-art-3,.cover-apollo .cover-art-3{transform:rotate(5deg)}
+ .cover-apollo .cover-art-1{transform:rotate(-3deg)}
+ .cover-apollo .cover-art-2{transform:rotate(4deg)}
+}
