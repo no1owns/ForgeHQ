@@ -34,6 +34,24 @@ window.PortfolioReview = (function () {
     });
   }
   function cover(p) { return p.media.filter(function (m) { return m.id === p.cover; })[0] || p.media[0]; }
+  /* Cover-only editorial mockups, using existing per-plate approved artwork.
+     The source images and case-study gallery remain untouched. */
+  function coverComposition(p) {
+    var specs = {
+      'still-spring': { ids: ['still-spring-004','still-spring-002','still-spring-003'], label: 'Still Spring Coaching: website design, identity lockup and working brand guidelines arranged as an editorial mockup.' },
+      'apollo': { ids: ['apollo-002-p1','apollo-003-p1','apollo-004-p1'], label: 'Apollo GraphQL Summit: entrance window graphics, reception screen and step-and-repeat artwork arranged as a dimensional event-branding study.' }
+    };
+    var spec = specs[p.slug];
+    if (!spec) return img(cover(p));
+    var media = spec.ids.map(function (id) { return p.media.find(function (m) { return m.id === id; }); });
+    if (media.some(function (m) { return !m; })) return img(cover(p));
+    var composition = el('div', { 'class': 'cover-composition cover-' + p.slug, role: 'img', 'aria-label': spec.label });
+    media.forEach(function (m, i) {
+      var asset = img(m); asset.alt = '';
+      composition.appendChild(el('div', { 'class': 'cover-art cover-art-' + (i + 1), 'aria-hidden': 'true' }, [asset]));
+    });
+    return composition;
+  }
   function img(m) {
     var i = el('img', { src: m.src, alt: m.alt, width: m.width, height: m.height, loading: 'lazy', decoding: 'async' });
     i.addEventListener('error', function () {
@@ -139,7 +157,7 @@ window.PortfolioReview = (function () {
       var plates = [];
       (limit ? list.slice(0, limit) : list).forEach(function (s, i) {
         var p = s.project, c = cover(p), n = String(i + 1).padStart(2, '0');
-        var fig = el('figure', { 'class': 'plate' }, [img(c)]); plates.push(fig);
+        var fig = el('figure', { 'class': 'plate' }, [coverComposition(p)]); plates.push(fig);
         var cap = el('div', { 'class': 'tcap' }, [
           el('span', { 'class': 'num', text: n }),
           el('h3', { text: s.title }),
