@@ -1,45 +1,26 @@
-# Colorway Studio / v5 realism milestone
+# Colorway Studio v5 | Realism Lab
 
-Status: **development only, not approved or deployed**.
+**Development preview. Not merged or deployed.**
 
-Colorway Studio is a brand-first footwear previewer for brand/creative exploration. The immediate milestone is a reliable, realistic 3D sneaker viewer before building brand customization.
+Colorway Studio is an exploratory footwear branding tool. This milestone prioritizes a genuinely rendered sneaker with usable camera controls; logos and brand color editing are deferred.
 
-## Existing prototype
+## Implementation
 
-Source archive: `Colorway Studio v5 - Real Model.zip` from the ChatGPT project handoff.
+- `index.html` contains the new responsive inspection UI, six camera presets, orbit interaction, zoom, reset, and explicit loading/failure states.
+- `running-sneaker.glb` is the locally hosted CC0 model from [Innerscene](https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb). It has 16 mesh groups and 8 materials.
+- The viewer uses pinned `@google/model-viewer@4.4.0` via jsDelivr, rather than the unreliable original custom WebGL pipeline.
+- `.github/workflows/colorway-model.yml` downloads and commits the public-domain binary into this branch without manual upload. The workflow may be rerun if the model must be restored.
 
-The archive contains:
-- `index.html` (custom WebGL2 viewer, angle controls and loading/error states)
-- `running-sneaker.glb` (12,455,428 bytes, textured sneaker pair)
-- `README.md` (original notes)
+## QA required before merging
 
-**These implementation files still need to be committed to this branch together.** This README alone is not a running application. Do not merge or advertise a preview URL until the assets and QA are complete.
+- [ ] Confirm the GLB response is 200 and the model displays on desktop and iOS Safari.
+- [ ] Confirm photo-realistic detail, orientation and framing.
+- [ ] Test three-quarter, lateral, medial, front, rear, and top presets.
+- [ ] Test drag rotation, touch rotation, zoom and reset.
+- [ ] Verify that loading errors are actionable.
+- [ ] Capture screenshots of all angles, check console and verify responsive layout.
+- [ ] Secure visual approval before merging or publishing.
 
-## Expected repository structure
+**Hosting:** Existing ForgeHQ Pages deploys `main` only. This branch is not live. After approval, the expected URL is `https://theforgehq.com/projects/colorway-studio/`.
 
-```
-projects/colorway-studio/
-  index.html
-  running-sneaker.glb
-  README.md
-```
-
-Avoid CDN dependencies, third-party viewer embeds, and external model fetches. Load the asset via a path relative to this page so GitHub Pages works both at /ForgeHQ/ and on a custom domain.
-
-## QA checklist
-
-- [ ] Commit original v5 HTML and GLB into `projects/colorway-studio/`.
-- [ ] Confirm GLB response 200 and correct binary length on a real HTTP server.
-- [ ] Verify WebGL rendering (not just JS syntax), texture mapping and correct camera framing.
-- [ ] Verify hero, lateral, medial, front, rear and top angle presets.
-- [ ] Verify rotation, zoom, reset and touch gestures.
-- [ ] Check desktop Safari/Chrome and iOS Safari, with visual screenshots.
-- [ ] Make loading failures actionable; no indefinite spinner.
-- [ ] Ensure no regressions elsewhere in ForgeHQ.
-- [ ] Only then open a PR, review and deploy.
-
-## Important technical note
-
-The original v5 HTML uses a hand-written GLB/WebGL2 pipeline. Before trusting it, inspect support for glTF scene-node transforms, normals/textures, orientation, indexed geometry, and lighting. A local/pinned Three.js + GLTFLoader + OrbitControls implementation is an acceptable alternative if it makes the experience more reliable.
-
-Scope now: rendering and inspection only. Brand colors, logos, material editing, social exports and additional sneaker models are deferred.
+**Next milestone:** inspect model materials and assess individual-brand-color and logo mapping. Do not resume social export yet.
