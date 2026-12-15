@@ -1,0 +1,50 @@
+name: Colorway Studio - Retrieve CC0 sneaker model
+on:
+  push:
+    branches:
+      - feature/colorway-studio-v5
+    paths:
+      - .github/workflows/colorway-model.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-model:
+    if: github.ref == 'refs/heads/feature/colorway-studio-v5'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/colorway-studio-v5
+          persist-credentials: true
+
+      - name: Retrieve original CC0 model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p projects/colorway-studio
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 240 \
+            -H 'Accept: application/octet-stream' \
+            'https://www.innerscene.com/api/library/running-sneaker-c7a5a7eb/download' \
+            -o projects/colorway-studio/running-sneaker.glb
+          file projects/colorway-studio/running-sneaker.glb
+          test "$(stat -c %s projects/colorway-studio/running-sneaker.glb)" -gt 1000000
+          head -c 4 projects/colorway-studio/running-sneaker.glb | grep -q 'glTF'
+          echo 'GLB magic and minimum file size verified.'
+
+      - name: Commit real model into this branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/running-sneaker.glb
+          if git diff --cached --quiet; then
+            echo 'Model already present; no commit needed.'
+          else
+            git commit -m "Add self-hosted CC0 running sneaker GLB"
+            git push origin HEAD:feature/colorway-studio-v5
+          fi
