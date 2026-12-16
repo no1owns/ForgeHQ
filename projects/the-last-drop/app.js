@@ -101,11 +101,11 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   const marsOn=scene===4;earth.visible=clouds.visible=atmosphere.visible=!marsOn;mars.visible=wetMars.visible=marsOn;ring.visible=!marsOn&&scene!==1;water.visible=!marsOn&&scene===1;
   futureTint.visible=scene===3;
   scaleLayer.visible=scene===1&&waterKey!=='all';scaleLayer.children.forEach(spot=>{spot.visible=spot.userData.kind===waterKey;spot.material.opacity=.45+(reduced?0:.24*Math.sin(clock.elapsedTime*2.4))});
-  flowLayer.visible=scene===2;flowNodes.forEach((node,i)=>{const active=i===flowStep;node.scale.setScalar(mobile?(active?2.5:1.1):(active?1.3:.8));node.children[0].material.opacity=active?.95:.24;node.children[1].material.opacity=active?1:.42});flowRoutes.forEach((route,i)=>route.material.opacity=i<=flowStep&&i>=flowStep-1?.7:.14);
+  flowLayer.visible=scene===2&&!host.classList.contains('lab-active');flowNodes.forEach((node,i)=>{const active=i===flowStep;node.scale.setScalar(mobile?(active?2.5:1.1):(active?1.3:.8));node.children[0].material.opacity=active?.95:.24;node.children[1].material.opacity=active?1:.42});flowRoutes.forEach((route,i)=>route.material.opacity=i<=flowStep&&i>=flowStep-1?.7:.14);
   flowTime+=dt;flowParticles.forEach(({mesh,curve,index})=>{mesh.visible=scene===2&&(index===Math.max(0,flowStep-1)||index===flowStep&&flowStep<3);mesh.position.copy(curve.getPoint((flowTime*.26+index*.26)%1));mesh.scale.setScalar(index===flowStep?1.25:.8)});
   mars.rotation.y+=reduced?0:dt*.065;wetMars.rotation.y=mars.rotation.y;wetMars.material.opacity+=(targetWet-wetMars.material.opacity)*.05;
   const targetSize=mobile?{all:.31,fresh:.21,surface:.14}[waterKey]:measures[waterKey].radius;const current=water.scale.x+(targetSize-water.scale.x)*.09;water.scale.setScalar(current);water.position.x+=((mobile?.93:1.65)-water.position.x)*.08;water.position.y+=((mobile?.58:.82)-water.position.y)*.08;
   const targetX=scene===1&&!mobile?-.54:0;earth.position.x+=(targetX-earth.position.x)*.07;clouds.position.x=atmosphere.position.x=earth.position.x;ring.position.x=earth.position.x;
   mars.position.x+=((marsOn?0:2)-mars.position.x)*.07;wetMars.position.x=mars.position.x;
   renderer.render(world,camera)
-}updateUse('food');setScene(0);updateScrollScene();animate();
+}updateUse('food');setScene(0);updateScrollScene();animate();if(location.hash==='#waterAiLab')requestAnimationFrame(()=>document.querySelector('#waterAiLab').scrollIntoView({behavior:'instant',block:'start'}));

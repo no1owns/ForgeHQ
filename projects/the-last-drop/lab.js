@@ -43,8 +43,8 @@ function render(){const s=snapshot(),{workload,result,valid}=s;
   document.dispatchEvent(new CustomEvent('last-drop-lab',{detail:{active,effort:workload.effort,modality:workload.modality,visualText:`${workload.task}; ${runs} potential runs. Cooling ${$('showCooling').checked?'shown':'hidden'}, electricity ${$('showElectricity').checked?'shown':'hidden'}. ${result.ok?'Conditional operational consumption '+fmt(result.totalL*1000)+' mL.':'Water estimate unavailable.'}`}}));
 }
 function compare(now,original){const w=original.workload,b=now.workload;
-  const before=`A: ${w.task}, ${w.requests} requests, ${w.revisions} revisions, ${w.input.toLowerCase()} input, ${w.output.toLowerCase()} output, ${w.effort} effort.`;
-  const after=`B: ${b.task}, ${b.requests} requests, ${b.revisions} revisions, ${b.input.toLowerCase()} input, ${b.output.toLowerCase()} output, ${b.effort} effort.`;
+  const before=`A: ${w.task}, ${w.requests} request${w.requests===1?'':'s'}, ${w.revisions} revisions, ${w.input.toLowerCase()} input, ${w.output.toLowerCase()} output, ${w.effort} effort.`;
+  const after=`B: ${b.task}, ${b.requests} request${b.requests===1?'':'s'}, ${b.revisions} revisions, ${b.input.toLowerCase()} input, ${b.output.toLowerCase()} output, ${b.effort} effort.`;
   if(sameWorkload(original,now)&&JSON.stringify(original.inputs)===JSON.stringify(now.inputs))return `${before} Change a control to compare scenario B.`;
   if(!sameWorkload(original,now)&&original.result.ok&&now.result.ok&&original.inputs.energyWh===now.inputs.energyWh&&original.inputs.energySource===now.inputs.energySource)return `${before} ${after} Workload changed without a distinct measured energy input. Water difference unavailable.`;
   const c=compareWater(original.result,now.result);
