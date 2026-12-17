@@ -1,0 +1,40 @@
+name: BrandKicks v8 studio QA
+on:
+  push:
+    branches: [feature/brandkicks-v8-studio]
+    paths:
+      - projects/colorway-studio/**
+      - .github/workflows/brandkicks-v8-qa.yml
+  pull_request:
+    paths:
+      - projects/colorway-studio/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript syntax checks
+        run: |
+          node --check projects/colorway-studio/configurator.js
+          node --check projects/colorway-studio/studio.js
+          node --check projects/colorway-studio/tests/v8-smoke.cjs
+      - name: Browser testing setup
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Browser smoke screenshots
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/brandkicks-server.log 2>&1 &
+          node projects/colorway-studio/tests/v8-smoke.cjs
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brandkicks-v8-screenshots
+          path: brandkicks-v8-*.png
+          if-no-files-found: ignore
