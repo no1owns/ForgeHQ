@@ -5,7 +5,7 @@ Only replaces embedded base-color JPEGs. Requires Pillow.
 """
 import io, json, struct, sys
 from pathlib import Path
-from PIL import Image, ImageOps, ImageEnhance
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 
 EXPECTED={'Blue engineered knit mesh','Grey synthetic overlay','White heel counter','White flat lace','White EVA foam midsole','Black rubber','Black twill lining','Grey moulded plastic'}
 
@@ -36,8 +36,12 @@ def build(src,dst):
             start=view.get('byteOffset',0)
             data=binary[start:start+view['byteLength']]
             img=Image.open(io.BytesIO(data)).convert('RGB')
-            value=ImageEnhance.Contrast(ImageOps.grayscale(img)).enhance(0.55)
-            value=value.point(lambda x:max(187,min(248,round(221+(x-128)*0.24))))
+            # Keep fabric weave and microcontrast. Previous texture compression
+            # erased much of the original sneaker's photographic albedo.
+            value=ImageOps.grayscale(img)
+            value=ImageEnhance.Contrast(value).enhance(1.12)
+            value=value.filter(ImageFilter.UnsharpMask(radius=1.1, percent=65, threshold=3))
+            value=value.point(lambda x:max(161,min(250,round(206+(x-128)*0.50))))
             neutral=Image.merge('RGB',(value,value,value))
             output=io.BytesIO()
             neutral.save(output,'JPEG',quality=90,optimize=True)
@@ -52,6 +56,7 @@ def build(src,dst):
         pbr['baseColorFactor']=[1,1,1,1]
     gltf['buffers'][0]['byteLength']=len(binary)
     gltf['asset'].setdefault('extras',{})['colorwayNeutralized']=True
+    gltf['asset']['extras']['brandkicksTextureVersion']='v9-detail'
     js=pad(json.dumps(gltf,separators=(',',':')).encode())
     binchunk=pad(bytes(binary),b'\0')
     data=struct.pack('<4sII',b'glTF',2,28+len(js)+len(binchunk))

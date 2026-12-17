@@ -1,0 +1,38 @@
+name: BrandKicks v9 - Build editable low top
+on:
+  push:
+    branches: [feature/brandkicks-v9-lifestyle-studio]
+    paths: [.github/workflows/brandkicks-v9-build.yml, projects/colorway-studio/scripts/segment_lowtop.py]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/brandkicks-v9-lifestyle-studio
+      - name: Create material-partitioned GLB
+        run: |
+          python3 projects/colorway-studio/scripts/segment_lowtop.py
+          python3 - <<'PY'
+          import pathlib,json,struct
+          p=pathlib.Path("projects/colorway-studio/white-leather-sneaker-editable.glb")
+          b=p.read_bytes()
+          assert b[:4]==b"glTF" and len(b)>100000
+          n=struct.unpack_from("<I",b,12)[0]
+          g=json.loads(b[20:20+n])
+          assert len(g["materials"])==6 and len(g["meshes"][0]["primitives"])==6
+          assert g['asset']['extras']['brandkicksPartition']=='connected-shells-v2'
+          print("PASS: 6 material zones; 6 mesh primitives")
+          PY
+      - name: Commit new GLB
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/white-leather-sneaker-editable.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Build six-zone lifestyle sneaker"
+            git pull --rebase origin feature/brandkicks-v9-lifestyle-studio
+            git push origin HEAD:feature/brandkicks-v9-lifestyle-studio
+          fi
