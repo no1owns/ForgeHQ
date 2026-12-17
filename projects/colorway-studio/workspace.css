@@ -93,3 +93,9 @@ footer{margin-top:32px}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 320px}.camera-zoom{min-width:150px}.stage{height:610px}}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;overflow:visible;max-width:none}.stage{height:58vh;min-height:460px}.workspace-panel{min-height:unset}.intro{gap:20px}}
 @media(max-width:600px){.wrap{padding:16px}.intro{align-items:flex-start;flex-direction:column;gap:12px}.intro h1{font-size:clamp(40px,11vw,60px)}.intro p{margin:0;max-width:100%}.stage{min-height:370px;height:52vh}.stage-edition{display:none}.camera-dock{gap:8px}.camera-view-buttons{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.camera-view-buttons button{min-width:65px}.camera-zoom{width:100%;flex:auto}.side{margin-top:16px}.concept{padding:11px;min-height:96px}.concept.active{padding:10px}.workspace-panel{padding:16px}.inspector-head{padding:19px 17px 12px}.stage-actions{top:10px;right:10px}.stage-actions button{padding:6px 10px;font-size:10px}}
+
+/* Keep legacy full-width Reset button from stretching the camera dock. */
+.camera-dock #reset.camera-reset{width:auto!important;min-width:61px;flex:0 0 auto;padding:7px 12px}
+.camera-dock #views.camera-view-buttons{width:auto;max-width:100%}
+.camera-dock .camera-zoom{flex:0 0 175px}
+@media(max-width:760px){.camera-dock .camera-zoom{flex:1 1 175px}}
