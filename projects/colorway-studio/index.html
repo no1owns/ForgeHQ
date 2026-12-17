@@ -137,7 +137,7 @@ footer a{color:#d5ec70}
 <script>
 (function(){
 const viewer=document.getElementById('shoe'),status=document.getElementById('status'),title=document.getElementById('status-title'),message=document.getElementById('status-message'),action=document.getElementById('status-action'),zoom=document.getElementById('zoom'),zoomLabel=document.getElementById('zoom-label'),label=document.getElementById('view-name');
-const initialRadius=()=>window.matchMedia('(max-width:600px)').matches?110:72;
+const initialRadius=()=>window.matchMedia('(max-width:600px)').matches?90:72;
 const angles={hero:['45deg 70deg','Three-quarter view'],lateral:['90deg 80deg','Lateral view'],medial:['270deg 80deg','Medial view'],front:['0deg 80deg','Front view'],rear:['180deg 80deg','Rear view'],top:['45deg 5deg','Top-down view']};
 function setView(key){const a=angles[key];if(!a)return;viewer.cameraOrbit=a[0]+' '+(100/Number(zoom.value)*initialRadius()).toFixed(1)+'%';label.textContent=a[1];document.querySelectorAll('[data-angle]').forEach(b=>{const active=b.dataset.angle===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
 document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('[data-angle]');if(b)setView(b.dataset.angle);});
