@@ -100,33 +100,26 @@ function closeMockup(){
 close.addEventListener('click',closeMockup);
 modal.addEventListener('click',e=>{if(e.target===modal)closeMockup();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.getAttribute('aria-hidden')==='false')closeMockup();});
-function adjustLighting(){
- const style=scene.value;
- const stages={seamless:{exposure:1.15,shadow:1.1,soft:0.85},editorial:{exposure:1.3,shadow:1.4,soft:0.6},contrast:{exposure:0.9,shadow:1.8,soft:0.36}};
- const s=stages[style];
- $('#mockup-stage').dataset.scene=style;
- viewer.setAttribute('exposure',s.exposure);
- viewer.setAttribute('shadow-intensity',s.shadow);
- viewer.setAttribute('shadow-softness',s.soft);
-}
-function readScreenshot(){
- const result=viewer.toDataURL?.('image/png');
- return Promise.resolve(result);
-}
+let capturing=false;
 async function capture(){
- info.textContent='Capturing the current 3D product view…';
+ if(capturing)return;
+ capturing=true;
+ info.textContent='Rendering footwear with studio lighting, material textures and floor shadows…';
+ download.disabled=true;
  try{
-  const data=await readScreenshot();
-  if(typeof data!=='string'||!data.startsWith('data:image/'))throw new Error('No image data returned from renderer');
+  if(!window.BrandKicksStudio)throw new Error('Studio renderer unavailable');
+  const data=await window.BrandKicksStudio.capture({
+   viewer,scene:scene.value,label:$('#mockup-title').textContent
+  });
   photoUri=data;
   photo.src=data;
-  info.textContent='Studio composite of the actual 3D shoe. Not a generated product photograph.';
+  info.textContent='1800 × 1200 studio render. Original 3D colorway preserved; appearance depends on the model textures.';
   download.disabled=false;
  }catch(e){
   photoUri='';
   download.disabled=true;
-  info.textContent='Image capture is not supported in this browser. The colorway remains editable in the 3D viewer.';
- }
+  info.textContent='Unable to capture a high-resolution studio render ('+e.message+'). You can still customize the 3D sneaker.';
+ }finally{capturing=false;}
 }
 mockupButton.addEventListener('click',async()=>{
  if(mockupButton.disabled)return;
@@ -139,31 +132,13 @@ mockupButton.addEventListener('click',async()=>{
  await capture();
  close.focus();
 });
-scene.addEventListener('change',()=>{$('#mockup-stage').dataset.scene=scene.value;});
+scene.addEventListener('change',()=>{$('#mockup-stage').dataset.scene=scene.value;capture();});
 document.getElementById('recapture-mockup').addEventListener('click',capture);
-download.addEventListener('click',async()=>{
+download.addEventListener('click',()=>{
  if(!photoUri)return;
- // Compose the actual rendered sneaker image with a chosen neutral studio background.
- const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1000;
- const ctx=canvas.getContext('2d');if(!ctx)return;
- const gradient=ctx.createRadialGradient(800,360,80,800,420,1100);
- const setups={
-  seamless:['#FFFFFF','#D9D5CD'],editorial:['#F1EBDD','#B9AA95'],contrast:['#85827D','#1C1E1C']
- };
- const stops=setups[scene.value]||setups.seamless;
- gradient.addColorStop(0,stops[0]);gradient.addColorStop(1,stops[1]);
- ctx.fillStyle=gradient;ctx.fillRect(0,0,1600,1000);
- const img=new Image();img.src=photoUri;
- await new Promise((resolve,reject)=>{if(img.complete)return resolve();img.onload=resolve;img.onerror=reject;});
- const scale=Math.min(1450/img.width,840/img.height);
- const w=img.width*scale,h=img.height*scale;
- ctx.drawImage(img,(1600-w)/2,(930-h)/2,w,h);
- ctx.font='bold 30px Arial';ctx.fillStyle=scene.value==='contrast'?'#FFFFFF':'#282925';
- ctx.fillText('BRANDKICKS / STUDIO STUDY',42,70);
- ctx.font='20px Arial';ctx.fillText($('#mockup-title').textContent,42,953);
- const link=document.createElement('a');
- link.download='brandkicks-'+activeBrand+'-'+activeConcept+'.png';
- link.href=canvas.toDataURL('image/png');link.click();
+ const a=document.createElement('a');
+ a.download='brandkicks-'+activeBrand+'-'+activeConcept+'-'+scene.value+'.png';
+ a.href=photoUri;a.click();
 });
 // Keep the first screen focused on selecting brands; tuck technical controls away.
 const sections=[...document.querySelectorAll('#customizer .custom-panel')];
