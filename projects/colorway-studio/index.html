@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111514">
-<title>Colorway Studio | Realism Lab</title>
-<meta name="description" content="An interactive footwear realism study exploring the construction and materials of a 3D sneaker.">
+<title>BrandKicks | Kick your brand into gear</title>
+<meta name="description" content="Kick your brand into gear. Explore brand-inspired sneaker colorways, customize real 3D footwear materials, and create studio mockups.">
 <style>
 :root{color-scheme:dark;--bg:#111514;--panel:#1c2321;--line:#36403c;--ink:#f0f2ed;--muted:#9daaa3;--accent:#d5ec70;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -68,18 +68,29 @@ footer a{color:#d5ec70}
 .silhouette-grid button.active span{color:#d1e5bf}
 .stage[data-style="lifestyle"]{background:radial-gradient(ellipse at 40% 38%,#aba79d,#5a6159 52%,#222a27)}
 </style>
+<link rel="stylesheet" href="./studio.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body><main class="wrap">
-<header><div class="brand">COLORWAY <b>STUDIO</b></div><div class="context">THE LAB / FOOTWEAR CUSTOMIZATION / 006</div></header>
-<section class="intro"><h1>Your brand.<br><em>Every angle.</em></h1><p>Choose recognizable company palettes, apply colorways to real sneaker materials, and explore multiple finishes on a textured 3D model.</p></section>
+<header><div class="brand">BrandKicks<b>.</b></div><div class="context">A FORGE HQ EXPERIMENT</div></header>
+<section class="intro"><h1>Kick your brand<br><em>into gear.</em></h1><p>Explore how familiar company identities translate into footwear. Choose a brand, pick a colorway, and make it your own.</p></section>
+<section class="brand-explorer" aria-labelledby="brand-explorer-heading">
+  <div class="explorer-head"><h2 id="brand-explorer-heading">01 / CHOOSE A BRAND</h2><p>Brand-inspired concepts, not affiliated merchandise</p></div>
+  <div class="brand-list" id="brand-list" role="group" aria-label="Example company brands"></div>
+  <p class="explorer-note">Preset palettes are creative references, not official or endorsed designs. Use Your brand to customize.</p>
+</section>
 <div class="layout">
+<div class="stage-column">
 <section class="stage" aria-label="3D sneaker inspection">
+<div class="stage-actions"><button type="button" id="open-mockup" disabled title="Choose a colorway first">Create studio mockup</button></div>
 <div class="stage-top"><span class="eyebrow">Model inspection</span><strong id="view-name">Three-quarter view</strong></div>
 <model-viewer id="shoe" src="./running-sneaker.glb" alt="A detailed pair of running sneakers with blue knitted uppers, white laces and white soles" camera-controls auto-rotate-delay="10000" interaction-prompt="none" shadow-intensity="1.2" shadow-softness="0.85" exposure="1.1" tone-mapping="commerce" camera-orbit="45deg 70deg 95%" min-camera-orbit="auto 5deg 55%" max-camera-orbit="auto 175deg 180%" field-of-view="30deg" loading="eager" reveal="auto"></model-viewer>
 <div class="stage-bottom"><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span><span>CC0 GENERIC SNEAKER</span></div>
 <div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
 </section>
+<div class="concept-strip" id="concept-list" role="group" aria-label="Colorway concepts"></div>
+<p class="explorer-note" id="explorer-state" aria-live="polite">Choose a company to begin.</p>
+</div>
 <aside class="side">
 <section class="panel" id="silhouette-controls">
 <h2>Footwear silhouettes</h2>
@@ -109,8 +120,19 @@ footer a{color:#d5ec70}
 <div class="meta"><span>License</span><b>CC0</b></div>
 <div class="meta"><span>Focus</span><b>Realism first</b></div>
 </section></aside></div>
-<footer><span>Development preview. Brand-inspired palettes, not affiliated with named companies. Both shoe models are unbranded originals, not Nike or Adidas footwear. Lifestyle shoe is view-only pending editable material separation.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
+<footer><span>BrandKicks is a concept exploration tool. Examples are not official collaborations. The performance runner supports material coloring; the lifestyle model remains an inspection-only preview.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
 </main>
+<div class="mockup-panel" id="mockup-panel" role="dialog" aria-modal="true" aria-label="BrandKicks studio mockup" aria-hidden="true">
+  <div class="mockup-dialog">
+    <div class="mockup-heading"><div><h2>BRANDKICKS / PHOTO STUDIO</h2><div id="mockup-title">Your customized sneaker</div></div><button id="close-mockup" type="button">Close</button></div>
+    <div class="mockup-stage" id="mockup-stage" data-scene="seamless"><img id="mockup-image" alt="Captured image of the current customized 3D sneaker"></div>
+    <div class="mockup-caption">
+      <p>Once you've applied a colorway, capture the current 3D sneaker and place it in a studio-style mockup. This is a render-based visualization, not an actual product photograph.</p>
+      <div class="mockup-actions"><select id="mockup-scene" class="select-field" aria-label="Photo studio backdrop"><option value="seamless">Seamless</option><option value="editorial">Editorial</option><option value="contrast">Contrast</option></select><button type="button" id="recapture-mockup">Recapture</button><button type="button" id="download-mockup" disabled>Save PNG</button></div>
+    </div>
+    <span id="mockup-notice" aria-live="polite"></span>
+  </div>
+</div>
 <script>
 (function(){
 const viewer=document.getElementById('shoe'),status=document.getElementById('status'),title=document.getElementById('status-title'),message=document.getElementById('status-message'),action=document.getElementById('status-action'),zoom=document.getElementById('zoom'),zoomLabel=document.getElementById('zoom-label'),label=document.getElementById('view-name');
@@ -127,4 +149,5 @@ setTimeout(()=>{if(!status.hidden && title.textContent==='Preparing sneaker mode
 })();
 </script>
 <script src="./configurator.js" defer></script>
+<script src="./studio.js" defer></script>
 </body></html>
