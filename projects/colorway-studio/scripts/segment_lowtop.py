@@ -43,22 +43,51 @@ norm=lambda n,axis:(n-low[axis])/(high[axis]-low[axis])
 zones=["Leather toe","Leather quarter","Leather heel","Collar & tongue","Sole edge","Rubber base"]
 colors=["#F5F3EF","#EBE9E3","#EFEDE7","#E8E6E0","#E7E6E1","#292B2A"]
 byzone={z:[] for z in zones}
+# Keep connected mesh shells intact: this source file contains separate
+# modeled surfaces for quarter panels, lacing, sole and smaller details.
+# Cutting individual triangles by XYZ coordinate created unacceptable zigzags.
+vertex_count=len(vertices)
+parent=list(range(vertex_count))
+def find(x):
+    while parent[x]!=x:
+        parent[x]=parent[parent[x]]
+        x=parent[x]
+    return x
+def union(a,b):
+    aa=find(a);bb=find(b)
+    if aa!=bb:parent[bb]=aa
+triangles=[]
 for at in range(0,len(faces),3):
- ids=[faces[at+j][0] for j in range(3)]
- coords=[vertices[k] for k in ids]
- x=sum(p[0] for p in coords)/3
- y=sum(p[1] for p in coords)/3
- z=sum(p[2] for p in coords)/3
- Y=norm(y,1);Z=norm(z,2);X=norm(x,0)
- # The original mesh is exported Y-up and lengthwise Z. The partitions
- # are deliberately broad and avoid claiming precision stitching.
- if Y<.15: zone="Rubber base"
- elif Y<.27:zone="Sole edge"
- elif Z>.71:zone="Leather toe"
- elif Z<.27:zone="Leather heel"
- elif Y>.65 and .3<Z<.78:zone="Collar & tongue"
- else:zone="Leather quarter"
- byzone[zone].extend(ids)
+    ids=[faces[at+j][0] for j in range(3)]
+    union(ids[0],ids[1]);union(ids[0],ids[2])
+    triangles.append(ids)
+components={}
+for ids in triangles:
+    components.setdefault(find(ids[0]),[]).append(ids)
+for shell in components.values():
+    ids=list({i for tri in shell for i in tri})
+    points=[vertices[i] for i in ids]
+    x=sum(p[0] for p in points)/len(points)
+    y=sum(p[1] for p in points)/len(points)
+    z=sum(p[2] for p in points)/len(points)
+    lowest=min(p[1] for p in points)
+    highest=max(p[1] for p in points)
+    # Classify the *entire* connected surface, not triangles within it.
+    # This aligns region edges with preexisting mesh-shell boundaries.
+    if highest<-.29 or y<-.35:
+        zone="Rubber base"
+    elif y<-.205:
+        zone="Sole edge"
+    elif z>.50:
+        zone="Leather toe"
+    elif z<-.58:
+        zone="Leather heel"
+    elif y>.16:
+        zone="Collar & tongue"
+    else:
+        zone="Leather quarter"
+    for tri in shell: byzone[zone].extend(tri)
+print('Connected material surfaces',len(components),'partitioned by intact mesh shells')
 assert sum(map(len,byzone.values()))==len(faces)
 assert all(len(byzone[z])>=3 for z in zones),{z:len(v) for z,v in byzone.items()}
 original=doc["materials"][prim.get("material",0)]
@@ -87,7 +116,7 @@ for idx,zone in enumerate(zones):
  newprims.append(fresh)
 mesh["primitives"]=newprims
 doc["buffers"][0]["byteLength"]=len(blob)
-doc["asset"].setdefault("extras",{})["brandkicksPartition"]="geometry-bands-v1"
+doc["asset"].setdefault("extras",{})["brandkicksPartition"]="connected-shells-v2"
 js=json.dumps(doc,separators=(",",":")).encode()
 js+=b" "*((-len(js))%4)
 blob.extend(b"\0"*((-len(blob))%4))
