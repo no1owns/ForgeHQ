@@ -137,11 +137,12 @@ footer a{color:#d5ec70}
 <script>
 (function(){
 const viewer=document.getElementById('shoe'),status=document.getElementById('status'),title=document.getElementById('status-title'),message=document.getElementById('status-message'),action=document.getElementById('status-action'),zoom=document.getElementById('zoom'),zoomLabel=document.getElementById('zoom-label'),label=document.getElementById('view-name');
+const initialRadius=()=>window.matchMedia('(max-width:600px)').matches?110:72;
 const angles={hero:['45deg 70deg','Three-quarter view'],lateral:['90deg 80deg','Lateral view'],medial:['270deg 80deg','Medial view'],front:['0deg 80deg','Front view'],rear:['180deg 80deg','Rear view'],top:['45deg 5deg','Top-down view']};
-function setView(key){const a=angles[key];if(!a)return;viewer.cameraOrbit=a[0]+' '+(100/Number(zoom.value)*72).toFixed(1)+'%';label.textContent=a[1];document.querySelectorAll('[data-angle]').forEach(b=>{const active=b.dataset.angle===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
+function setView(key){const a=angles[key];if(!a)return;viewer.cameraOrbit=a[0]+' '+(100/Number(zoom.value)*initialRadius()).toFixed(1)+'%';label.textContent=a[1];document.querySelectorAll('[data-angle]').forEach(b=>{const active=b.dataset.angle===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
 document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('[data-angle]');if(b)setView(b.dataset.angle);});
 document.getElementById('reset').addEventListener('click',()=>{zoom.value=100;zoomLabel.textContent='100%';setView('hero');});
-zoom.addEventListener('input',()=>{zoomLabel.textContent=zoom.value+'%';const orb=viewer.getCameraOrbit?.();if(orb)viewer.cameraOrbit=orb.theta+'rad '+orb.phi+'rad '+(100/Number(zoom.value)*72).toFixed(1)+'%';});
+zoom.addEventListener('input',()=>{zoomLabel.textContent=zoom.value+'%';const orb=viewer.getCameraOrbit?.();if(orb)viewer.cameraOrbit=orb.theta+'rad '+orb.phi+'rad '+(100/Number(zoom.value)*initialRadius()).toFixed(1)+'%';});
 viewer.addEventListener('load',()=>{status.hidden=true;});
 function fail(str){title.textContent='Viewer unavailable';message.textContent=str;action.hidden=false;}
 viewer.addEventListener('error',e=>fail('The sneaker model could not be loaded. Check that running-sneaker.glb is present in this folder and reload.'));
