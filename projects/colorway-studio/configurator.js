@@ -157,7 +157,7 @@
     const found=BRANDS.find(b=>b.id===e.target.value);if(!found)return;
     state.brand=found.id;state.palette=found.colors.slice();state.partOverrides={};redraw();
   });
-  paletteNode.addEventListener('input',e=>{
+  paletteNode.addEventListener('change',e=>{
     const index=e.target.dataset.palette ?? e.target.dataset.hex;
     if(index===undefined)return;
     const val=e.target.value.toUpperCase();
