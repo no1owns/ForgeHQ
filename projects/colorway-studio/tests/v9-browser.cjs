@@ -32,6 +32,18 @@ const {chromium}=require('playwright');
  console.log('DESKTOP_LAYOUT='+JSON.stringify(diagnostics));
  if(!diagnostics.cameraVisible||diagnostics.inspector.height>730||diagnostics.overflow||diagnostics.stage.width<700)throw Error('Desktop studio layout failed geometry checks');
  await page.screenshot({path:'brandkicks-v9-lowtop-desktop.png',fullPage:true});
+ // Confirm the performance runner also loads after the responsive workspace refactor.
+ await page.locator('[data-tab="shoe"]').click();
+ await page.locator('[data-shoe="runner"]').click();
+ const runnerReady=await page.waitForFunction(()=>document.querySelector('#shoe')?.model?.materials?.some(m=>m.name==='Blue engineered knit mesh'),{timeout:30000}).then(()=>true).catch(()=>false);
+ if(!runnerReady)throw Error('Performance runner failed to load in browser');
+ await page.locator('[data-tab="brand"]').click();
+ await page.locator('[data-brand="figma"]').click();
+ await page.locator('[data-concept="statement"]').click();
+ const orbit=await page.locator('#shoe').getAttribute('camera-orbit');
+ if(!orbit?.includes('72%'))throw Error('Runner product stage does not use closer initial camera: '+orbit);
+ await page.screenshot({path:'brandkicks-v9-runner-desktop.png',fullPage:true});
+ console.log('PERFORMANCE_RUNNER_WEBGL_LOADED='+runnerReady);
  const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
  mobile.on('pageerror',e=>errors.push(e.message));
  await mobile.goto('http://127.0.0.1:8088/projects/colorway-studio/',{waitUntil:'domcontentloaded'});
