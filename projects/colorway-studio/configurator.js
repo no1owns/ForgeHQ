@@ -15,6 +15,16 @@
     {key:'lining',name:'Inner lining',match:'Black twill lining',role:'dark',original:'#FFFFFF'},
     {key:'eyelets',name:'Lace hardware',match:'Grey moulded plastic',role:'accent',original:'#FFFFFF'}
   ];
+
+  const LIFESTYLE_PARTS = [
+    {key:'upper',name:'Leather quarter',match:'Leather quarter'},
+    {key:'overlay',name:'Toe section',match:'Leather toe'},
+    {key:'heel',name:'Heel section',match:'Leather heel'},
+    {key:'laces',name:'Collar / tongue area',match:'Collar & tongue'},
+    {key:'midsole',name:'Sole edge',match:'Sole edge'},
+    {key:'outsole',name:'Rubber base',match:'Rubber base'}
+  ];
+  const currentParts = () => state.shoe==='lifestyle' ? LIFESTYLE_PARTS : PARTS;
   // Publicly recognizable color references, used as illustrative concepts.
   // Not official merchandise, partnerships or verified brand-system exports.
   const BRANDS = [
@@ -77,7 +87,7 @@
     </section>
     <section class="panel custom-panel">
       <h2>Fine-tune materials</h2>
-      <p class="help">Adjust individual named parts of the actual GLB. Texture and surface detail remain intact.</p>
+      <p class="help" id="part-help">Adjust the real GLB material regions. Lifestyle sections are approximate geometric partitions rather than original leather pattern pieces.</p>
       <div id="part-editor" class="part-editor"></div>
       <button type="button" class="wide" id="reset-parts">Reset individual edits</button>
       <p id="material-status" class="micro-note" role="status">Waiting for the 3D materials…</p>
@@ -110,7 +120,7 @@
   }
   function paintParts() {
     const colors=config();
-    partNode.innerHTML=PARTS.map(part=>`
+    partNode.innerHTML=currentParts().map(part=>`
       <label class="color-row"><span>${part.name}</span>
         <input type="color" data-part="${part.key}" value="${colors[part.key]}" aria-label="${part.name} color">
         <code>${colors[part.key]}</code>
@@ -126,7 +136,7 @@
   }
   function captureOriginals() {
     if(!viewer.model?.materials?.length)return false;
-    PARTS.forEach(p=>{
+    currentParts().forEach(p=>{
       const m=viewer.model.materials.find(m=>m.name===p.match);
       if(m&&!state.originals.has(p.key)) {
         const mr=m.pbrMetallicRoughness;
@@ -134,7 +144,7 @@
       }
     });
     state.loaded=true;
-    status.textContent='Connected to '+state.originals.size+' of '+PARTS.length+' named material groups. Original texture maps retained.';
+    status.textContent='Connected to '+state.originals.size+' of '+currentParts().length+' named material groups. Original texture maps retained.';
     return !!state.originals.size;
   }
   function applyFinish() {
@@ -146,10 +156,9 @@
     document.querySelector('.stage').dataset.finish=state.finish;
   }
   function updateMaterials() {
-    if(state.shoe==='lifestyle') {applyFinish();return;}
     if(!state.loaded && !captureOriginals())return;
     const colorways=config();
-    PARTS.forEach(p=>{
+    currentParts().forEach(p=>{
       const original=state.originals.get(p.key);
       if(!original)return;
       const mr=original.material.pbrMetallicRoughness;
@@ -171,7 +180,7 @@
     if(next===state.shoe)return;
     if(next==='lifestyle'){
       try{
-        const asset=await fetch('./white-leather-sneaker.glb',{method:'HEAD',cache:'no-store'});
+        const asset=await fetch('./white-leather-sneaker-editable.glb',{method:'HEAD',cache:'no-store'});
         if(!asset.ok)throw new Error('Asset unavailable');
       }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
     }
@@ -181,14 +190,17 @@
       const active=btn.dataset.shoe===next;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
     });
     const inspecting=next==='lifestyle';
-    document.querySelectorAll('#customizer .custom-panel').forEach((p,i)=>{p.hidden=inspecting && i<4;});
+    document.querySelectorAll('#customizer .custom-panel').forEach(p=>{p.hidden=false;});
+    document.querySelectorAll('#texture-modes button').forEach(b=>{b.disabled=inspecting;});
+    document.getElementById('texture-status').textContent=inspecting?'Lifestyle model: original leather texture retained. Neutral runner mode is not applicable.':'Choose the neutral brand-ready texture or original scan.';
+    state.partOverrides={};
     document.querySelector('.stage').dataset.style=next;
     silhouetteNote.textContent=inspecting
-      ? 'Single-material leather low-top. Rotate and inspect; region-specific recoloring requires a segmented asset.'
+      ? 'Low-top with six editable geometric regions. Region edges are approximate, not hand-authored leather seams.'
       : 'Technical knit runner. All eight named materials support brand colorways.';
     if(inspecting) {
       viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
-      viewer.setAttribute('src','./white-leather-sneaker.glb');
+      viewer.setAttribute('src','./white-leather-sneaker-editable.glb');
     } else {
       viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
       await switchTexture(state.textureMode==='original'?'original':'neutral');
@@ -234,7 +246,7 @@
       }
     }
   }catch(_){}
-  viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;if(state.shoe==='runner')captureOriginals();redraw();});
+  viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;captureOriginals();redraw();});
   const textureNote=$('#texture-status');
   async function switchTexture(mode) {
     if(state.shoe==='lifestyle')return;
