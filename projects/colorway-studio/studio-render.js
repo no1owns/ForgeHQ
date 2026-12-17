@@ -23,7 +23,7 @@ function findContentBounds(image) {
   const i=(y*300+x)*4;
   if(pixels[i+3]>42){left=Math.min(x,left);top=Math.min(y,top);right=Math.max(x,right);bottom=Math.max(y,bottom);opaque++;}
  }
- if(!opaque)return {x:0,y:0,w:image.width,h:image.height,transparent:false};
+ if(!opaque)throw new Error('3D capture returned an empty frame; confirm the shoe is visible and retry');
  if(opaque>13500)return {x:0,y:0,w:image.width,h:image.height,transparent:false};
  const sx=image.width/300,sy=image.height/200;
  return {x:Math.max(0,Math.floor((left-5)*sx)),y:Math.max(0,Math.floor((top-5)*sy)),
