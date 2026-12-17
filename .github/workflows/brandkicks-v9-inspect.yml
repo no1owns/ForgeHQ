@@ -1,0 +1,13 @@
+name: BrandKicks inspect low top mesh
+on:
+  push:
+    branches: [feature/brandkicks-v9-lifestyle-studio]
+    paths: [.github/workflows/brandkicks-v9-inspect.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 projects/colorway-studio/scripts/inspect_lowtop.py
