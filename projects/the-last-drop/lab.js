@@ -27,7 +27,7 @@ function render(){const s=studies[study],t=tasks[task],p=pathways[path];
   $('labTakeaway').textContent=t.choice;
   visual.dataset.path=path;visual.dataset.activity=t.effort;
   visual.style.setProperty('--lab-tempo',t.effort==='extended'?'1.2s':t.effort==='involved'?'1.8s':'2.6s');
-  $('labVisualTitle').textContent=`${p.title} · ${t.name}`;
+  $('labVisualTitle').textContent=`Task: ${t.name}`;
   $('labVessel').textContent=study==='google'&&path==='electricity'?'Electricity water value not published':study==='google'?`${s.value} on-site cooling only · ${s.name}`:`${s.value} life-cycle total · pathway split not published`;
   document.dispatchEvent(new CustomEvent('last-drop-lab',{detail:{active,study,task,path,effort:t.effort,visualText:`${p.title}. ${p.copy} Selected example: ${s.value} ${s.label} for ${s.name}. ${t.name} is not measured by this example.`}}));
 }
