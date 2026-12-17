@@ -108,3 +108,17 @@ footer{margin-top:32px}
  .camera-dock #reset.camera-reset{grid-column:1;min-height:36px}
  .camera-dock .camera-zoom{grid-column:2;min-width:0;width:100%;flex:auto}
 }
+
+/* Visible per-shoe colors, without a second hidden inspector tab. */
+.material-editor{margin-top:12px;padding-top:12px;border-top:1px solid #e1dbd3}
+.material-editor>summary{list-style:none;cursor:pointer;font-size:12px;font-weight:650;color:#34322e;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 2px}
+.material-editor>summary::-webkit-details-marker{display:none}
+.material-editor>summary:after{content:"+";font-size:17px;font-weight:400}
+.material-editor[open]>summary:after{content:"−"}
+.material-editor>.panel{border:0;background:transparent;padding:8px 0 4px;margin:0}
+.material-editor #part-editor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.material-editor #part-editor .color-row{grid-template-columns:minmax(0,1fr) 35px;gap:6px;padding:7px;border:1px solid #e3ded7;border-radius:6px;background:#f7f5f1}
+.material-editor #part-editor .color-row span{font-size:11px;line-height:1.25}
+.material-editor #part-editor .color-row input[type=color]{width:35px;height:35px}
+.material-editor #part-editor .color-row code{grid-column:1/-1;text-align:left}
+@media(max-width:420px){.material-editor #part-editor{grid-template-columns:1fr 1fr}}
