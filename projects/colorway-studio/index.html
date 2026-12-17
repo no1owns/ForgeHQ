@@ -62,6 +62,11 @@ footer a{color:#d5ec70}
 .stage[data-finish="daylight"] .stage-bottom,.stage[data-finish="daylight"] .stage-top .eyebrow{color:#1e3028}
 @media(max-width:900px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.side .panel{margin:0}}
 @media(max-width:560px){.side{display:block}.side .panel{margin-bottom:12px}}
+.silhouette-grid{display:grid;gap:8px}
+.silhouette-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;gap:2px;min-height:62px}
+.silhouette-grid button span{font-size:10px;font-weight:400;color:#abb9b0}
+.silhouette-grid button.active span{color:#d1e5bf}
+.stage[data-style="lifestyle"]{background:radial-gradient(ellipse at 40% 38%,#aba79d,#5a6159 52%,#222a27)}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
@@ -75,7 +80,16 @@ footer a{color:#d5ec70}
 <div class="stage-bottom"><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span><span>CC0 GENERIC SNEAKER</span></div>
 <div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
 </section>
-<aside class="side"><div id="customizer"></div>
+<aside class="side">
+<section class="panel" id="silhouette-controls">
+<h2>Footwear silhouettes</h2>
+<div class="silhouette-grid">
+<button type="button" class="active" data-shoe="runner" aria-pressed="true">Performance runner<span>Technical knit / fully editable</span></button>
+<button type="button" data-shoe="lifestyle" aria-pressed="false">Lifestyle low-top<span>Leather / inspection preview</span></button>
+</div>
+<p class="help" id="silhouette-message">Choose a shoe to inspect its geometry, materials and finishes.</p>
+</section>
+<div id="customizer"></div>
 <section class="panel"><h2>Camera angles</h2>
 <div class="views" id="views">
 <button data-angle="hero" class="active" aria-pressed="true">3/4 hero</button>
@@ -95,7 +109,7 @@ footer a{color:#d5ec70}
 <div class="meta"><span>License</span><b>CC0</b></div>
 <div class="meta"><span>Focus</span><b>Realism first</b></div>
 </section></aside></div>
-<footer><span>Development preview. Brand-inspired palettes, not affiliated with named companies. The sneaker remains a generic running model; Nike and Adidas footwear shapes are not included.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
+<footer><span>Development preview. Brand-inspired palettes, not affiliated with named companies. Both shoe models are unbranded originals, not Nike or Adidas footwear. Lifestyle shoe is view-only pending editable material separation.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
 </main>
 <script>
 (function(){

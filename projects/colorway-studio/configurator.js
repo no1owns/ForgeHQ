@@ -34,7 +34,7 @@
     {id:'statement',label:'Statement',description:'Accent-led color blocking with strong contrast.'},
     {id:'tonal',label:'Tonal',description:'Restrained, single-family treatment with subtle variation.'}
   ];
-  const state = {brand:'custom',treatment:'balanced',palette:BRANDS[0].colors.slice(),partOverrides:{},finish:'studio',colorsEnabled:true,loaded:false,originals:new Map()};
+  const state = {brand:'custom',treatment:'balanced',palette:BRANDS[0].colors.slice(),partOverrides:{},finish:'studio',colorsEnabled:true,loaded:false,originals:new Map(),textureMode:'neutral',shoe:'runner'};
   const saved = () => {
     try {localStorage.setItem('colorway-studio-v6', JSON.stringify({
       brand:state.brand,treatment:state.treatment,palette:state.palette,
@@ -83,6 +83,15 @@
       <p id="material-status" class="micro-note" role="status">Waiting for the 3D materials…</p>
     </section>
     <section class="panel custom-panel">
+      <h2>Texture fidelity</h2>
+      <p class="help">The neutralized texture set allows bright brand colors to retain knit and leather-like surface detail without inheriting the blue original base texture.</p>
+      <div class="treatments" id="texture-modes" role="group" aria-label="Texture comparison">
+        <button type="button" data-texture="neutral" class="active" aria-pressed="true">Brand-ready</button>
+        <button type="button" data-texture="original" aria-pressed="false">Original scan</button>
+      </div>
+      <p id="texture-status" class="micro-note" role="status">Checking brand-ready texture asset…</p>
+    </section>
+    <section class="panel custom-panel">
       <h2>Studio finish</h2>
       <div class="treatments" id="finishes" role="group" aria-label="Studio lighting">
         <button type="button" data-finish="studio">Soft studio</button>
@@ -113,6 +122,7 @@
     $('#treatment-desc').textContent=TREATMENTS.find(t=>t.id===state.treatment).description;
     document.querySelectorAll('[data-finish]').forEach(el=>{const active=el.dataset.finish===state.finish;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
     $('#enable-colors').checked=state.colorsEnabled;
+    document.querySelectorAll('[data-texture]').forEach(el=>{const active=el.dataset.texture===state.textureMode;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
   }
   function captureOriginals() {
     if(!viewer.model?.materials?.length)return false;
@@ -136,6 +146,7 @@
     document.querySelector('.stage').dataset.finish=state.finish;
   }
   function updateMaterials() {
+    if(state.shoe==='lifestyle') {applyFinish();return;}
     if(!state.loaded && !captureOriginals())return;
     const colorways=config();
     PARTS.forEach(p=>{
@@ -154,6 +165,36 @@
     applyFinish();
   }
   function redraw() {paintPalette();paintParts();syncButtons();updateMaterials();saved();}
+  const silhouette=$('#silhouette-controls');
+  const silhouetteNote=$('#silhouette-message');
+  async function switchShoe(next){
+    if(next===state.shoe)return;
+    if(next==='lifestyle'){
+      try{
+        const asset=await fetch('./white-leather-sneaker.glb',{method:'HEAD',cache:'no-store'});
+        if(!asset.ok)throw new Error('Asset unavailable');
+      }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
+    }
+    state.shoe=next;
+    state.originals.clear();state.loaded=false;
+    silhouette.querySelectorAll('[data-shoe]').forEach(btn=>{
+      const active=btn.dataset.shoe===next;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
+    });
+    const inspecting=next==='lifestyle';
+    document.querySelectorAll('#customizer .custom-panel').forEach((p,i)=>{p.hidden=inspecting && i<4;});
+    document.querySelector('.stage').dataset.style=next;
+    silhouetteNote.textContent=inspecting
+      ? 'Single-material leather low-top. Rotate and inspect; region-specific recoloring requires a segmented asset.'
+      : 'Technical knit runner. All eight named materials support brand colorways.';
+    if(inspecting) {
+      viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
+      viewer.setAttribute('src','./white-leather-sneaker.glb');
+    } else {
+      viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
+      await switchTexture(state.textureMode==='original'?'original':'neutral');
+    }
+  }
+  silhouette.addEventListener('click',e=>{const b=e.target.closest('[data-shoe]');if(b)switchShoe(b.dataset.shoe);});
   $('#brand-preset').addEventListener('change',e=>{
     const found=BRANDS.find(b=>b.id===e.target.value);if(!found)return;
     state.brand=found.id;state.palette=found.colors.slice();state.partOverrides={};redraw();
@@ -193,7 +234,28 @@
       }
     }
   }catch(_){}
-  viewer.addEventListener('load',()=>{captureOriginals();redraw();});
+  viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;if(state.shoe==='runner')captureOriginals();redraw();});
+  const textureNote=$('#texture-status');
+  async function switchTexture(mode) {
+    if(state.shoe==='lifestyle')return;
+    const uri=mode==='neutral'?'./running-sneaker-neutral.glb':'./running-sneaker.glb';
+    if(mode==='neutral'){
+      try {
+        const head=await fetch(uri,{method:'HEAD',cache:'no-store'});
+        if(!head.ok)throw new Error('HTTP '+head.status);
+      }catch(e){
+        textureNote.textContent='Brand-ready material file is not available yet; original texture remains selected.';
+        state.textureMode='original';syncButtons();return;
+      }
+    }
+    state.textureMode=mode;
+    state.originals.clear();state.loaded=false;
+    textureNote.textContent=mode==='neutral'?'Neutral textured sneaker, original normal maps retained.':'Original blue knit texture, for reference.';
+    syncButtons();
+    viewer.setAttribute('src',uri);
+  }
+  $('#texture-modes').addEventListener('click',e=>{const b=e.target.closest('[data-texture]');if(b)switchTexture(b.dataset.texture);});
+  switchTexture('neutral');
   // If load completed before this script ran, model-viewer exposes its scene graph.
   if(viewer.model?.materials?.length)captureOriginals();
   redraw();

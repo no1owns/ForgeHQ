@@ -1,0 +1,44 @@
+name: Colorway Studio v7 - Add CC0 lifestyle sneaker
+on:
+  push:
+    branches: [feature/colorway-studio-v7-realism]
+    paths:
+      - .github/workflows/colorway-v7-lifestyle.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch-lowtop:
+    if: github.ref == 'refs/heads/feature/colorway-studio-v7-realism'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/colorway-studio-v7-realism
+      - name: Download published CC0 white leather sneaker GLB
+        run: |
+          curl --fail --location --retry 3 --max-time 120 \
+            'https://cdn.mint.gg/owned-artifacts/efd977dfc94f04645625d4f24c0d2649eabcc92e544d5f0a9017feff9795ceaa' \
+            -o projects/colorway-studio/white-leather-sneaker.glb
+      - name: Inspect mesh and asset header
+        run: |
+          python - <<'PY'
+          import struct,json,pathlib
+          p=pathlib.Path('projects/colorway-studio/white-leather-sneaker.glb')
+          b=p.read_bytes()
+          assert b[:4]==b'glTF' and len(b)>100000 and struct.unpack_from('<I',b,8)[0]==len(b)
+          jl=struct.unpack_from('<I',b,12)[0]
+          j=json.loads(b[20:20+jl])
+          assert len(j.get('meshes',[]))>=1 and len(j.get('materials',[]))>=1
+          print('White leather GLB:',len(b),'bytes;',len(j['meshes']),'mesh,',len(j['materials']),'material(s)')
+          PY
+      - name: Commit sourced CC0 asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/white-leather-sneaker.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Add CC0 low top lifestyle sneaker"
+            git pull --rebase origin feature/colorway-studio-v7-realism
+            git push origin HEAD:feature/colorway-studio-v7-realism
+          fi
