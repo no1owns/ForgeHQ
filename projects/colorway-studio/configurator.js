@@ -144,8 +144,7 @@
       // Multiplying a colored base texture may affect saturation; this is a concept preview,
       // not an exact production fabric color simulation.
       if(state.colorsEnabled){
-        const rgb=hexRgb(colorways[p.key]);
-        mr.setBaseColorFactor([...rgb,1]);
+        mr.setBaseColorFactor(colorways[p.key]);
       } else mr.setBaseColorFactor(original.color);
       const finishBias=state.finish==='dramatic' ? -0.04 : state.finish==='daylight' ? 0.04 : 0;
       mr.setRoughnessFactor(Math.min(1,Math.max(0.12,original.roughness+finishBias)));
