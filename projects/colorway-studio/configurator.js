@@ -34,7 +34,7 @@
     {id:'statement',label:'Statement',description:'Accent-led color blocking with strong contrast.'},
     {id:'tonal',label:'Tonal',description:'Restrained, single-family treatment with subtle variation.'}
   ];
-  const state = {brand:'custom',treatment:'balanced',palette:BRANDS[0].colors.slice(),partOverrides:{},finish:'studio',colorsEnabled:true,loaded:false,originals:new Map(),textureMode:'neutral'};
+  const state = {brand:'custom',treatment:'balanced',palette:BRANDS[0].colors.slice(),partOverrides:{},finish:'studio',colorsEnabled:true,loaded:false,originals:new Map(),textureMode:'neutral',shoe:'runner'};
   const saved = () => {
     try {localStorage.setItem('colorway-studio-v6', JSON.stringify({
       brand:state.brand,treatment:state.treatment,palette:state.palette,
@@ -146,6 +146,7 @@
     document.querySelector('.stage').dataset.finish=state.finish;
   }
   function updateMaterials() {
+    if(state.shoe==='lifestyle') {applyFinish();return;}
     if(!state.loaded && !captureOriginals())return;
     const colorways=config();
     PARTS.forEach(p=>{
@@ -164,6 +165,36 @@
     applyFinish();
   }
   function redraw() {paintPalette();paintParts();syncButtons();updateMaterials();saved();}
+  const silhouette=$('#silhouette-controls');
+  const silhouetteNote=$('#silhouette-message');
+  async function switchShoe(next){
+    if(next===state.shoe)return;
+    if(next==='lifestyle'){
+      try{
+        const asset=await fetch('./white-leather-sneaker.glb',{method:'HEAD',cache:'no-store'});
+        if(!asset.ok)throw new Error('Asset unavailable');
+      }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
+    }
+    state.shoe=next;
+    state.originals.clear();state.loaded=false;
+    silhouette.querySelectorAll('[data-shoe]').forEach(btn=>{
+      const active=btn.dataset.shoe===next;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
+    });
+    const inspecting=next==='lifestyle';
+    document.querySelectorAll('#customizer .custom-panel').forEach((p,i)=>{p.hidden=inspecting && i<4;});
+    document.querySelector('.stage').dataset.style=next;
+    silhouetteNote.textContent=inspecting
+      ? 'Single-material leather low-top. Rotate and inspect; region-specific recoloring requires a segmented asset.'
+      : 'Technical knit runner. All eight named materials support brand colorways.';
+    if(inspecting) {
+      viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
+      viewer.setAttribute('src','./white-leather-sneaker.glb');
+    } else {
+      viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
+      await switchTexture(state.textureMode==='original'?'original':'neutral');
+    }
+  }
+  silhouette.addEventListener('click',e=>{const b=e.target.closest('[data-shoe]');if(b)switchShoe(b.dataset.shoe);});
   $('#brand-preset').addEventListener('change',e=>{
     const found=BRANDS.find(b=>b.id===e.target.value);if(!found)return;
     state.brand=found.id;state.palette=found.colors.slice();state.partOverrides={};redraw();
@@ -203,9 +234,10 @@
       }
     }
   }catch(_){}
-  viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;captureOriginals();redraw();});
+  viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;if(state.shoe==='runner')captureOriginals();redraw();});
   const textureNote=$('#texture-status');
   async function switchTexture(mode) {
+    if(state.shoe==='lifestyle')return;
     const uri=mode==='neutral'?'./running-sneaker-neutral.glb':'./running-sneaker.glb';
     if(mode==='neutral'){
       try {
