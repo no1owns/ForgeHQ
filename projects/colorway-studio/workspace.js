@@ -119,7 +119,7 @@
  if(modelViewer){
   // Previous radius 95% visually shrunk the product. 72% is still broad
   // enough to frame two shoes while increasing editorial stage presence.
-  modelViewer.setAttribute('camera-orbit',window.matchMedia('(max-width:600px)').matches?'38deg 72deg 110%':'38deg 72deg 72%');
+  modelViewer.setAttribute('camera-orbit',window.matchMedia('(max-width:600px)').matches?'38deg 72deg 90%':'38deg 72deg 72%');
   modelViewer.setAttribute('min-camera-orbit','auto 8deg 45%');
   modelViewer.setAttribute('max-camera-orbit','auto 165deg 155%');
   modelViewer.setAttribute('field-of-view','27deg');
