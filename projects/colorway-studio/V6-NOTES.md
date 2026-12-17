@@ -4,7 +4,7 @@
 
 ## What's new
 
-- Selectable example company palettes: Slack, Spotify, Figma, Adobe, Stripe, Notion, and Salesforce, plus a custom palette.
+- Selectable example company palettes: Slack, Spotify, Figma, Adobe, Stripe, Notion, Salesforce, Nike-inspired, and Adidas-inspired, plus a custom palette.
 - Editable primary, secondary, and accent hex colors.
 - Three visual treatments: Balanced, Statement, and Tonal.
 - Individual part colors for 8 **real GLB materials**, not decorative overlays.
@@ -32,7 +32,7 @@ The example brand palettes are illustrative references for concept exploration. 
 
 ## Where the shoe-brand options stand
 
-Only the original **generic running sneaker** is implemented as a footwear geometry. Nike, Adidas, and other manufacturer-specific shoe models would require authorized, technically suitable assets with editable material zones, then a true shoe model selector. Do not relabel this model as a manufacturer-specific shoe.
+Only the original **generic running sneaker** is implemented as a footwear geometry. Nike and Adidas are available as illustrative palette references only. Nike, Adidas, and other manufacturer-specific shoe models would require authorized, technically suitable assets with editable material zones, then a true shoe model selector. Do not relabel this model as a manufacturer-specific shoe.
 
 ## QA and release gates
 
