@@ -1,0 +1,47 @@
+name: Colorway Studio v6 source QA
+on:
+  push:
+    branches: [feature/colorway-studio-v6]
+    paths:
+      - projects/colorway-studio/**
+      - .github/workflows/colorway-v6-qa.yml
+  pull_request:
+    paths:
+      - projects/colorway-studio/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: node --check projects/colorway-studio/configurator.js
+      - name: Verify interactive controls, material names and asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = 'projects/colorway-studio';
+          const html=fs.readFileSync(path+'/index.html','utf8');
+          const script=fs.readFileSync(path+'/configurator.js','utf8');
+          for (const needle of ['id="customizer"','configurator.js','running-sneaker.glb','id="shoe"']) {
+            if(!html.includes(needle))throw new Error('Missing HTML requirement: '+needle);
+          }
+          for(const n of ['Slack','Spotify','Figma','Adobe','Stripe','Notion','Salesforce','Blue engineered knit mesh','Grey synthetic overlay','White heel counter']){
+            if(!script.includes(n))throw new Error('Missing material/brand preset: '+n);
+          }
+          const bin=fs.readFileSync(path+'/running-sneaker.glb');
+          if(bin.length<1000000 || bin.toString('ascii',0,4)!=='glTF')throw Error('GLB binary invalid');
+          const headerLen=bin.readUInt32LE(12);
+          const doc=JSON.parse(bin.subarray(20,20+headerLen).toString('utf8'));
+          const materials=doc.materials.map(m=>m.name);
+          for(const name of ['Blue engineered knit mesh','Grey synthetic overlay','White EVA foam midsole','Black rubber']){
+            if(!materials.includes(name))throw Error('Missing GLB material '+name);
+          }
+          console.log('PASS: source references, GLB and named material editor verified.');
+          NODE

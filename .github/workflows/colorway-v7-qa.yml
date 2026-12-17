@@ -1,0 +1,45 @@
+name: Colorway Studio v7 - QA
+on:
+  push:
+    branches: [feature/colorway-studio-v7-realism]
+    paths:
+      - .github/workflows/colorway-v7-qa.yml
+      - projects/colorway-studio/**
+  pull_request:
+    paths:
+      - projects/colorway-studio/**
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate configurator syntax
+        run: node --check projects/colorway-studio/configurator.js
+      - name: Verify two GLB assets and markup
+        run: |
+          python - <<'PY'
+          import json,struct,pathlib
+          root=pathlib.Path('projects/colorway-studio')
+          for file,min_materials in [('running-sneaker.glb',8),('running-sneaker-neutral.glb',8),('white-leather-sneaker.glb',1)]:
+            p=root/file
+            b=p.read_bytes()
+            assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b),file
+            n=struct.unpack_from('<I',b,12)[0]
+            meta=json.loads(b[20:20+n])
+            assert len(meta.get('materials',[]))>=min_materials,file
+            assert len(meta.get('meshes',[]))>0,file
+            if file.endswith('-neutral.glb'):
+              assert meta['asset']['extras']['colorwayNeutralized']
+            print('PASS',file,len(b),len(meta['meshes']),len(meta['materials']))
+          html=(root/'index.html').read_text()
+          js=(root/'configurator.js').read_text()
+          for needle in ['silhouette-controls','data-shoe="runner"','data-shoe="lifestyle"','configurator.js']:
+            assert needle in html,needle
+          for needle in ['running-sneaker-neutral.glb','white-leather-sneaker.glb','switchShoe','switchTexture']:
+            assert needle in js,needle
+          PY

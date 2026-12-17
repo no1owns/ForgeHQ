@@ -1,0 +1,49 @@
+name: Colorway Studio v7 - Generate neutral PBR sneaker
+on:
+  push:
+    branches: [feature/colorway-studio-v7-realism]
+    paths:
+      - .github/workflows/colorway-v7-materials.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-neutral:
+    if: github.ref == 'refs/heads/feature/colorway-studio-v7-realism'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/colorway-studio-v7-realism
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install texture library
+        run: python -m pip install Pillow==11.3.0
+      - name: Generate recolorable asset with preserved normals
+        run: python projects/colorway-studio/scripts/neutralize_glb.py projects/colorway-studio/running-sneaker.glb projects/colorway-studio/running-sneaker-neutral.glb
+      - name: Validate GLB and all eight material zones
+        run: |
+          python - <<'PY'
+          import json,struct,pathlib
+          p=pathlib.Path('projects/colorway-studio/running-sneaker-neutral.glb')
+          b=p.read_bytes()
+          assert len(b)>1000000 and b[:4]==b'glTF'
+          assert struct.unpack_from('<I',b,8)[0]==len(b)
+          n=struct.unpack_from('<I',b,12)[0]
+          meta=json.loads(b[20:20+n])
+          assert meta['asset']['extras']['colorwayNeutralized']
+          assert len(meta['materials'])==8
+          assert len(meta['meshes'])==16
+          print('PASS',len(b),'bytes; named materials',len(meta['materials']))
+          PY
+      - name: Commit generated asset to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/running-sneaker-neutral.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate neutral PBR colorway sneaker model"
+            git push origin HEAD:feature/colorway-studio-v7-realism
+          fi
