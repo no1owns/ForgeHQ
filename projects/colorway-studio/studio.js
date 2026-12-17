@@ -53,15 +53,7 @@ function sendSelect(select,value){
  select.dispatchEvent(new Event('change',{bubbles:true}));
  return select.value===value;
 }
-function ensureEditableRunner(){
- const selected=document.querySelector('#silhouette-controls [data-shoe="lifestyle"]');
- if(selected?.classList.contains('active')){
-   document.querySelector('#silhouette-controls [data-shoe="runner"]')?.click();
-   document.getElementById('explorer-state').textContent='Switched to editable performance runner to apply this brand colorway.';
- }
-}
 function setConcept(id){
- ensureEditableRunner();
  const button=document.querySelector('[data-treatment="'+id+'"]');
  if(!button)return;
  button.click();
@@ -72,7 +64,6 @@ function setConcept(id){
  document.getElementById('explorer-state').textContent='Applied '+concepts.find(c=>c.id===id).name+' colorway';
 }
 function setBrand(id){
- ensureEditableRunner();
  const brand=brands.find(b=>b.id===id);
  if(!brand)return;
  activeBrand=id;
