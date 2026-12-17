@@ -1,0 +1,199 @@
+/* Colorway Studio v6: named material editor and brand palettes.
+   Uses model-viewer's public scene graph API; the underlying CC0 GLB remains unchanged. */
+(() => {
+  'use strict';
+  const viewer = document.getElementById('shoe');
+  const root = document.getElementById('customizer');
+  const $ = (selector, within = document) => within.querySelector(selector);
+  const PARTS = [
+    {key:'upper',name:'Knit upper',match:'Blue engineered knit mesh',role:'primary',original:'#FFFFFF'},
+    {key:'overlay',name:'Synthetic overlays',match:'Grey synthetic overlay',role:'secondary',original:'#FFFFFF'},
+    {key:'heel',name:'Heel counter',match:'White heel counter',role:'accent',original:'#FFFFFF'},
+    {key:'laces',name:'Laces',match:'White flat lace',role:'neutral',original:'#FFFFFF'},
+    {key:'midsole',name:'Foam midsole',match:'White EVA foam midsole',role:'neutral',original:'#FFFFFF'},
+    {key:'outsole',name:'Rubber outsole',match:'Black rubber',role:'dark',original:'#FFFFFF'},
+    {key:'lining',name:'Inner lining',match:'Black twill lining',role:'dark',original:'#FFFFFF'},
+    {key:'eyelets',name:'Lace hardware',match:'Grey moulded plastic',role:'accent',original:'#FFFFFF'}
+  ];
+  // Publicly recognizable color references, used as illustrative concepts.
+  // Not official merchandise, partnerships or verified brand-system exports.
+  const BRANDS = [
+    {id:'custom',name:'Your brand',colors:['#294A6D','#E9EDE7','#E2A84E']},
+    {id:'slack',name:'Slack',colors:['#4A154B','#36C5F0','#ECB22E']},
+    {id:'spotify',name:'Spotify',colors:['#1ED760','#191414','#FFFFFF']},
+    {id:'figma',name:'Figma',colors:['#F24E1E','#0ACF83','#1ABCFE']},
+    {id:'adobe',name:'Adobe',colors:['#EB1000','#171717','#FFFFFF']},
+    {id:'stripe',name:'Stripe',colors:['#635BFF','#0A2540','#F6F9FC']},
+    {id:'notion',name:'Notion',colors:['#1B1B1B','#F7F7F5','#C7C4BB']},
+    {id:'salesforce',name:'Salesforce',colors:['#0176D3','#D8EDFF','#032D60']}
+  ];
+  const TREATMENTS = [
+    {id:'balanced',label:'Balanced',description:'Brand upper with quieter supporting materials.'},
+    {id:'statement',label:'Statement',description:'Accent-led color blocking with strong contrast.'},
+    {id:'tonal',label:'Tonal',description:'Restrained, single-family treatment with subtle variation.'}
+  ];
+  const state = {brand:'custom',treatment:'balanced',palette:BRANDS[0].colors.slice(),partOverrides:{},finish:'studio',colorsEnabled:true,loaded:false,originals:new Map()};
+  const saved = () => {
+    try {localStorage.setItem('colorway-studio-v6', JSON.stringify({
+      brand:state.brand,treatment:state.treatment,palette:state.palette,
+      partOverrides:state.partOverrides,finish:state.finish,colorsEnabled:state.colorsEnabled
+    }));} catch (_) {}
+  };
+  const safeColor = s => /^#[0-9a-f]{6}$/i.test(s || '');
+  const hexRgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
+  function mix(a,b,n) {
+    const x=hexRgb(a),y=hexRgb(b);
+    return '#'+x.map((v,i)=>Math.round((v*(1-n)+y[i]*n)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+  const colorToString = hex => hex.toUpperCase();
+  function recipe() {
+    const [p,s,a] = state.palette;
+    const dark = mix(p,'#0D1214',0.74);
+    if(state.treatment==='statement') return {upper:p,overlay:a,heel:s,laces:'#F8F7F2',midsole:'#F1F2EE',outsole:dark,lining:dark,eyelets:a};
+    if(state.treatment==='tonal') return {upper:p,overlay:mix(p,'#FFFFFF',0.32),heel:mix(p,'#0A0A0A',0.20),laces:mix(p,'#FFFFFF',0.64),midsole:mix(p,'#FFFFFF',0.79),outsole:dark,lining:dark,eyelets:mix(p,'#FFFFFF',0.24)};
+    return {upper:p,overlay:s,heel:a,laces:'#F8F7F2',midsole:'#EFF0ED',outsole:'#242A2B',lining:'#26272C',eyelets:s};
+  }
+  function config() {return {...recipe(),...state.partOverrides};}
+  const escapes = v => String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  root.innerHTML = `
+    <section class="panel custom-panel">
+      <h2>Company brand palette</h2>
+      <label class="micro-label" for="brand-preset">Choose a brand reference</label>
+      <select id="brand-preset" class="select-field" aria-label="Company brand palette">
+        ${BRANDS.map(b=>`<option value="${b.id}">${escapes(b.name)}</option>`).join('')}
+      </select>
+      <div id="palette" class="palette-editor"></div>
+      <p class="disclaimer">Brand color references for concept exploration only. No affiliation or endorsement.</p>
+    </section>
+    <section class="panel custom-panel">
+      <h2>Design treatment</h2>
+      <div id="treatments" class="treatments" role="group" aria-label="Colorway design treatment">
+        ${TREATMENTS.map(t=>`<button type="button" data-treatment="${t.id}" title="${t.description}">${t.label}</button>`).join('')}
+      </div>
+      <p id="treatment-desc" class="help"></p>
+      <label class="toggle-label"><input type="checkbox" id="enable-colors" checked> Apply colorway to shoe</label>
+    </section>
+    <section class="panel custom-panel">
+      <h2>Fine-tune materials</h2>
+      <p class="help">Adjust individual named parts of the actual GLB. Texture and surface detail remain intact.</p>
+      <div id="part-editor" class="part-editor"></div>
+      <button type="button" class="wide" id="reset-parts">Reset individual edits</button>
+      <p id="material-status" class="micro-note" role="status">Waiting for the 3D materials…</p>
+    </section>
+    <section class="panel custom-panel">
+      <h2>Studio finish</h2>
+      <div class="treatments" id="finishes" role="group" aria-label="Studio lighting">
+        <button type="button" data-finish="studio">Soft studio</button>
+        <button type="button" data-finish="dramatic">Contrast</button>
+        <button type="button" data-finish="daylight">Daylight</button>
+      </div>
+      <p class="help">Lighting changes the presentation, not the shoe geometry.</p>
+    </section>`;
+  const paletteNode=$('#palette'),partNode=$('#part-editor'),status=$('#material-status');
+  function paintPalette() {
+    paletteNode.innerHTML=['Primary','Secondary','Accent'].map((role,i)=>`
+      <label class="color-row"><span>${role}</span>
+        <input type="color" data-palette="${i}" value="${state.palette[i]}" aria-label="${role} palette color">
+        <input type="text" inputmode="text" maxlength="7" data-hex="${i}" value="${state.palette[i]}" aria-label="${role} hex color" spellcheck="false">
+      </label>`).join('');
+  }
+  function paintParts() {
+    const colors=config();
+    partNode.innerHTML=PARTS.map(part=>`
+      <label class="color-row"><span>${part.name}</span>
+        <input type="color" data-part="${part.key}" value="${colors[part.key]}" aria-label="${part.name} color">
+        <code>${colors[part.key]}</code>
+      </label>`).join('');
+  }
+  function syncButtons() {
+    $('#brand-preset').value=state.brand;
+    document.querySelectorAll('[data-treatment]').forEach(el=>{const active=el.dataset.treatment===state.treatment;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
+    $('#treatment-desc').textContent=TREATMENTS.find(t=>t.id===state.treatment).description;
+    document.querySelectorAll('[data-finish]').forEach(el=>{const active=el.dataset.finish===state.finish;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
+    $('#enable-colors').checked=state.colorsEnabled;
+  }
+  function captureOriginals() {
+    if(!viewer.model?.materials?.length)return false;
+    PARTS.forEach(p=>{
+      const m=viewer.model.materials.find(m=>m.name===p.match);
+      if(m&&!state.originals.has(p.key)) {
+        const mr=m.pbrMetallicRoughness;
+        state.originals.set(p.key,{material:m,color:mr.baseColorFactor.slice(),roughness:mr.roughnessFactor,metallic:mr.metallicFactor});
+      }
+    });
+    state.loaded=true;
+    status.textContent='Connected to '+state.originals.size+' of '+PARTS.length+' named material groups. Original texture maps retained.';
+    return !!state.originals.size;
+  }
+  function applyFinish() {
+    const defs={studio:{exposure:1.05,shadow:1.15,softness:0.85},dramatic:{exposure:0.88,shadow:1.8,softness:0.35},daylight:{exposure:1.35,shadow:0.8,softness:1}};
+    const f=defs[state.finish];
+    viewer.setAttribute('exposure',String(f.exposure));
+    viewer.setAttribute('shadow-intensity',String(f.shadow));
+    viewer.setAttribute('shadow-softness',String(f.softness));
+    document.querySelector('.stage').dataset.finish=state.finish;
+  }
+  function updateMaterials() {
+    if(!state.loaded && !captureOriginals())return;
+    const colorways=config();
+    PARTS.forEach(p=>{
+      const original=state.originals.get(p.key);
+      if(!original)return;
+      const mr=original.material.pbrMetallicRoughness;
+      // Preserve all PBR maps including knit weave, surface roughness and normals.
+      // Multiplying a colored base texture may affect saturation; this is a concept preview,
+      // not an exact production fabric color simulation.
+      if(state.colorsEnabled){
+        const rgb=hexRgb(colorways[p.key]);
+        mr.setBaseColorFactor([...rgb,1]);
+      } else mr.setBaseColorFactor(original.color);
+      const finishBias=state.finish==='dramatic' ? -0.04 : state.finish==='daylight' ? 0.04 : 0;
+      mr.setRoughnessFactor(Math.min(1,Math.max(0.12,original.roughness+finishBias)));
+    });
+    applyFinish();
+  }
+  function redraw() {paintPalette();paintParts();syncButtons();updateMaterials();saved();}
+  $('#brand-preset').addEventListener('change',e=>{
+    const found=BRANDS.find(b=>b.id===e.target.value);if(!found)return;
+    state.brand=found.id;state.palette=found.colors.slice();state.partOverrides={};redraw();
+  });
+  paletteNode.addEventListener('input',e=>{
+    const index=e.target.dataset.palette ?? e.target.dataset.hex;
+    if(index===undefined)return;
+    const val=e.target.value.toUpperCase();
+    if(!safeColor(val))return;
+    state.palette[Number(index)]=val;state.brand='custom';state.partOverrides={};redraw();
+  });
+  $('#treatments').addEventListener('click',e=>{
+    const b=e.target.closest('[data-treatment]');if(!b)return;
+    state.treatment=b.dataset.treatment;state.partOverrides={};redraw();
+  });
+  partNode.addEventListener('input',e=>{
+    const part=e.target.dataset.part;
+    if(!part||!safeColor(e.target.value))return;
+    state.partOverrides[part]=e.target.value.toUpperCase();
+    paintParts();updateMaterials();saved();
+  });
+  $('#reset-parts').addEventListener('click',()=>{state.partOverrides={};redraw();});
+  $('#enable-colors').addEventListener('change',e=>{state.colorsEnabled=e.target.checked;updateMaterials();saved();});
+  $('#finishes').addEventListener('click',e=>{
+    const b=e.target.closest('[data-finish]');if(!b)return;
+    state.finish=b.dataset.finish;syncButtons();updateMaterials();saved();
+  });
+  try{
+    const prev=JSON.parse(localStorage.getItem('colorway-studio-v6')||'null');
+    if(prev && Array.isArray(prev.palette) && prev.palette.length===3 && prev.palette.every(safeColor)){
+      Object.assign(state,{brand:BRANDS.some(b=>b.id===prev.brand)?prev.brand:'custom',
+        palette:prev.palette,treatment:TREATMENTS.some(t=>t.id===prev.treatment)?prev.treatment:'balanced',
+        finish:['studio','dramatic','daylight'].includes(prev.finish)?prev.finish:'studio',
+        colorsEnabled:prev.colorsEnabled!==false});
+      if(prev.partOverrides && typeof prev.partOverrides==='object'){
+        state.partOverrides=Object.fromEntries(Object.entries(prev.partOverrides).filter(([k,v])=>PARTS.some(p=>p.key===k)&&safeColor(v)));
+      }
+    }
+  }catch(_){}
+  viewer.addEventListener('load',()=>{captureOriginals();redraw();});
+  // If load completed before this script ran, model-viewer exposes its scene graph.
+  if(viewer.model?.materials?.length)captureOriginals();
+  redraw();
+})();
