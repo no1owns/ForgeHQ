@@ -51,6 +51,16 @@
  if(palette)panels.brand.appendChild(palette);
  if(treatment)panels.brand.appendChild(treatment);
  if(advanced)panels.detail.appendChild(advanced);
+ // Make direct material colors discoverable next to the brand palette.
+ // Previously the low-top's six part colors were hidden two levels deep.
+ const materials=advanced?.querySelector('#part-editor')?.closest('.panel');
+ const materialDisclosure=document.createElement('details');
+ materialDisclosure.className='material-editor';
+ const materialSummary=document.createElement('summary');
+ materialSummary.textContent='Customize individual shoe colors';
+ materialDisclosure.appendChild(materialSummary);
+ if(materials){materialDisclosure.appendChild(materials);panels.brand.appendChild(materialDisclosure);}
+
  // Bring the camera into the large viewing stage rather than leaving it
  // beneath the stacked sidebar cards.
  if(angles){
@@ -101,14 +111,27 @@
  // Selecting the current model must remain easy, but the rest of the
  // interface is one compact work area.
  activate('brand');
+ if(silhouette){
+  silhouette.addEventListener('click',event=>{
+   const choice=event.target.closest('[data-shoe]');
+   if(!choice)return;
+   // Selecting either shoe should immediately reveal its real color controls.
+   activate('brand');
+   if(materials){
+    materialDisclosure.open=true;
+    const isLowtop=choice.dataset.shoe==='lifestyle';
+    materialSummary.textContent=isLowtop?'Edit low-top colors · 6 regions':'Edit runner colors · 8 regions';
+   }
+  });
+ }
  // Guide discoverability of the precise region editor.
  const detailsButton=document.createElement('button');
  detailsButton.className='quick-detail-link';
  detailsButton.type='button';
- detailsButton.textContent='Refine individual shoe materials';
+ detailsButton.textContent='Edit individual shoe colors';
  detailsButton.addEventListener('click',()=>{
-  activate('detail');
-  if(advanced)advanced.open=true;
+  activate('brand');
+  if(materials)materialDisclosure.open=true;
  });
  panels.brand.appendChild(detailsButton);
  const styleNote=document.createElement('div');
