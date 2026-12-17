@@ -38,12 +38,36 @@ footer{margin-top:18px;color:var(--muted);font-size:11px;display:flex;justify-co
 footer a{color:#d5ec70}
 @media(max-width:900px){.intro{display:block}.intro p{margin-top:15px}.layout{grid-template-columns:1fr}.stage{height:56vh;min-height:390px}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{margin:0}}
 @media(max-width:560px){.wrap{padding:14px}.context{font-size:9px}.stage{min-height:370px;height:49vh}.side{display:block}.panel{margin-bottom:12px}.stage-bottom{font-size:9px;left:14px}.stage-top{left:14px}.intro{margin:28px 0 21px}}
+
+/* Customization controls */
+.side{min-width:0}
+.side #customizer{display:contents}
+.custom-panel h2{margin-bottom:12px}
+.micro-label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.select-field{width:100%;padding:12px 36px 12px 12px;border:1px solid #526157;border-radius:8px;color:var(--ink);background:#29332d;font:inherit;min-height:44px}
+.select-field:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.palette-editor,.part-editor{display:grid;gap:9px;margin-top:14px}
+.color-row{display:grid;grid-template-columns:minmax(0,1fr) 38px 76px;gap:10px;align-items:center;font-size:12px;color:#e5eae4}
+.color-row input[type=color]{width:38px;height:34px;background:transparent;border:0;cursor:pointer;padding:0}
+.color-row input[type=text]{width:76px;min-width:0;background:#29342e;color:var(--ink);border:1px solid #526157;border-radius:5px;font:11px ui-monospace,Menlo,monospace;padding:7px 5px}
+.color-row code{font-size:10px;font-family:ui-monospace,Menlo,monospace;color:#becbbf;text-align:right}
+.disclaimer,.help,.micro-note{font-size:11px!important;line-height:1.55;color:var(--muted)!important;margin:12px 0 0!important}
+.micro-note{border-top:1px solid var(--line);padding-top:9px}
+.treatments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.treatments button{font-size:11px;min-width:0;min-height:43px;padding:5px 4px}
+.toggle-label{display:flex;align-items:center;gap:9px;font-size:12px;color:#dce7dc;margin-top:16px}
+.toggle-label input{accent-color:var(--accent);width:16px;height:16px}
+.stage[data-finish="dramatic"]{background:radial-gradient(ellipse at 48% 32%,#46534a,#131b17 70%,#0a0f0c)}
+.stage[data-finish="daylight"]{background:radial-gradient(ellipse at 45% 32%,#a7b7af,#768a81 67%,#4d6159)}
+.stage[data-finish="daylight"] .stage-bottom,.stage[data-finish="daylight"] .stage-top .eyebrow{color:#1e3028}
+@media(max-width:900px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.side .panel{margin:0}}
+@media(max-width:560px){.side{display:block}.side .panel{margin-bottom:12px}}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body><main class="wrap">
-<header><div class="brand">COLORWAY <b>STUDIO</b></div><div class="context">THE LAB / FOOTWEAR REALISM / 005</div></header>
-<section class="intro"><h1>Real materials.<br><em>Every angle.</em></h1><p>A detailed footwear study, built around a genuine textured sneaker model. Inspect the construction before we bring brand customization back.</p></section>
+<header><div class="brand">COLORWAY <b>STUDIO</b></div><div class="context">THE LAB / FOOTWEAR CUSTOMIZATION / 006</div></header>
+<section class="intro"><h1>Your brand.<br><em>Every angle.</em></h1><p>Choose recognizable company palettes, apply colorways to real sneaker materials, and explore multiple finishes on a textured 3D model.</p></section>
 <div class="layout">
 <section class="stage" aria-label="3D sneaker inspection">
 <div class="stage-top"><span class="eyebrow">Model inspection</span><strong id="view-name">Three-quarter view</strong></div>
@@ -51,7 +75,7 @@ footer a{color:#d5ec70}
 <div class="stage-bottom"><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span><span>CC0 GENERIC SNEAKER</span></div>
 <div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
 </section>
-<aside class="side">
+<aside class="side"><div id="customizer"></div>
 <section class="panel"><h2>Camera angles</h2>
 <div class="views" id="views">
 <button data-angle="hero" class="active" aria-pressed="true">3/4 hero</button>
@@ -71,7 +95,7 @@ footer a{color:#d5ec70}
 <div class="meta"><span>License</span><b>CC0</b></div>
 <div class="meta"><span>Focus</span><b>Realism first</b></div>
 </section></aside></div>
-<footer><span>Development preview. Brand color and logo editing return after the viewer passes device QA.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
+<footer><span>Development preview. Brand-inspired palettes, not affiliated with named companies. The sneaker remains a generic running model; Nike and Adidas footwear shapes are not included.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
 </main>
 <script>
 (function(){
@@ -88,4 +112,5 @@ fetch('./running-sneaker.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D as
 setTimeout(()=>{if(!status.hidden && title.textContent==='Preparing sneaker model')fail('The 3D viewer did not initialize. Try a current Safari or Chrome browser with WebGL enabled.');},18000);
 })();
 </script>
+<script src="./configurator.js" defer></script>
 </body></html>
