@@ -25,7 +25,9 @@
     {id:'adobe',name:'Adobe',colors:['#EB1000','#171717','#FFFFFF']},
     {id:'stripe',name:'Stripe',colors:['#635BFF','#0A2540','#F6F9FC']},
     {id:'notion',name:'Notion',colors:['#1B1B1B','#F7F7F5','#C7C4BB']},
-    {id:'salesforce',name:'Salesforce',colors:['#0176D3','#D8EDFF','#032D60']}
+    {id:'salesforce',name:'Salesforce',colors:['#0176D3','#D8EDFF','#032D60']},
+    {id:'nike',name:'Nike · palette study',colors:['#111111','#FFFFFF','#F15A24']},
+    {id:'adidas',name:'Adidas · palette study',colors:['#000000','#FFFFFF','#777777']}
   ];
   const TREATMENTS = [
     {id:'balanced',label:'Balanced',description:'Brand upper with quieter supporting materials.'},
