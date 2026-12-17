@@ -37,7 +37,7 @@ async function captureLarge(viewer,look) {
    softness:viewer.getAttribute('shadow-softness'),tone:viewer.getAttribute('tone-mapping'),
    environment:viewer.getAttribute('environment-image')};
  try{
-  viewer.style.position='absolute';viewer.style.left='-6000px';viewer.style.top='0';
+  viewer.style.position='absolute';viewer.style.left='0';viewer.style.top='0';
   viewer.style.width='1600px';viewer.style.height='1050px';
   viewer.setAttribute('environment-image','neutral');
   viewer.setAttribute('tone-mapping','agx');
