@@ -97,7 +97,7 @@ footer a{color:#d5ec70}
 <h2>Choose your silhouette</h2>
 <div class="silhouette-grid">
 <button type="button" class="active" data-shoe="runner" aria-pressed="true">Performance runner<span>Technical knit / 8 color regions</span></button>
-<button type="button" data-shoe="lifestyle" aria-pressed="false">Lifestyle low-top<span>Leather / 6 color regions</span></button>
+<button type="button" data-shoe="lifestyle" aria-pressed="false">Lifestyle low-top<span>Leather / 6 smooth color regions</span></button>
 </div>
 <p class="help" id="silhouette-message">Choose a shoe to inspect its geometry, materials and finishes.</p>
 </section>
@@ -121,7 +121,7 @@ footer a{color:#d5ec70}
 <div class="meta"><span>License</span><b>CC0</b></div>
 <div class="meta"><span>Focus</span><b>Realism first</b></div>
 </section></aside></div>
-<footer><span>BrandKicks is a concept exploration tool. Examples are not official collaborations. Both sneaker models support material coloring. Low-top material regions are approximate geometry partitions, not footwear manufacturing pattern pieces.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
+<footer><span>BrandKicks is a concept exploration tool. Examples are not official collaborations. Both sneaker models support material coloring. Low-top color regions use feathered UV masks rather than hard mesh cuts.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
 </main>
 <div class="mockup-panel" id="mockup-panel" role="dialog" aria-modal="true" aria-label="BrandKicks studio mockup" aria-hidden="true">
   <div class="mockup-dialog">
@@ -150,6 +150,7 @@ fetch('./running-sneaker.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D as
 setTimeout(()=>{if(!status.hidden && title.textContent==='Preparing sneaker model')fail('The 3D viewer did not initialize. Try a current Safari or Chrome browser with WebGL enabled.');},18000);
 })();
 </script>
+<script src="./lowtop-texture.js" defer></script>
 <script src="./configurator.js" defer></script>
 <script src="./studio-render.js" defer></script>
 <script src="./studio.js" defer></script>
