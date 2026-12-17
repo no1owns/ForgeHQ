@@ -136,6 +136,7 @@
   }
   function captureOriginals() {
     if(!viewer.model?.materials?.length)return false;
+    if(state.shoe==='lifestyle'){state.loaded=true;status.textContent='Original one-piece low-top mesh with six continuous UV color masks.';return true;}
     currentParts().forEach(p=>{
       const m=viewer.model.materials.find(m=>m.name===p.match);
       if(m&&!state.originals.has(p.key)) {
@@ -157,6 +158,10 @@
   }
   function updateMaterials() {
     if(!state.loaded && !captureOriginals())return;
+    if(state.shoe==='lifestyle'){
+      window.BrandKicksLowtop?.apply({viewer,colors:config(),enabled:state.colorsEnabled});
+      applyFinish();return;
+    }
     const colorways=config();
     currentParts().forEach(p=>{
       const original=state.originals.get(p.key);
@@ -193,7 +198,7 @@
     if(next===state.shoe)return;
     if(next==='lifestyle'){
       try{
-        const asset=await fetch('./white-leather-sneaker-editable.glb',{method:'HEAD',cache:'no-store'});
+        const asset=await fetch('./white-leather-sneaker.glb',{method:'HEAD',cache:'no-store'});
         if(!asset.ok)throw new Error('Asset unavailable');
       }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
     }
@@ -205,11 +210,11 @@
     const inspecting=next==='lifestyle';
     document.querySelectorAll('#customizer .custom-panel').forEach(p=>{p.hidden=false;});
     document.querySelectorAll('#texture-modes button').forEach(b=>{b.disabled=inspecting;});
-    document.getElementById('texture-status').textContent=inspecting?'Lifestyle model: original leather texture retained. Neutral runner mode is not applicable.':'Choose the neutral brand-ready texture or original scan.';
+    document.getElementById('texture-status').textContent=inspecting?'Lifestyle: six continuous color masks over the original leather UV texture.':'Choose the neutral brand-ready texture or original scan.';
     state.partOverrides={};
     document.querySelector('.stage').dataset.style=next;
     silhouetteNote.textContent=inspecting
-      ? 'Low-top with six editable geometric regions. Region edges are approximate, not hand-authored leather seams.'
+      ? 'Low-top with six feathered UV color regions, preserving the original shoe texture and geometry.'
       : 'Technical knit runner. All eight named materials support brand colorways.';
     if(inspecting) {
       viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
