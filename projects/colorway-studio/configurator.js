@@ -168,8 +168,21 @@
       if(state.colorsEnabled){
         mr.setBaseColorFactor(colorways[p.key]);
       } else mr.setBaseColorFactor(original.color);
-      const finishBias=state.finish==='dramatic' ? -0.04 : state.finish==='daylight' ? 0.04 : 0;
-      mr.setRoughnessFactor(Math.min(1,Math.max(0.12,original.roughness+finishBias)));
+      // Material-specific PBR response: knit, foam and rubber should not
+      // inherit a uniform shiny finish from the source model.
+      const runnerResponse={
+        upper:[0.88,0], overlay:[0.64,0], heel:[0.68,0],
+        laces:[0.92,0], midsole:[0.95,0], outsole:[0.93,0],
+        lining:[0.97,0], eyelets:[0.62,0.03]
+      };
+      const lifestyleResponse={
+        upper:[0.71,0], overlay:[0.76,0], heel:[0.73,0],
+        laces:[0.88,0], midsole:[0.92,0], outsole:[0.95,0]
+      };
+      const response=(state.shoe==='lifestyle'?lifestyleResponse:runnerResponse)[p.key];
+      const finishBias=state.finish==='dramatic' ? -0.025 : state.finish==='daylight' ? 0.025 : 0;
+      mr.setRoughnessFactor(Math.min(1,Math.max(0.35,(response?.[0] ?? original.roughness)+finishBias)));
+      if(typeof mr.setMetallicFactor==='function')mr.setMetallicFactor(response?.[1] ?? 0);
     });
     applyFinish();
   }
