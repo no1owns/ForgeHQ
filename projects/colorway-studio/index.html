@@ -80,15 +80,17 @@ footer a{color:#d5ec70}
   <p class="explorer-note">Preset palettes are creative references, not official or endorsed designs. Use Your brand to customize.</p>
 </section>
 <div class="layout">
+<div class="stage-column">
 <section class="stage" aria-label="3D sneaker inspection">
 <div class="stage-actions"><button type="button" id="open-mockup" disabled title="Choose a colorway first">Create studio mockup</button></div>
 <div class="stage-top"><span class="eyebrow">Model inspection</span><strong id="view-name">Three-quarter view</strong></div>
 <model-viewer id="shoe" src="./running-sneaker.glb" alt="A detailed pair of running sneakers with blue knitted uppers, white laces and white soles" camera-controls auto-rotate-delay="10000" interaction-prompt="none" shadow-intensity="1.2" shadow-softness="0.85" exposure="1.1" tone-mapping="commerce" camera-orbit="45deg 70deg 95%" min-camera-orbit="auto 5deg 55%" max-camera-orbit="auto 175deg 180%" field-of-view="30deg" loading="eager" reveal="auto"></model-viewer>
 <div class="stage-bottom"><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span><span>CC0 GENERIC SNEAKER</span></div>
 <div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
+</section>
 <div class="concept-strip" id="concept-list" role="group" aria-label="Colorway concepts"></div>
 <p class="explorer-note" id="explorer-state" aria-live="polite">Choose a company to begin.</p>
-</section>
+</div>
 <aside class="side">
 <section class="panel" id="silhouette-controls">
 <h2>Footwear silhouettes</h2>
