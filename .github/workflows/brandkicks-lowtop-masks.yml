@@ -1,0 +1,39 @@
+name: BrandKicks UV color mask build
+on:
+  push:
+    branches: [fix/brandkicks-smooth-colorway-pipeline]
+    paths: [.github/workflows/brandkicks-lowtop-masks.yml, projects/colorway-studio/scripts/build_lowtop_masks.py]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: fix/brandkicks-smooth-colorway-pipeline}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install Pillow==11.3.0
+      - name: Extract source texture and generate softened UV masks
+        run: |
+          python projects/colorway-studio/scripts/build_lowtop_masks.py
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          root=Path('projects/colorway-studio')
+          for name in ('lowtop-original-albedo.jpg','lowtop-color-mask-0.png','lowtop-color-mask-1.png'):
+            p=root/name
+            im=Image.open(p)
+            assert im.size==(2048,2048) and p.stat().st_size>1000
+            print('PASS',name,p.stat().st_size)
+          PY
+      - name: Commit UV masks and source albedo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/lowtop-original-albedo.jpg projects/colorway-studio/lowtop-color-mask-*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Build feathered lowtop color atlas"
+            git pull --rebase origin fix/brandkicks-smooth-colorway-pipeline
+            git push origin HEAD:fix/brandkicks-smooth-colorway-pipeline
+          fi
