@@ -5,7 +5,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const config=fs.readFileSync(path.join(root,'configurator.js'),'utf8');
 const studio=fs.readFileSync(path.join(root,'studio.js'),'utf8');
 const render=fs.readFileSync(path.join(root,'studio-render.js'),'utf8');
-for(const needle of ['studio-render.js','white-leather','tone-mapping="agx"']){
+for(const needle of ['studio-render.js','Leather / 6 color regions','tone-mapping="agx"']){
  if(!html.includes(needle))throw Error('Missing HTML: '+needle);
 }
 for(const needle of ['white-leather-sneaker-editable.glb','LIFESTYLE_PARTS','Leather quarter','Rubber base']){
