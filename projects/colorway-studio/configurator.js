@@ -218,7 +218,7 @@
       : 'Technical knit runner. All eight named materials support brand colorways.';
     if(inspecting) {
       viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
-      viewer.setAttribute('src','./white-leather-sneaker-editable.glb');
+      viewer.setAttribute('src','./white-leather-sneaker.glb');
     } else {
       viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
       await switchTexture(state.textureMode==='original'?'original':'neutral');
