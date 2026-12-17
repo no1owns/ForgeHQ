@@ -53,7 +53,15 @@ function sendSelect(select,value){
  select.dispatchEvent(new Event('change',{bubbles:true}));
  return select.value===value;
 }
+function ensureEditableRunner(){
+ const selected=document.querySelector('#silhouette-controls [data-shoe="lifestyle"]');
+ if(selected?.classList.contains('active')){
+   document.querySelector('#silhouette-controls [data-shoe="runner"]')?.click();
+   document.getElementById('explorer-state').textContent='Switched to editable performance runner to apply this brand colorway.';
+ }
+}
 function setConcept(id){
+ ensureEditableRunner();
  const button=document.querySelector('[data-treatment="'+id+'"]');
  if(!button)return;
  button.click();
@@ -64,6 +72,7 @@ function setConcept(id){
  document.getElementById('explorer-state').textContent='Applied '+concepts.find(c=>c.id===id).name+' colorway';
 }
 function setBrand(id){
+ ensureEditableRunner();
  const brand=brands.find(b=>b.id===id);
  if(!brand)return;
  activeBrand=id;
@@ -165,6 +174,17 @@ download.addEventListener('click',async()=>{
  link.download='brandkicks-'+activeBrand+'-'+activeConcept+'.png';
  link.href=canvas.toDataURL('image/png');link.click();
 });
+// Keep the first screen focused on selecting brands; tuck technical controls away.
+const sections=[...document.querySelectorAll('#customizer .custom-panel')];
+if(sections.length>=5){
+ const advanced=document.createElement('details');
+ advanced.className='advanced-controls';
+ const summary=document.createElement('summary');
+ summary.textContent='Materials, textures and studio controls';
+ advanced.appendChild(summary);
+ sections.slice(2).forEach(el=>advanced.appendChild(el));
+ custom.appendChild(advanced);
+}
 setBrand('figma');
 if(viewer.model?.materials?.length){renderReady=true;setMockupAvailability();}
 })();
