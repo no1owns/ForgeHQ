@@ -1,0 +1,32 @@
+name: BrandKicks smooth UV mask QA
+on:
+  push:
+    branches: [fix/brandkicks-smooth-colorway-pipeline]
+    paths: [projects/colorway-studio/**, .github/workflows/brandkicks-uv-color-qa.yml]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: {image: mcr.microsoft.com/playwright:v1.58.2-noble}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.58.2
+      - name: Validate JS syntax
+        run: |
+          node --check projects/colorway-studio/lowtop-texture.js
+          node --check projects/colorway-studio/configurator.js
+          node --check projects/colorway-studio/tests/uv-mask-browser.cjs
+      - name: Browser render test
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          node projects/colorway-studio/tests/uv-mask-browser.cjs
+      - name: Upload rendered screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brandkicks-uv-masks-review
+          path: brandkicks-mask-*.png
+          if-no-files-found: ignore
