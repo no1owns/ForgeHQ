@@ -167,7 +167,7 @@
     const b=e.target.closest('[data-treatment]');if(!b)return;
     state.treatment=b.dataset.treatment;state.partOverrides={};redraw();
   });
-  partNode.addEventListener('input',e=>{
+  partNode.addEventListener('change',e=>{
     const part=e.target.dataset.part;
     if(!part||!safeColor(e.target.value))return;
     state.partOverrides[part]=e.target.value.toUpperCase();
