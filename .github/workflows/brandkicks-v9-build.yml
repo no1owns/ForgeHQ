@@ -2,7 +2,7 @@ name: BrandKicks v9 - Build editable low top
 on:
   push:
     branches: [feature/brandkicks-v9-lifestyle-studio]
-    paths: [.github/workflows/brandkicks-v9-build.yml]
+    paths: [.github/workflows/brandkicks-v9-build.yml, projects/colorway-studio/scripts/segment_lowtop.py]
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
@@ -23,6 +23,7 @@ jobs:
           n=struct.unpack_from("<I",b,12)[0]
           g=json.loads(b[20:20+n])
           assert len(g["materials"])==6 and len(g["meshes"][0]["primitives"])==6
+          assert g['asset']['extras']['brandkicksPartition']=='connected-shells-v2'
           print("PASS: 6 material zones; 6 mesh primitives")
           PY
       - name: Commit new GLB
