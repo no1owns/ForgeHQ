@@ -99,3 +99,12 @@ footer{margin-top:32px}
 .camera-dock #views.camera-view-buttons{width:auto;max-width:100%}
 .camera-dock .camera-zoom{flex:0 0 175px}
 @media(max-width:760px){.camera-dock .camera-zoom{flex:1 1 175px}}
+
+/* Mobile camera: full-width swipeable angles above compact reset / zoom. */
+@media(max-width:600px){
+ .camera-dock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+ .camera-dock #views.camera-view-buttons{grid-column:1/-1;display:flex!important;overflow-x:auto;width:100%;max-width:100%;gap:6px;scroll-snap-type:x proximity;padding-bottom:4px}
+ .camera-dock #views.camera-view-buttons button{flex:0 0 auto;scroll-snap-align:start}
+ .camera-dock #reset.camera-reset{grid-column:1;min-height:36px}
+ .camera-dock .camera-zoom{grid-column:2;min-width:0;width:100%;flex:auto}
+}
