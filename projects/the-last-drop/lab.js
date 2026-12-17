@@ -1,4 +1,4 @@
-import {studies,tasks,pathways} from './lab-data.mjs';
+import {studies,tasks,pathways} from './lab-data.mjs?v=6';
 const $=id=>document.getElementById(id);
 const lab=$('waterAiLab'),host=document.querySelector('.space'),visual=$('labVisual');
 let study='google',task='answer',path='cooling',active=false;
