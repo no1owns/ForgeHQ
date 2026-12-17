@@ -1,0 +1,26 @@
+name: BrandKicks real material-color regression
+on:
+  push:
+    branches: [fix/brandkicks-lifestyle-color-controls]
+    paths: [projects/colorway-studio/**, .github/workflows/brandkicks-color-regression.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: {image: "mcr.microsoft.com/playwright:v1.58.2-noble"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save playwright@1.58.2
+      - name: Verify color changes to actual PBR material factors
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/bk-http.log 2>&1 &
+          node projects/colorway-studio/tests/color-mutation-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brandkicks-color-mutation
+          path: brandkicks-color-debug.png
+          if-no-files-found: ignore
