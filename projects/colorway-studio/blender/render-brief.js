@@ -13,9 +13,15 @@
  exportButton.textContent='Export Cycles brief';
  exportButton.title='Download the exact shoe colors and scene settings for Blender Cycles';
  actions.appendChild(exportButton);
+ const copyButton=document.createElement('button');
+ copyButton.type='button';
+ copyButton.id='copy-render-brief';
+ copyButton.textContent='Copy Cycles brief';
+ copyButton.title='Copy render JSON to paste into a GitHub Actions workflow';
+ actions.appendChild(copyButton);
  const info=document.createElement('p');
  info.className='cycles-render-explainer';
- info.textContent='For a physically rendered snow or studio image, export a render brief. GitHub Pages cannot run Blender locally. The downloadable brief can be rendered in the ForgeHQ Cycles workflow.';
+ info.textContent='For a physically rendered snow or studio image, export a render brief. GitHub Pages cannot run Blender locally. Download the brief for Blender or copy its JSON into the ForgeHQ Cycles workflow's optional render brief field.';
  modal.querySelector('.mockup-caption')?.appendChild(info);
  function current(){
   const selected=document.querySelector('[data-shoe][aria-pressed="true"]');
@@ -37,6 +43,14 @@
    note:'Uses real authored shoe geometry. Realistic contact is rendered in Blender, not composited from an unrelated shoe photo.'
   };
  }
+ copyButton.addEventListener('click',async()=>{
+  const json=JSON.stringify(current(),null,2);
+  try{
+   if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(json);
+   copyButton.textContent='Brief copied';
+  }catch(e){copyButton.textContent='Use Export Cycles brief';}
+ });
  exportButton.addEventListener('click',()=>{
   const spec=current();
   const json=JSON.stringify(spec,null,2);
