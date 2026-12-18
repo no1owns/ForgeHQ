@@ -14,6 +14,8 @@ await page.locator('[data-brand="figma"]').click();
 await page.screenshot({path:'brandkicks-v10-runner-live.png',fullPage:true});
 await page.locator('[data-tab="shoe"]').click();
 await page.locator('[data-shoe="lifestyle"]').click();
+const lowtopAsset=await page.evaluate(async()=>{const response=await fetch('./candidates/court-brandready.glb',{method:'HEAD'});return {status:response.status,ok:response.ok};});
+if(!lowtopAsset.ok)throw Error('Court shoe binary missing from QA snapshot '+JSON.stringify(lowtopAsset));
 await page.waitForFunction(()=>document.querySelector('#shoe')?.model?.materials?.some(m=>m.name==='Leather_White'),null,{timeout:45000});
 if(!(await page.locator('#panel-brand').isVisible()))throw Error('Selecting lowtop does not show Colors editor');
 const lowtop=await page.locator('#shoe').evaluate(el=>({url:el.getAttribute('src'),count:el.model.materials.length,leather:el.model.materials.find(m=>m.name==='Leather_White').pbrMetallicRoughness.baseColorFactor.slice()}));
