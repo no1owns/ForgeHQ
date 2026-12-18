@@ -63,7 +63,9 @@ async function captureLarge(viewer,look) {
   viewer.style.background='transparent';
   viewer.setAttribute('tone-mapping','agx');
   viewer.setAttribute('exposure',String(look.exposure));
-  viewer.setAttribute('shadow-intensity',String(look.shadow));
+  // Remove the viewer's ground-plane shadow from the transparent product
+  // capture. The campaign scene adds a properly positioned shadow later.
+  viewer.setAttribute('shadow-intensity','0');
   viewer.setAttribute('shadow-softness',String(look.softness));
   await sleepFrames();
   await new Promise(r=>setTimeout(r,160));
@@ -105,14 +107,16 @@ async function drawStudio(image,scene,label) {
  const maxW=scene==='winter'?1470:1560,maxH=scene==='winter'?850:920;
  const scale=Math.min(maxW/bounds.w,maxH/bounds.h);
  const width=rounded(bounds.w*scale),height=rounded(bounds.h*scale);
- const targetX=rounded((W-width)/2),targetY=rounded((scene==='winter'?925:960)-height);
+ const targetX=rounded((W-width)/2),targetY=rounded((scene==='winter'?1002:960)-height);
+ const contactY=targetY+height-9;
  // Light scattering beneath the product, plus two gradual floor-contact shadows.
  ctx.save();
- ctx.translate(W/2,scene==='winter'?930:970);ctx.scale(1,scene==='winter'?.14:.17);
+ ctx.translate(W/2,contactY);ctx.scale(1,scene==='winter'?.115:.17);
  const shadow=ctx.createRadialGradient(0,0,70,0,0,570);
  shadow.addColorStop(0,scene==='winter'?'rgba(50,61,74,.27)':'rgba(24,24,24,.34)');shadow.addColorStop(.52,scene==='winter'?'rgba(50,61,74,.10)':'rgba(24,24,24,.18)');shadow.addColorStop(1,'rgba(24,24,24,0)');
  ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(0,0,570,0,Math.PI*2);ctx.fill();ctx.restore();
- ctx.save();ctx.shadowColor='rgba(28,26,22,.15)';ctx.shadowBlur=34;ctx.shadowOffsetY=25;
+ ctx.save();ctx.shadowColor=scene==='winter'?'rgba(39,51,61,.13)':'rgba(28,26,22,.15)';ctx.shadowBlur=scene==='winter'?14:34;ctx.shadowOffsetY=scene==='winter'?7:25;
+ if(scene==='winter')ctx.filter='contrast(1.01) saturate(.94)';
  ctx.drawImage(image,bounds.x,bounds.y,bounds.w,bounds.h,targetX,targetY,width,height);ctx.restore();
  // Camera-like vignette, restrained on the photographic winter scene.
  const vignette=ctx.createRadialGradient(W/2,H*.42,250,W/2,H*.50,1280);
