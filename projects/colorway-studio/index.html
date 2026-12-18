@@ -85,9 +85,9 @@ footer a{color:#d5ec70}
 <section class="stage" aria-label="3D sneaker inspection">
 <div class="stage-actions"><button type="button" id="open-mockup" disabled title="Choose a colorway first">Create studio render</button></div>
 <div class="stage-top"><span class="eyebrow">Live colorway preview</span><strong id="view-name">Three-quarter view</strong></div>
-<model-viewer id="shoe" src="./running-sneaker.glb" alt="A detailed pair of running sneakers with blue knitted uppers, white laces and white soles" camera-controls auto-rotate-delay="10000" interaction-prompt="none" shadow-intensity="1.2" shadow-softness="0.85" exposure="1.1" environment-image="neutral" tone-mapping="agx" camera-orbit="38deg 72deg 72%" min-camera-orbit="auto 5deg 55%" max-camera-orbit="auto 175deg 180%" field-of-view="27deg" loading="eager" reveal="auto"></model-viewer>
+<model-viewer id="shoe" src="./candidates/running-brandready.glb" alt="An unbranded pair of technical knitted running sneakers with individually customizable panels" camera-controls auto-rotate-delay="10000" interaction-prompt="none" shadow-intensity="1.2" shadow-softness="0.85" exposure="1.1" environment-image="neutral" tone-mapping="agx" camera-orbit="38deg 72deg 72%" min-camera-orbit="auto 5deg 55%" max-camera-orbit="auto 175deg 180%" field-of-view="27deg" loading="eager" reveal="auto"></model-viewer>
 <div class="stage-bottom"><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span><span>YOUR CUSTOM CONCEPT</span></div>
-<div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
+<div class="status" id="status"><div><strong id="status-title">Preparing sneaker model</strong><p id="status-message">Loading the self-hosted 3D asset.</p><p id="status-action" hidden><a href="https://vinish.dev/free-3d-models/shoes" target="_blank" rel="noopener noreferrer">Inspect the source model</a></p></div></div>
 </section>
 <div class="concept-strip" id="concept-list" role="group" aria-label="Colorway concepts"></div>
 <p class="explorer-note" id="explorer-state" aria-live="polite">Choose a company to begin.</p>
@@ -97,7 +97,7 @@ footer a{color:#d5ec70}
 <h2>Choose your silhouette</h2>
 <div class="silhouette-grid">
 <button type="button" class="active" data-shoe="runner" aria-pressed="true">Performance runner<span>Technical knit / 8 color regions</span></button>
-<button type="button" data-shoe="lifestyle" aria-pressed="false">Lifestyle low-top<span>Leather / 6 color regions</span></button>
+<button type="button" data-shoe="lifestyle" aria-pressed="false">Lifestyle low-top<span>Leather / 8 color regions</span></button>
 </div>
 <p class="help" id="silhouette-message">Choose a shoe to inspect its geometry, materials and finishes.</p>
 </section>
@@ -115,21 +115,21 @@ footer a{color:#d5ec70}
 <input id="zoom" type="range" min="60" max="150" value="100">
 </section>
 <section class="panel"><h2>Footwear asset</h2><p>Unbranded 3D footwear with separately editable materials.</p>
-<div class="meta"><span>Model</span><b>GLB · 11.9 MB</b></div>
-<div class="meta"><span>Meshes</span><b>16</b></div>
-<div class="meta"><span>Materials</span><b>8</b></div>
-<div class="meta"><span>License</span><b>CC0</b></div>
+<div class="meta"><span>Model</span><b>Two authored shoe assets</b></div>
+<div class="meta"><span>Runner materials</span><b>13</b></div>
+<div class="meta"><span>Low-top materials</span><b>12</b></div>
+<div class="meta"><span>License</span><b>CC BY 4.0</b></div>
 <div class="meta"><span>Focus</span><b>Realism first</b></div>
 </section></aside></div>
-<footer><span>BrandKicks is a concept exploration tool. Examples are not official collaborations. Both sneaker models support material coloring. Low-top material regions are approximate geometry partitions, not footwear manufacturing pattern pieces.</span><span>Asset: <a href="https://www.innerscene.com/tools/library/3d-parts/running-sneaker-c7a5a7eb">Innerscene running sneaker</a></span></footer>
+<footer><span>BrandKicks is a concept exploration tool. Examples are not official collaborations. Both sneaker models support material coloring. Both sneakers use originally modeled material zones, not cut-up scans. Concept previews are not official brand collaborations.</span><span>3D assets: <a href="https://vinish.dev/free-3d-models/shoes" target="_blank" rel="noopener noreferrer">Running Shoe and Court Sneaker by vinish.dev</a> · CC BY 4.0, modified for recoloring</span></footer>
 </main>
 <div class="mockup-panel" id="mockup-panel" role="dialog" aria-modal="true" aria-label="BrandKicks studio mockup" aria-hidden="true">
   <div class="mockup-dialog">
     <div class="mockup-heading"><div><h2>BRANDKICKS / PHOTO STUDIO</h2><div id="mockup-title">Your customized sneaker</div></div><button id="close-mockup" type="button">Close</button></div>
     <div class="mockup-stage" id="mockup-stage" data-scene="seamless"><img id="mockup-image" alt="Captured image of the current customized 3D sneaker"></div>
     <div class="mockup-caption">
-      <p>Once you have applied a colorway, render the actual 3D sneaker with improved material lighting, studio floor shadows, and editorial backgrounds. This is a high-resolution product render, not a product photograph.</p>
-      <div class="mockup-actions"><select id="mockup-scene" class="select-field" aria-label="Photo studio backdrop"><option value="seamless">Seamless</option><option value="editorial">Editorial</option><option value="contrast">Contrast</option></select><button type="button" id="recapture-mockup">Recapture</button><button type="button" id="download-mockup" disabled>Save PNG</button></div>
+      <p>Once you have applied a colorway, render your actual colorway in a photographic winter campaign or a studio setting. The 3D shoe and its shadows are composited into the chosen scene. This is a high-resolution product render, not a product photograph.</p>
+      <div class="mockup-actions"><select id="mockup-scene" class="select-field" aria-label="Photo studio backdrop"><option value="winter">Winter campaign</option><option value="seamless">Seamless</option><option value="editorial">Editorial</option><option value="contrast">Contrast</option></select><button type="button" id="recapture-mockup">Recapture</button><button type="button" id="download-mockup" disabled>Save PNG</button></div>
     </div>
     <span id="mockup-notice" aria-live="polite"></span>
   </div>
@@ -145,13 +145,14 @@ document.getElementById('reset').addEventListener('click',()=>{zoom.value=100;zo
 zoom.addEventListener('input',()=>{zoomLabel.textContent=zoom.value+'%';const orb=viewer.getCameraOrbit?.();if(orb)viewer.cameraOrbit=orb.theta+'rad '+orb.phi+'rad '+(100/Number(zoom.value)*initialRadius()).toFixed(1)+'%';});
 viewer.addEventListener('load',()=>{status.hidden=true;});
 function fail(str){title.textContent='Viewer unavailable';message.textContent=str;action.hidden=false;}
-viewer.addEventListener('error',e=>fail('The sneaker model could not be loaded. Check that running-sneaker.glb is present in this folder and reload.'));
-fetch('./running-sneaker.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D asset is not available ('+r.status+'). The GitHub asset download workflow must complete first.');}).catch(()=>fail('The 3D model is unreachable. Try opening this project from its hosted URL.'));
+viewer.addEventListener('error',e=>fail('The sneaker model could not be loaded. Check that the current shoe GLB loaded correctly and reload.'));
+fetch('./candidates/running-brandready.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D asset is not available ('+r.status+'). The GitHub asset download workflow must complete first.');}).catch(()=>fail('The 3D model is unreachable. Try opening this project from its hosted URL.'));
 setTimeout(()=>{if(!status.hidden && title.textContent==='Preparing sneaker model')fail('The 3D viewer did not initialize. Try a current Safari or Chrome browser with WebGL enabled.');},18000);
 })();
 </script>
 <script src="./configurator.js" defer></script>
 <script src="./studio-render.js" defer></script>
+<script src="./blender/render-brief.js" defer></script>
 <script src="./studio.js" defer></script>
 <script src="./workspace.js" defer></script>
 </body></html>

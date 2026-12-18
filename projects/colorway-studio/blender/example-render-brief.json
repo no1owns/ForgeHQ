@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "product": "BrandKicks",
+  "shoe": "runner",
+  "scene": "winter",
+  "brand": "figma",
+  "treatment": "balanced",
+  "palette": ["#F24E1E", "#0ACF83", "#1ABCFE"],
+  "parts": {
+    "upper": "#F24E1E",
+    "overlay": "#0ACF83",
+    "heel": "#1ABCFE",
+    "laces": "#F7F5F0",
+    "midsole": "#EDEAE4",
+    "outsole": "#292A29",
+    "lining": "#292A29",
+    "eyelets": "#1ABCFE"
+  },
+  "render": {
+    "engine": "Blender Cycles",
+    "resolution": [1800, 1200],
+    "samples": 96
+  }
+}

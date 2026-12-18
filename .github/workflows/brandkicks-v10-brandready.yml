@@ -1,0 +1,41 @@
+name: BrandKicks v10 - Neutralize detailed candidate materials
+on:
+  push:
+    branches: [feature/brandkicks-v10-campaign-studio]
+    paths: [.github/workflows/brandkicks-v10-brandready.yml, projects/colorway-studio/scripts/neutralize_candidates.py]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: feature/brandkicks-v10-campaign-studio}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==11.3.0
+      - name: Convert author-supplied albedo textures for recoloring
+        run: |
+          python projects/colorway-studio/scripts/neutralize_candidates.py
+          python - <<'PY'
+          import pathlib,json,struct
+          d=pathlib.Path('projects/colorway-studio/candidates')
+          for name in ['running-brandready.glb','court-brandready.glb']:
+            b=(d/name).read_bytes()
+            assert b[:4]==b'glTF' and len(b)==struct.unpack_from('<I',b,8)[0]
+            n=struct.unpack_from('<I',b,12)[0]
+            g=json.loads(b[20:20+n])
+            assert g['asset']['extras']['brandkicksNeutral']['version']=='v10'
+            assert len(g.get('meshes',[]))==2
+            print('PASS',name,len(b),'authored mats',len(g['materials']))
+          PY
+      - name: Commit approved conversion files to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/candidates/*-brandready.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Build neutral knit and leather textures preserving PBR maps"
+            git pull --rebase origin feature/brandkicks-v10-campaign-studio
+            git push origin HEAD:feature/brandkicks-v10-campaign-studio
+          fi

@@ -6,23 +6,24 @@
   const root = document.getElementById('customizer');
   const $ = (selector, within = document) => within.querySelector(selector);
   const PARTS = [
-    {key:'upper',name:'Knit upper',match:'Blue engineered knit mesh',role:'primary',original:'#FFFFFF'},
-    {key:'overlay',name:'Synthetic overlays',match:'Grey synthetic overlay',role:'secondary',original:'#FFFFFF'},
-    {key:'heel',name:'Heel counter',match:'White heel counter',role:'accent',original:'#FFFFFF'},
-    {key:'laces',name:'Laces',match:'White flat lace',role:'neutral',original:'#FFFFFF'},
-    {key:'midsole',name:'Foam midsole',match:'White EVA foam midsole',role:'neutral',original:'#FFFFFF'},
-    {key:'outsole',name:'Rubber outsole',match:'Black rubber',role:'dark',original:'#FFFFFF'},
-    {key:'lining',name:'Inner lining',match:'Black twill lining',role:'dark',original:'#FFFFFF'},
-    {key:'eyelets',name:'Lace hardware',match:'Grey moulded plastic',role:'accent',original:'#FFFFFF'}
+    {key:'upper',name:'Engineered knit',matches:['Knit','Knit_Dark']},
+    {key:'overlay',name:'Technical overlays',matches:['Film','Film_Dark']},
+    {key:'heel',name:'Heel shell',matches:['Shell']},
+    {key:'laces',name:'Laces',matches:['Lace']},
+    {key:'midsole',name:'Cushioned foam',matches:['Foam']},
+    {key:'outsole',name:'Rubber tread',matches:['Rubber_Tread']},
+    {key:'lining',name:'Interior and lining',matches:['Lining','Insole','Dark']},
+    {key:'eyelets',name:'Accent and hardware',matches:['Accent','Aglet']}
   ];
-
   const LIFESTYLE_PARTS = [
-    {key:'upper',name:'Leather quarter',match:'Leather quarter'},
-    {key:'overlay',name:'Toe section',match:'Leather toe'},
-    {key:'heel',name:'Heel section',match:'Leather heel'},
-    {key:'laces',name:'Collar / tongue area',match:'Collar & tongue'},
-    {key:'midsole',name:'Sole edge',match:'Sole edge'},
-    {key:'outsole',name:'Rubber base',match:'Rubber base'}
+    {key:'upper',name:'Main leather panels',matches:['Leather_White']},
+    {key:'overlay',name:'Contrasting leather panels',matches:['Leather_Grey']},
+    {key:'heel',name:'Heel and side accent',matches:['Leather_Green']},
+    {key:'laces',name:'Cotton laces',matches:['Lace_White']},
+    {key:'midsole',name:'Rubber cupsole',matches:['Cupsole']},
+    {key:'outsole',name:'Sole tread',matches:['Gum_Tread']},
+    {key:'lining',name:'Interior and insole',matches:['Lining','Lining_White','Insole']},
+    {key:'eyelets',name:'Thread and hardware',matches:['Aglet','Thread','Dark']}
   ];
   const currentParts = () => state.shoe==='lifestyle' ? LIFESTYLE_PARTS : PARTS;
   // Publicly recognizable color references, used as illustrative concepts.
@@ -136,16 +137,19 @@
   }
   function captureOriginals() {
     if(!viewer.model?.materials?.length)return false;
+    state.originals.clear();
     currentParts().forEach(p=>{
-      const m=viewer.model.materials.find(m=>m.name===p.match);
-      if(m&&!state.originals.has(p.key)) {
-        const mr=m.pbrMetallicRoughness;
-        state.originals.set(p.key,{material:m,color:mr.baseColorFactor.slice(),roughness:mr.roughnessFactor,metallic:mr.metallicFactor});
-      }
+      const group=viewer.model.materials.filter(m=>p.matches.includes(m.name)).map(material=>{
+        const mr=material.pbrMetallicRoughness;
+        return {material,color:mr.baseColorFactor.slice(),roughness:mr.roughnessFactor,metallic:mr.metallicFactor};
+      });
+      if(group.length)state.originals.set(p.key,group);
     });
-    state.loaded=true;
-    status.textContent='Connected to '+state.originals.size+' of '+currentParts().length+' named material groups. Original texture maps retained.';
-    return !!state.originals.size;
+    state.loaded=state.originals.size===currentParts().length;
+    status.textContent=state.loaded
+      ?'All '+currentParts().length+' individually editable footwear zones are ready. Authored geometry and PBR detail retained.'
+      :'Mapped '+state.originals.size+' of '+currentParts().length+' color zones. Please inspect the model.';
+    return state.loaded;
   }
   function applyFinish() {
     const defs={studio:{exposure:1.05,shadow:1.15,softness:0.85},dramatic:{exposure:0.88,shadow:1.8,softness:0.35},daylight:{exposure:1.35,shadow:0.8,softness:1}};
@@ -158,31 +162,20 @@
   function updateMaterials() {
     if(!state.loaded && !captureOriginals())return;
     const colorways=config();
-    currentParts().forEach(p=>{
-      const original=state.originals.get(p.key);
-      if(!original)return;
-      const mr=original.material.pbrMetallicRoughness;
-      // Preserve all PBR maps including knit weave, surface roughness and normals.
-      // Multiplying a colored base texture may affect saturation; this is a concept preview,
-      // not an exact production fabric color simulation.
-      if(state.colorsEnabled){
-        mr.setBaseColorFactor(colorways[p.key]);
-      } else mr.setBaseColorFactor(original.color);
-      // Material-specific PBR response: knit, foam and rubber should not
-      // inherit a uniform shiny finish from the source model.
-      const runnerResponse={
-        upper:[0.88,0], overlay:[0.64,0], heel:[0.68,0],
-        laces:[0.92,0], midsole:[0.95,0], outsole:[0.93,0],
-        lining:[0.97,0], eyelets:[0.62,0.03]
-      };
-      const lifestyleResponse={
-        upper:[0.71,0], overlay:[0.76,0], heel:[0.73,0],
-        laces:[0.88,0], midsole:[0.92,0], outsole:[0.95,0]
-      };
-      const response=(state.shoe==='lifestyle'?lifestyleResponse:runnerResponse)[p.key];
-      const finishBias=state.finish==='dramatic' ? -0.025 : state.finish==='daylight' ? 0.025 : 0;
-      mr.setRoughnessFactor(Math.min(1,Math.max(0.35,(response?.[0] ?? original.roughness)+finishBias)));
-      if(typeof mr.setMetallicFactor==='function')mr.setMetallicFactor(response?.[1] ?? 0);
+    const runnerResponse={upper:.88,overlay:.46,heel:.54,laces:.87,midsole:.89,outsole:.95,lining:.94,eyelets:.51};
+    const courtResponse={upper:.69,overlay:.73,heel:.69,laces:.91,midsole:.82,outsole:.97,lining:.92,eyelets:.7};
+    currentParts().forEach(part=>{
+      const group=state.originals.get(part.key);
+      if(!group)return;
+      for(const original of group){
+        const mr=original.material.pbrMetallicRoughness;
+        if(state.colorsEnabled)mr.setBaseColorFactor(colorways[part.key]);
+        else mr.setBaseColorFactor(original.color);
+        const target=(state.shoe==='lifestyle'?courtResponse:runnerResponse)[part.key]||original.roughness;
+        const bias=state.finish==='dramatic'?-.03:state.finish==='daylight'?.03:0;
+        mr.setRoughnessFactor(Math.max(.33,Math.min(1,target+bias)));
+        if(typeof mr.setMetallicFactor==='function')mr.setMetallicFactor(original.material.name==='Aglet'?.18:0);
+      }
     });
     applyFinish();
   }
@@ -193,7 +186,7 @@
     if(next===state.shoe)return;
     if(next==='lifestyle'){
       try{
-        const asset=await fetch('./white-leather-sneaker-editable.glb',{method:'HEAD',cache:'no-store'});
+        const asset=await fetch('./candidates/court-brandready.glb',{method:'HEAD',cache:'no-store'});
         if(!asset.ok)throw new Error('Asset unavailable');
       }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
     }
@@ -209,14 +202,14 @@
     state.partOverrides={};
     document.querySelector('.stage').dataset.style=next;
     silhouetteNote.textContent=inspecting
-      ? 'Low-top with six editable geometric regions. Region edges are approximate, not hand-authored leather seams.'
-      : 'Technical knit runner. All eight named materials support brand colorways.';
+      ? 'Court sneaker with eight authored material zones, including leather panels, stitching, laces, and rubber.'
+      : 'Running sneaker with eight named knit, overlay, foam, rubber, lace and hardware color zones.';
     if(inspecting) {
       viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
-      viewer.setAttribute('src','./white-leather-sneaker-editable.glb');
+      viewer.setAttribute('src','./candidates/court-brandready.glb');
     } else {
       viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
-      await switchTexture(state.textureMode==='original'?'original':'neutral');
+      viewer.setAttribute('src','./candidates/running-brandready.glb');
     }
   }
   silhouette.addEventListener('click',e=>{const b=e.target.closest('[data-shoe]');if(b)switchShoe(b.dataset.shoe);});
@@ -261,26 +254,12 @@
   }catch(_){}
   viewer.addEventListener('load',()=>{state.originals.clear();state.loaded=false;captureOriginals();redraw();});
   const textureNote=$('#texture-status');
-  async function switchTexture(mode) {
-    if(state.shoe==='lifestyle')return;
-    const uri=mode==='neutral'?'./running-sneaker-neutral.glb':'./running-sneaker.glb';
-    if(mode==='neutral'){
-      try {
-        const head=await fetch(uri,{method:'HEAD',cache:'no-store'});
-        if(!head.ok)throw new Error('HTTP '+head.status);
-      }catch(e){
-        textureNote.textContent='Brand-ready material file is not available yet; original texture remains selected.';
-        state.textureMode='original';syncButtons();return;
-      }
-    }
-    state.textureMode=mode;
-    state.originals.clear();state.loaded=false;
-    textureNote.textContent=mode==='neutral'?'Neutral textured sneaker, original normal maps retained.':'Original blue knit texture, for reference.';
-    syncButtons();
-    viewer.setAttribute('src',uri);
-  }
-  $('#texture-modes').addEventListener('click',e=>{const b=e.target.closest('[data-texture]');if(b)switchTexture(b.dataset.texture);});
-  switchTexture('neutral');
+  const texturePanel=$('#texture-modes')?.closest('.custom-panel');
+  if(texturePanel)texturePanel.hidden=true;
+  textureNote.textContent='Brand-ready diffuse maps keep the knitted weave and leather grain.';
+  // Legacy texture mode buttons are hidden: both v10 models have a single
+  // dedicated detail-preserving colorway asset, not the old blue scan.
+  viewer.setAttribute('src','./candidates/running-brandready.glb');
   // If load completed before this script ran, model-viewer exposes its scene graph.
   if(viewer.model?.materials?.length)captureOriginals();
   redraw();

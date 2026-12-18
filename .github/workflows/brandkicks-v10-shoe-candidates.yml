@@ -1,0 +1,50 @@
+name: BrandKicks v10 - Evaluate replacement footwear
+on:
+  push:
+    branches: [feature/brandkicks-v10-campaign-studio]
+    paths: [.github/workflows/brandkicks-v10-shoe-candidates.yml]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: feature/brandkicks-v10-campaign-studio}
+      - name: Retrieve licensed unbranded detailed shoe candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p projects/colorway-studio/candidates
+          curl --fail --location --retry 3 --max-time 120 'https://vinish-models.pages.dev/shoes/running-shoe.glb' -o projects/colorway-studio/candidates/running-shoe.glb
+          curl --fail --location --retry 3 --max-time 120 'https://vinish-models.pages.dev/shoes/court-sneaker.glb' -o projects/colorway-studio/candidates/court-sneaker.glb
+      - name: Inspect topology, material groups, UV textures, license
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,struct,collections
+          d=pathlib.Path('projects/colorway-studio/candidates')
+          for name in ['running-shoe.glb','court-sneaker.glb']:
+            p=d/name
+            b=p.read_bytes(); assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+            j=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
+            mats=j.get('materials',[])
+            tris=0
+            for mesh in j.get('meshes',[]):
+              for pr in mesh.get('primitives',[]):
+                if 'indices' in pr:tris+=j['accessors'][pr['indices']]['count']//3
+            assert tris>=30000 and len(mats)>=4, (name,tris,len(mats))
+            assert 'vinish' in str(j.get('asset',{})).lower(), 'Missing CC BY author information'
+            print('CANDIDATE',name,'bytes',len(b),'triangles',tris,'meshes',len(j.get('meshes',[])),'materials',len(mats),'images',len(j.get('images',[])))
+            print('MATERIAL_NAMES',','.join(m.get('name','') for m in mats))
+            print('SOURCE_ATTRIBUTION',j.get('asset',{}).get('copyright',''))
+          PY
+      - name: Commit only validated candidates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/candidates
+          if ! git diff --cached --quiet; then
+            git commit -m "Add CC BY high-detail sneaker candidates for visual QA"
+            git pull --rebase origin feature/brandkicks-v10-campaign-studio
+            git push origin HEAD:feature/brandkicks-v10-campaign-studio
+          fi

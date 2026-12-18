@@ -1,0 +1,35 @@
+name: BrandKicks v10 scene-render acceptance
+on:
+  push:
+    branches: [feature/brandkicks-v10-campaign-studio]
+    paths:
+      - projects/colorway-studio/**
+      - .github/workflows/brandkicks-v10-qa.yml
+  pull_request:
+    paths: [projects/colorway-studio/**]
+permissions: {contents: read}
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Validate source and install Playwright
+        run: |
+          node --check projects/colorway-studio/studio-render.js
+          node --check projects/colorway-studio/studio.js
+          node --check projects/colorway-studio/tests/v10-campaign-scene.cjs
+          npm install --no-save playwright@1.58.2
+      - name: Render actual winter and seamless captures
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/brandkicks-http.log 2>&1 &
+          node projects/colorway-studio/tests/v10-campaign-scene.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brandkicks-v10-render-inspection
+          path: brandkicks-v10-*.png
+          if-no-files-found: ignore
