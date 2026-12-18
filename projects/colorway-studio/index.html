@@ -145,8 +145,8 @@ document.getElementById('reset').addEventListener('click',()=>{zoom.value=100;zo
 zoom.addEventListener('input',()=>{zoomLabel.textContent=zoom.value+'%';const orb=viewer.getCameraOrbit?.();if(orb)viewer.cameraOrbit=orb.theta+'rad '+orb.phi+'rad '+(100/Number(zoom.value)*initialRadius()).toFixed(1)+'%';});
 viewer.addEventListener('load',()=>{status.hidden=true;});
 function fail(str){title.textContent='Viewer unavailable';message.textContent=str;action.hidden=false;}
-viewer.addEventListener('error',e=>fail('The sneaker model could not be loaded. Check that running-sneaker.glb is present in this folder and reload.'));
-fetch('./running-sneaker.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D asset is not available ('+r.status+'). The GitHub asset download workflow must complete first.');}).catch(()=>fail('The 3D model is unreachable. Try opening this project from its hosted URL.'));
+viewer.addEventListener('error',e=>fail('The sneaker model could not be loaded. Check that the current shoe GLB loaded correctly and reload.'));
+fetch('./candidates/running-brandready.glb',{method:'HEAD'}).then(r=>{if(!r.ok)fail('The 3D asset is not available ('+r.status+'). The GitHub asset download workflow must complete first.');}).catch(()=>fail('The 3D model is unreachable. Try opening this project from its hosted URL.'));
 setTimeout(()=>{if(!status.hidden && title.textContent==='Preparing sneaker model')fail('The 3D viewer did not initialize. Try a current Safari or Chrome browser with WebGL enabled.');},18000);
 })();
 </script>
