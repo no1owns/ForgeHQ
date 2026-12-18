@@ -186,7 +186,7 @@
     if(next===state.shoe)return;
     if(next==='lifestyle'){
       try{
-        const asset=await fetch('./white-leather-sneaker-editable.glb',{method:'HEAD',cache:'no-store'});
+        const asset=await fetch('./candidates/court-brandready.glb',{method:'HEAD',cache:'no-store'});
         if(!asset.ok)throw new Error('Asset unavailable');
       }catch(e){silhouetteNote.textContent='Lifestyle sneaker is still being provisioned. Performance runner remains active.';return;}
     }
@@ -206,7 +206,7 @@
       : 'Running sneaker with eight named knit, overlay, foam, rubber, lace and hardware color zones.';
     if(inspecting) {
       viewer.setAttribute('alt','An unbranded low-top leather sneaker with stitched overlays and a rubber cupsole.');
-      viewer.setAttribute('src','./white-leather-sneaker-editable.glb');
+      viewer.setAttribute('src','./candidates/court-brandready.glb');
     } else {
       viewer.setAttribute('alt','A generic technical running sneaker with individually editable material zones.');
       viewer.setAttribute('src','./candidates/running-brandready.glb');
