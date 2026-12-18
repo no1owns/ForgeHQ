@@ -104,22 +104,27 @@ let capturing=false;
 async function capture(){
  if(capturing)return;
  capturing=true;
+ const requestedScene=scene.value;
  info.textContent='Rendering footwear with studio lighting, material textures and floor shadows…';
  download.disabled=true;
  try{
   if(!window.BrandKicksStudio)throw new Error('Studio renderer unavailable');
   const data=await window.BrandKicksStudio.capture({
-   viewer,scene:scene.value,label:$('#mockup-title').textContent
+   viewer,scene:requestedScene,label:$('#mockup-title').textContent
   });
   photoUri=data;
   photo.src=data;
+  photo.dataset.renderedScene=requestedScene;
   info.textContent='1800 × 1200 concept composite of your live 3D colorway. Photographic scene and HDRI lighting; not a physical product photograph.';
   download.disabled=false;
  }catch(e){
   photoUri='';
   download.disabled=true;
   info.textContent='Unable to capture a high-resolution studio render ('+e.message+'). You can still customize the 3D sneaker.';
- }finally{capturing=false;}
+ }finally{
+  capturing=false;
+  if(scene.value!==requestedScene)capture();
+ }
 }
 mockupButton.addEventListener('click',async()=>{
  if(mockupButton.disabled)return;
