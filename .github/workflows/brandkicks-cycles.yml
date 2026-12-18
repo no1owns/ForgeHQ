@@ -61,7 +61,7 @@ jobs:
           if [ "$INPUT_QUALITY" = final ]; then
             SAMPLES=96; WIDTH=1800; HEIGHT=1200
           else
-            SAMPLES=16; WIDTH=720; HEIGHT=520
+            SAMPLES=48; WIDTH=960; HEIGHT=660
           fi
           blender --background --factory-startup --threads 2 --python-exit-code 8 \
             --python projects/colorway-studio/blender/render_cycles.py -- \
@@ -77,7 +77,7 @@ jobs:
           data=files[0].read_bytes()
           assert data[:8]==b'\x89PNG\r\n\x1a\n'
           width,height=unpack('>II',data[16:24])
-          assert width>=720 and height>=520,(width,height)
+          assert width>=960 and height>=660,(width,height)
           manifest=json.loads(files[0].with_suffix('.json').read_text())
           assert manifest['renderer']=='Blender Cycles'
           print('PASS:',files[0],width,height,'bytes',len(data))
