@@ -283,7 +283,7 @@ def render(args):
     scene.render.image_settings.color_mode='RGBA'
     scene.render.film_transparent=False
     scene.view_settings.view_transform='AgX'
-    scene.view_settings.look='AgX - Medium High Contrast' if 'AgX - Medium High Contrast' in scene.view_settings.bl_rna.properties['look'].enum_items.keys() else 'Medium High Contrast'
+    scene.view_settings.look='AgX - Medium High Contrast'
     color_by_part=palette(args)
     color_by_part.update({k:v for k,v in args.part_colors.items() if k in GROUPS[args.shoe]})
     color_by_part={k:color_by_part[k] for k in GROUPS[args.shoe]}
