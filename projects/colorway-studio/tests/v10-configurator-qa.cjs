@@ -1,4 +1,5 @@
 const {chromium}=require('playwright');
+const fs=require('fs');
 (async()=>{
 const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1420,height:900},deviceScaleFactor:1});
@@ -12,6 +13,16 @@ const knitSpotify=await page.locator('#shoe').evaluate(el=>el.model.materials.fi
 if(JSON.stringify(knitSpotify)===JSON.stringify(runner.knit))throw Error('Runner knit did not change with company brand');
 await page.locator('[data-brand="figma"]').click();
 await page.screenshot({path:'brandkicks-v10-runner-live.png',fullPage:true});
+await page.locator('#open-mockup').click();
+const [briefDownload]=await Promise.all([
+ page.waitForEvent('download',{timeout:25000}),
+ page.locator('#export-render-brief').click()
+]);
+const brief=JSON.parse(fs.readFileSync(await briefDownload.path(),'utf8'));
+if(brief.shoe!=='runner'||brief.palette.length!==3||Object.keys(brief.parts).length!==8||brief.render.engine!=='Blender Cycles')
+ throw Error('Render brief failed exact colorway export '+JSON.stringify(brief));
+console.log('RENDER_BRIEF_EXPORTED',brief.shoe,brief.brand,brief.scene,brief.parts.upper);
+await page.locator('#close-mockup').click();
 await page.locator('[data-tab="shoe"]').click();
 await page.locator('[data-shoe="lifestyle"]').click();
 const lowtopAsset=await page.evaluate(async()=>{const response=await fetch('./candidates/court-brandready.glb',{method:'HEAD'});return {status:response.status,ok:response.ok};});
