@@ -16,7 +16,19 @@ await page.locator('[data-tab="shoe"]').click();
 await page.locator('[data-shoe="lifestyle"]').click();
 const lowtopAsset=await page.evaluate(async()=>{const response=await fetch('./candidates/court-brandready.glb',{method:'HEAD'});return {status:response.status,ok:response.ok};});
 if(!lowtopAsset.ok)throw Error('Court shoe binary missing from QA snapshot '+JSON.stringify(lowtopAsset));
-await page.waitForFunction(()=>document.querySelector('#shoe')?.model?.materials?.some(m=>m.name==='Leather_White'),null,{timeout:45000});
+try {
+ await page.waitForFunction(()=>document.querySelector('#shoe')?.model?.materials?.some(m=>m.name==='Leather_White'),null,{timeout:18000});
+} catch(e) {
+ const debug=await page.evaluate(()=>{
+  const v=document.querySelector('#shoe');
+  return {src:v.getAttribute('src'),materials:v.model?.materials?.map(m=>m.name)||[],
+   status:document.getElementById('material-status')?.textContent,
+   silhouette:document.getElementById('silhouette-message')?.textContent,
+   selected:[...document.querySelectorAll('[data-shoe]')].map(b=>[b.dataset.shoe,b.getAttribute('aria-pressed')])};
+ });
+ console.error('COURT_SWITCH_DEBUG',JSON.stringify(debug),'JS_ERRORS',JSON.stringify(errors));
+ throw e;
+}
 if(!(await page.locator('#panel-brand').isVisible()))throw Error('Selecting lowtop does not show Colors editor');
 const lowtop=await page.locator('#shoe').evaluate(el=>({url:el.getAttribute('src'),count:el.model.materials.length,leather:el.model.materials.find(m=>m.name==='Leather_White').pbrMetallicRoughness.baseColorFactor.slice()}));
 if(!lowtop.url.includes('court-brandready.glb')||lowtop.count!==12)throw Error('New lowtop not active '+JSON.stringify(lowtop));
