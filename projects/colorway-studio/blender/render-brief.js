@@ -61,6 +61,7 @@
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  // Wait until the browser has started the download before releasing the blob.
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
  });
 })();
