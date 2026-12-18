@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrandKicks / Footwear asset quality review</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+:root{font:15px/1.5 system-ui,Arial,sans-serif;color:#242423;background:#edeae5}
+*{box-sizing:border-box}body{margin:0;padding:28px clamp(16px,3vw,50px)}
+header{max-width:1350px;margin:0 auto 18px;border-bottom:1px solid #d6d1c9;padding-bottom:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.065em;margin:0}p{color:#66635e;max-width:650px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1350px;margin:auto}
+.card{background:#f9f7f3;border:1px solid #dcd7d0;border-radius:12px;overflow:hidden}
+.h{padding:17px 20px 0;display:flex;justify-content:space-between;gap:12px}
+h2{font-size:17px;margin:0;letter-spacing:-.04em}
+small{color:#7a7772}
+model-viewer{height:min(64vh,650px);min-height:400px;width:100%;background:radial-gradient(ellipse at 45% 43%,#fff,#e8e3dc 67%,#d1cbc2)}
+.meta{padding:10px 20px 18px;border-top:1px solid #e2dcd5;color:#67645e;font-size:12px;line-height:1.7}
+.note{max-width:1350px;margin:20px auto;font-size:12px;color:#726e67}
+@media(max-width:700px){.grid{grid-template-columns:1fr}model-viewer{height:54vh;min-height:370px}}
+</style>
+</head><body>
+<header><div><h1>BrandKicks / Model review</h1><p>Compare potential replacement geometry under the same neutral lighting. These are asset candidates, not the published configurator.</p></div><small>FORGE HQ · INTERNAL DESIGN REVIEW</small></header>
+<main class="grid">
+<section class="card">
+ <div class="h"><div><h2>Performance runner candidate</h2><small>Vinish.Dev Running Shoe · CC BY 4.0</small></div></div>
+ <model-viewer id="runner-review" src="./candidates/running-shoe.glb" camera-controls interaction-prompt="none" environment-image="neutral" tone-mapping="agx" shadow-intensity="1.15" shadow-softness=".75" exposure="1.1" camera-orbit="35deg 70deg 95%" field-of-view="30deg"></model-viewer>
+ <div class="meta" id="runner-spec">Loading mesh, material and texture information…</div>
+</section>
+<section class="card">
+ <div class="h"><div><h2>Lifestyle low-top candidate</h2><small>Vinish.Dev Court Sneaker · CC BY 4.0</small></div></div>
+ <model-viewer id="court-review" src="./candidates/court-sneaker.glb" camera-controls interaction-prompt="none" environment-image="neutral" tone-mapping="agx" shadow-intensity="1.15" shadow-softness=".75" exposure="1.1" camera-orbit="35deg 70deg 95%" field-of-view="30deg"></model-viewer>
+ <div class="meta" id="court-spec">Loading mesh, material and texture information…</div>
+</section>
+</main>
+<div class="note">Attribution: "Running Shoe" and "Court Sneaker" by vinish.dev, licensed under CC BY 4.0. Models are unbranded and not official company footwear. Selection depends on real browser QA, material separability, physical proportions, and mobile performance.</div>
+<script>
+for(const [id,info] of [['runner-review','runner-spec'],['court-review','court-spec']]){
+ const view=document.getElementById(id),out=document.getElementById(info);
+ view.addEventListener('load',()=>{
+  const materials=view.model?.materials||[];
+  out.textContent=materials.length+' named PBR materials · '+materials.map(m=>m.name).slice(0,14).join(' / ');
+ });
+ view.addEventListener('error',()=>{out.textContent='Asset failed to render. Candidate not approved.';});
+}
+</script>
+</body></html>
