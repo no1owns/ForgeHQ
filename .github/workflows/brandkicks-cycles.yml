@@ -37,6 +37,10 @@ on:
         default: preview
         type: choice
         options: [preview, final]
+      render_brief_json:
+        description: Optional full JSON from Export Cycles brief (overrides preset shoe and part colors)
+        required: false
+        type: string
 permissions: {contents: read}
 jobs:
   cycles:
@@ -55,6 +59,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends blender python3-numpy
           blender --version | head -n 2
+      - name: Load exact custom colorway, if supplied
+        env:
+          RENDER_BRIEF_JSON: ${{ inputs.render_brief_json || '' }}
+        run: |
+          if [ -n "$RENDER_BRIEF_JSON" ]; then
+            printf '%s' "$RENDER_BRIEF_JSON" > "$RUNNER_TEMP/brandkicks-brief.json"
+            python3 -m json.tool "$RUNNER_TEMP/brandkicks-brief.json" >/dev/null
+          fi
       - name: Render a physical 3D snow/studio campaign photograph
         run: |
           mkdir -p brandkicks-cycles-output
@@ -63,12 +75,16 @@ jobs:
           else
             SAMPLES=48; WIDTH=960; HEIGHT=660
           fi
+          EXTRA=()
+          if [ -s "$RUNNER_TEMP/brandkicks-brief.json" ]; then
+            EXTRA=(--spec "$RUNNER_TEMP/brandkicks-brief.json")
+          fi
           blender --background --factory-startup --threads 2 --python-exit-code 8 \
             --python projects/colorway-studio/blender/render_cycles.py -- \
             --shoe "$INPUT_SHOE" --scene "$INPUT_SCENE" --brand "$INPUT_BRAND" \
             --treatment "$INPUT_TREATMENT" --samples "$SAMPLES" \
             --width "$WIDTH" --height "$HEIGHT" \
-            --out "brandkicks-cycles-output/${INPUT_SHOE}-${INPUT_SCENE}.png"
+            --out "brandkicks-cycles-output/${INPUT_SHOE}-${INPUT_SCENE}.png" "${EXTRA[@]}"
           python3 - <<'PY'
           import json,glob,pathlib
           from struct import unpack
