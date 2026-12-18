@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8088/projects/colorway-studio/asset-review.html',{waitUntil:'domcontentloaded'});
  for(const [id,expected] of [['runner-review',13],['court-review',12]]){
-  await page.waitForFunction(([id,expected])=>document.getElementById(id)?.model?.materials?.length===expected,{timeout:30000},[id,expected]);
+  await page.waitForFunction(([id,expected])=>document.getElementById(id)?.model?.materials?.length===expected,[id,expected],null,{timeout:30000});
   const materials=await page.locator('#'+id).evaluate(el=>el.model.materials.map(m=>m.name));
   console.log('VIEWER_READY',id,materials.join(','));
  }
