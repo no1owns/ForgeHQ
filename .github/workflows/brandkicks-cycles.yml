@@ -84,7 +84,7 @@ jobs:
             --shoe "$INPUT_SHOE" --scene "$INPUT_SCENE" --brand "$INPUT_BRAND" \
             --treatment "$INPUT_TREATMENT" --samples "$SAMPLES" \
             --width "$WIDTH" --height "$HEIGHT" \
-            --out "brandkicks-cycles-output/${INPUT_SHOE}-${INPUT_SCENE}.png" "${EXTRA[@]}"
+            --out "brandkicks-cycles-output/brandkicks-cycles.png" "${EXTRA[@]}"
           python3 - <<'PY'
           import json,glob,pathlib
           from struct import unpack
