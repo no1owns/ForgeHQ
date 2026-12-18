@@ -113,7 +113,7 @@ async function capture(){
   });
   photoUri=data;
   photo.src=data;
-  info.textContent='1800 × 1200 studio render. Original 3D colorway preserved; appearance depends on the model textures.';
+  info.textContent='1800 × 1200 concept composite of your live 3D colorway. Photographic scene and HDRI lighting; not a physical product photograph.';
   download.disabled=false;
  }catch(e){
   photoUri='';
@@ -125,8 +125,8 @@ mockupButton.addEventListener('click',async()=>{
  if(mockupButton.disabled)return;
  modal.setAttribute('aria-hidden','false');
  document.body.style.overflow='hidden';
- scene.value='seamless';
- $('#mockup-stage').dataset.scene='seamless';
+ scene.value='winter';
+ $('#mockup-stage').dataset.scene='winter';
  const brand=brands.find(b=>b.id===activeBrand)?.name||'Custom';
  $('#mockup-title').textContent=brand+' / '+concepts.find(c=>c.id===activeConcept).name;
  await capture();
