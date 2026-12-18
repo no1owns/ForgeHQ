@@ -1,0 +1,90 @@
+name: BrandKicks v10 Cycles render verification
+on:
+  push:
+    branches: [feature/brandkicks-v10-campaign-studio]
+    paths:
+      - .github/workflows/brandkicks-cycles.yml
+      - projects/colorway-studio/blender/**
+  workflow_dispatch:
+    inputs:
+      shoe:
+        description: Footwear model
+        required: true
+        default: runner
+        type: choice
+        options: [runner, lifestyle]
+      scene:
+        description: Render set
+        required: true
+        default: winter
+        type: choice
+        options: [winter, studio]
+      brand:
+        description: Colorway
+        required: true
+        default: figma
+        type: choice
+        options: [figma, spotify, slack, stripe, adobe, notion, salesforce, custom]
+      treatment:
+        description: Color-block treatment
+        required: true
+        default: balanced
+        type: choice
+        options: [balanced, tonal, statement]
+      quality:
+        description: Rendering quality
+        required: true
+        default: preview
+        type: choice
+        options: [preview, final]
+permissions: {contents: read}
+jobs:
+  cycles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      INPUT_SHOE: ${{ inputs.shoe || 'runner' }}
+      INPUT_SCENE: ${{ inputs.scene || 'winter' }}
+      INPUT_BRAND: ${{ inputs.brand || 'figma' }}
+      INPUT_TREATMENT: ${{ inputs.treatment || 'balanced' }}
+      INPUT_QUALITY: ${{ inputs.quality || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender CPU renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version | head -n 2
+      - name: Render a physical 3D snow/studio campaign photograph
+        run: |
+          mkdir -p brandkicks-cycles-output
+          if [ "$INPUT_QUALITY" = final ]; then
+            SAMPLES=96; WIDTH=1800; HEIGHT=1200
+          else
+            SAMPLES=16; WIDTH=720; HEIGHT=520
+          fi
+          blender --background --factory-startup --threads 2 --python-exit-code 8 \
+            --python projects/colorway-studio/blender/render_cycles.py -- \
+            --shoe "$INPUT_SHOE" --scene "$INPUT_SCENE" --brand "$INPUT_BRAND" \
+            --treatment "$INPUT_TREATMENT" --samples "$SAMPLES" \
+            --width "$WIDTH" --height "$HEIGHT" \
+            --out "brandkicks-cycles-output/${INPUT_SHOE}-${INPUT_SCENE}.png"
+          python3 - <<'PY'
+          import json,glob,pathlib
+          from struct import unpack
+          files=list(pathlib.Path('brandkicks-cycles-output').glob('*.png'))
+          assert len(files)==1 and files[0].stat().st_size>5000, files
+          data=files[0].read_bytes()
+          assert data[:8]==b'\x89PNG\r\n\x1a\n'
+          width,height=unpack('>II',data[16:24])
+          assert width>=720 and height>=520,(width,height)
+          manifest=json.loads(files[0].with_suffix('.json').read_text())
+          assert manifest['renderer']=='Blender Cycles'
+          print('PASS:',files[0],width,height,'bytes',len(data))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brandkicks-cycles-physical-contact-render
+          path: brandkicks-cycles-output/**
+          if-no-files-found: warn
