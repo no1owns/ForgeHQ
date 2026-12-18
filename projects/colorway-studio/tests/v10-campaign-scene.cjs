@@ -29,7 +29,7 @@ const {chromium}=require('playwright');const fs=require('fs');
  fs.writeFileSync('brandkicks-v10-winter.png',Buffer.from(png.split(',')[1],'base64'));
  await page.screenshot({path:'brandkicks-v10-ui.png',fullPage:true});
  await page.locator('#mockup-scene').selectOption('seamless');
- await page.waitForTimeout(1500);
+ await page.waitForFunction(old=>{const img=document.getElementById('mockup-image');return img?.naturalWidth===1800 && img.src!==old && !document.getElementById('download-mockup').disabled;},png,{timeout:60000});
  const p2=await page.locator('#mockup-image').getAttribute('src');
  if(!p2?.startsWith('data:image/png;base64,')||p2===png)throw Error('Studio scene did not capture a distinct image');
  fs.writeFileSync('brandkicks-v10-seamless.png',Buffer.from(p2.split(',')[1],'base64'));
