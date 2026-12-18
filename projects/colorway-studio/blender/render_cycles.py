@@ -226,6 +226,25 @@ def surface_winter(bounds):
     mat=principled('Snow crystals · rough ice',(.68,.74,.80,1),.91,.06)
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
     bsdf=nodes.get('Principled BSDF')
+    # Project the licensed real-snow plate onto the 3D snowy ground.
+    # Mesh relief and path-traced shadows are still physical, but the albedo
+    # gets photographic variation that procedural white snow lacks.
+    albedo_path=ROOT/'scenes'/'winter-snow.jpg'
+    if albedo_path.exists():
+        photo=nodes.new('ShaderNodeTexImage')
+        photo.image=bpy.data.images.load(str(albedo_path),check_existing=True)
+        photo.extension='EXTEND'
+        coord=nodes.new('ShaderNodeTexCoord')
+        links.new(coord.outputs['Generated'],photo.inputs['Vector'])
+        lum=nodes.new('ShaderNodeRGBToBW')
+        links.new(photo.outputs['Color'],lum.inputs['Color'])
+        ramp=nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].position=.12
+        ramp.color_ramp.elements[0].color=(.53,.58,.64,1)
+        ramp.color_ramp.elements[1].position=.96
+        ramp.color_ramp.elements[1].color=(.91,.93,.96,1)
+        links.new(lum.outputs['Val'],ramp.inputs['Fac'])
+        links.new(ramp.outputs['Color'],bsdf.inputs['Base Color'])
     tex=nodes.new('ShaderNodeTexNoise')
     tex.inputs['Scale'].default_value=330
     tex.inputs['Detail'].default_value=3.0
