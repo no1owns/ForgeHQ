@@ -163,7 +163,7 @@ def import_shoe(path, shoe, color_by_part):
         o.parent=root
         o.matrix_world=transform
     root.scale=(factor,)*3
-    root.location=(-((lo.x+hi.x)/2)*factor,-((lo.y+hi.y)/2)*factor,-lo.z*factor+.002)
+    root.location=(-((lo.x+hi.x)/2)*factor,-((lo.y+hi.y)/2)*factor,-lo.z*factor+.0003)
     bpy.context.view_layer.update()
     coords=[o.matrix_world @ Vector(corner) for o in meshes for corner in o.bound_box]
     bounds=[(min(v[i] for v in coords),max(v[i] for v in coords)) for i in range(3)]
@@ -181,7 +181,7 @@ def world(scene,kind):
     env=nodes.new('ShaderNodeTexEnvironment')
     path=ROOT/'scenes'/('winter-light-1k.hdr' if kind=='winter' else 'studio-light-1k.hdr')
     if path.exists():env.image=bpy.data.images.load(str(path),check_existing=True)
-    bg=nodes.new('ShaderNodeBackground');bg.inputs['Strength'].default_value=.55 if kind=='winter' else .9
+    bg=nodes.new('ShaderNodeBackground');bg.inputs['Strength'].default_value=.50 if kind=='winter' else .8
     output=nodes.new('ShaderNodeOutputWorld')
     w.node_tree.links.new(env.outputs['Color'],bg.inputs['Color'])
     w.node_tree.links.new(bg.outputs['Background'],output.inputs['Surface'])
@@ -208,11 +208,11 @@ def surface_winter(bounds):
         for x in range(grid+1):
             vx=(x/grid-.5)*size
             n=Vector((vx*2.7,vy*2.7,2.4))
-            large=noise.noise(n)*.006
-            granular=noise.noise(n*8.1)*.00072
+            large=noise.noise(n)*.011
+            granular=noise.noise(n*8.1)*.0011
             d=((vx/lx)**2+(vy/ly)**2)
-            indent=-.008*math.exp(-d*1.9)
-            z=large+granular+indent-.004
+            indent=-.003*math.exp(-d*1.9)
+            z=large+granular+indent+.0004
             vertices.append((vx,vy,z))
     for y in range(grid):
         for x in range(grid):
@@ -223,7 +223,7 @@ def surface_winter(bounds):
     obj=bpy.data.objects.new('Real snow with micro relief',mesh)
     bpy.context.collection.objects.link(obj)
     for face in mesh.polygons:face.use_smooth=True
-    mat=principled('Snow crystals · rough ice',(.83,.89,.94,1),.93,.08)
+    mat=principled('Snow crystals · rough ice',(.68,.74,.80,1),.91,.06)
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
     bsdf=nodes.get('Principled BSDF')
     tex=nodes.new('ShaderNodeTexNoise')
@@ -266,7 +266,7 @@ def camera(bounds,scene):
     bpy.context.collection.objects.link(obj)
     obj.location=direction.normalized()*1.07+Vector((0,0,.10))
     orient_to(obj,(0,0,.067))
-    data.type='ORTHO';data.ortho_scale=.60 if scene=='winter' else .54
+    data.type='ORTHO';data.ortho_scale=.49 if scene=='winter' else .54
     data.lens=70
     bpy.context.scene.camera=obj
 
@@ -293,9 +293,9 @@ def render(args):
     world(scene,args.scene)
     if args.scene=='winter':surface_winter(bounds)
     else:surface_studio()
-    area('Giant softbox',(-.62,-.44,.93),110,1.05,(.91,.95,1.0),(0,0,0))
-    area('Cool rim',(.55,.35,.65),88,.75,(.82,.90,1.0),(0,0,.06))
-    area('Subtle fill',(-.2,.67,.48),36,.85,(1,1,1),(0,0,0))
+    area('Giant softbox',(-.62,-.44,.93),34,1.05,(.91,.95,1.0),(0,0,0))
+    area('Cool rim',(.55,.35,.65),28,.75,(.82,.90,1.0),(0,0,.06))
+    area('Subtle fill',(-.2,.67,.48),11,.85,(1,1,1),(0,0,0))
     camera(bounds,args.scene)
     out=Path(args.out).expanduser().resolve()
     out.parent.mkdir(parents=True,exist_ok=True)
