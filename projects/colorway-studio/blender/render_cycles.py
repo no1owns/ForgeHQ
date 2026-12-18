@@ -275,7 +275,9 @@ def render(args):
     scene=bpy.context.scene
     scene.render.engine='CYCLES'
     scene.cycles.samples=args.samples
-    scene.cycles.use_denoising=True
+    scene.cycles.use_denoising=False  # Ubuntu apt Blender lacks OpenImageDenoiser
+    if hasattr(bpy.context.view_layer.cycles,'use_denoising'):
+        bpy.context.view_layer.cycles.use_denoising=False
     scene.render.resolution_x=args.width
     scene.render.resolution_y=args.height
     scene.render.resolution_percentage=100
