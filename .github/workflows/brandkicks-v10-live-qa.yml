@@ -1,0 +1,34 @@
+name: BrandKicks v10 live-colorway model QA
+on:
+  push:
+    branches: [feature/brandkicks-v10-campaign-studio]
+    paths:
+      - projects/colorway-studio/configurator.js
+      - projects/colorway-studio/index.html
+      - projects/colorway-studio/tests/v10-configurator-qa.cjs
+      - .github/workflows/brandkicks-v10-live-qa.yml
+  pull_request:
+    paths: [projects/colorway-studio/**]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: {image: mcr.microsoft.com/playwright:v1.58.2-noble}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          node --check projects/colorway-studio/configurator.js
+          node --check projects/colorway-studio/tests/v10-configurator-qa.cjs
+          npm install --no-save playwright@1.58.2
+      - name: Verify two customizable 3D shoes in Chromium
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/brandkicks.log 2>&1 &
+          node projects/colorway-studio/tests/v10-configurator-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brandkicks-v10-custom-colorway-screens
+          path: brandkicks-v10-*live.png;brandkicks-v10-runner-mobile.png
+          if-no-files-found: ignore
