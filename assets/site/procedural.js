@@ -21,12 +21,12 @@ window.ForgeProcedural = (function () {
     var mode = opts.mode || 'arc', seed = opts.seed == null ? 2 : opts.seed;
     var v = (opts.variation == null ? 85 : opts.variation) / 100, t = opts.t || 0, ptr = opts.pointer, strength = ptr && ptr.on ? (ptr.strength == null ? 1 : ptr.strength) : 0;
     var R = rng(seed * 7919 + (mode === 'arc' ? 1 : mode === 'dot' ? 2 : 3)), out = [];
-    var irr = 0.02 + v * 0.1, dim = Math.min(w, h);
+    var irr = 0.02 + v * 0.1, rs = opts.reserve || null, fh = rs ? Math.max(120, rs.y) : h, dim = Math.min(w, rs ? fh * 1.7 : fh);
     /* Small canvases (phones) get a calmer field: fewer, fainter, slower marks. Desktop is unchanged. */
     var calm = w < 821, dens = calm ? 0.55 : 1, fade = calm ? 0.6 : 1, slow = calm ? 0.5 : 1;
     if (mode === 'arc') {
       var n = Math.round((8 + v * 14) * dens), emberAt = Math.floor(R() * n);
-      var fx = w * (0.45 + R() * 0.3), fy = h * (0.35 + R() * 0.3);
+      var fx = w * ((rs ? 0.55 : 0.45) + R() * 0.3), fy = fh * (0.35 + R() * 0.3);
       for (var i = 0; i < n; i++) {
         var cx = fx + (R() - 0.5) * w * 0.25, cy = fy + (R() - 0.5) * h * 0.25;
         var r = dim * (0.12 + R() * 0.55), a0 = R() * Math.PI * 2, sw = 0.9 + R() * 2.4, speed = (R() - 0.5) * 0.12 * slow;
@@ -54,7 +54,7 @@ window.ForgeProcedural = (function () {
     } else {
       var m = Math.round((10 + v * 16) * dens), emberLine = Math.floor(R() * m);
       for (var k2 = 0; k2 < m; k2++) {
-        var y0 = h * (0.08 + 0.84 * (k2 / (m - 1))), amp = (6 + R() * 40) * (0.4 + v), ph3 = [R() * 6.3, R() * 6.3, R() * 6.3], fr = 0.004 + R() * 0.006, sp = (R() - 0.5) * 0.5 * slow;
+        var y0 = fh * (0.08 + 0.84 * (k2 / (m - 1))), amp = (6 + R() * 40) * (0.4 + v), ph3 = [R() * 6.3, R() * 6.3, R() * 6.3], fr = 0.004 + R() * 0.006, sp = (R() - 0.5) * 0.5 * slow;
         var dl = '', M = 64;
         for (var q2 = 0; q2 <= M; q2++) {
           var xx = w * q2 / M, yy = y0 + amp * (Math.sin(xx * fr + ph3[0] + t * sp) * 0.6 + Math.sin(xx * fr * 2.3 + ph3[1]) * 0.4) * (0.6 + irr * 4);
@@ -68,14 +68,18 @@ window.ForgeProcedural = (function () {
   }
 
   /* Canvas painter. colors: {ink:'#..', ember:'#..'} where ink is the stroke colour. */
-  function paint(ctx, w, h, prims, colors) {
+  function paint(ctx, w, h, prims, colors, reserve) {
     ctx.clearRect(0, 0, w, h);
+    /* A reserved rectangle (the headline and controls) is cut out so no mark ever crosses the copy. */
+    ctx.save();
+    if (reserve) { ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(reserve.x, reserve.y, reserve.w, reserve.h); ctx.clip('evenodd'); }
     prims.forEach(function (p) {
       ctx.globalAlpha = p.o; var col = p.e ? colors.ember : colors.stroke;
       if (p.t === 'p') { ctx.strokeStyle = col; ctx.lineWidth = p.sw; ctx.stroke(new Path2D(p.d)); }
       else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill(); }
     });
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   /* Editable SVG string. Each primitive stays a separate path or circle. */
@@ -103,7 +107,7 @@ window.ForgeProcedural = (function () {
       st.w = Math.max(1, r.width); st.h = Math.max(1, r.height);
       canvas.width = Math.round(st.w * dpr); canvas.height = Math.round(st.h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    function draw() { paint(ctx, st.w, st.h, geom(st.w, st.h, { mode: st.mode, seed: st.seed, variation: st.variation, t: st.t, pointer: reduced && st.paused ? null : st.ptr }), colors()); }
+    function draw() { var rv = opts.reserve ? opts.reserve(canvas) : null; paint(ctx, st.w, st.h, geom(st.w, st.h, { mode: st.mode, seed: st.seed, variation: st.variation, t: st.t, pointer: reduced && st.paused ? null : st.ptr, reserve: rv }), colors(), rv); }
     function loop(ts) {
       st.raf = 0; if (st.paused || !st.visible || document.hidden) return;
       var dt = Math.min(0.05, (ts - (st.last || ts)) / 1000); st.last = ts; st.t += dt * 0.8;
