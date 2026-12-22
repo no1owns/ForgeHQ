@@ -256,3 +256,15 @@ footer.site-foot a{overflow-wrap:anywhere}
  .cover-apollo .cover-art-1{transform:rotate(-3deg)}
  .cover-apollo .cover-art-2{transform:rotate(4deg)}
 }
+
+/* Desktop marker: in Arc and Dot the field runs behind the copy, and each line sits on a solid Ink band (no gradient, no shadow). */
+@media (min-width:821px){
+ .hero h1 br{display:none}
+ .hero h1 .mk{display:block;width:fit-content;padding-bottom:.14em}
+ .hero[data-mode=arc] h1 .mk,.hero[data-mode=dot] h1 .mk{padding-left:.16em;padding-right:.16em;margin-left:-.16em}
+ .hero[data-mode=arc] .mk,.hero[data-mode=dot] .mk{background:var(--ink);border-radius:0 .2em .2em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ .hero[data-mode=arc] .lab .mk,.hero[data-mode=dot] .lab .mk{padding:.4em .8em;margin-left:-.8em}
+ .hero[data-mode=arc] .ctrl,.hero[data-mode=dot] .ctrl,.hero[data-mode=arc] .hint,.hero[data-mode=dot] .hint{background:var(--ink)}
+ .hero[data-mode=arc] .ctrl,.hero[data-mode=dot] .ctrl{width:fit-content;padding:var(--space-3) var(--space-3) var(--space-2) 0;margin-left:0}
+ .hero[data-mode=arc] .hint,.hero[data-mode=dot] .hint{display:inline-block;align-self:flex-start;padding:.2em .6em .2em 0}
+}

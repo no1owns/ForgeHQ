@@ -119,12 +119,13 @@ window.PortfolioReview = (function () {
   /* WEB-008 hero controls and WEB-010 behaviour. */
   function hero() {
     var cv = document.getElementById('field'); if (!cv || !window.ForgeProcedural) return;
+    var hero = cv.parentNode; /* Line keeps the cut-out layout; Arc and Dot run full-bleed under an Ink marker behind the words. */
     var KEY = 'forge.paused', saved = null;
     try { saved = sessionStorage.getItem(KEY); } catch (e) {}
     var paused = saved === null ? reduced : saved === '1'; /* reduced motion starts paused; the user's choice persists for the session */
     /* Desktop: keep the field clear of the headline and controls (the mobile layout already separates them). */
     function reserve(c) {
-      if (window.matchMedia('(max-width:820px)').matches) return null;
+      if (window.matchMedia('(max-width:820px)').matches || !hero.classList.contains('cut')) return null;
       var h1 = document.querySelector('.hero h1'), lab = document.querySelector('.hero .lab'), hint = document.querySelector('.hero .hint');
       if (!h1 || !lab || !hint) return null;
       var cr = c.getBoundingClientRect(), a = lab.getBoundingClientRect(), b = hint.getBoundingClientRect();
@@ -143,7 +144,8 @@ window.PortfolioReview = (function () {
     });
     var modes = document.querySelectorAll('[data-mode]');
     modes.forEach(function (b) { b.addEventListener('click', function () {
-      modes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); f.set('mode', b.dataset.mode);
+      modes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      hero.setAttribute('data-mode', b.dataset.mode); hero.classList.toggle('cut', b.dataset.mode === 'line'); f.set('mode', b.dataset.mode);
     }); });
     document.getElementById('var').addEventListener('input', function (e) { f.set('variation', +e.target.value); });
     document.getElementById('remix').addEventListener('click', function () { f.remix(); });
