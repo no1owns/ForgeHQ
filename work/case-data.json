@@ -243,6 +243,42 @@
      "caption": "Campaign thank-you page, desktop."
     },
     {
+     "id": "elation-contact-sheet",
+     "status": "pass",
+     "kind": "Process",
+     "caption": "Contact sheet of campaign page layouts."
+    },
+    {
+     "id": "elation-angled-grid",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Angled grid of registration and landing page crops."
+    },
+    {
+     "id": "elation-overlapping-devices",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Overlapping devices, dark registration page."
+    },
+    {
+     "id": "elation-webinar-dark",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Webinar registration page, dark mode, desktop."
+    },
+    {
+     "id": "elation-sample-chart",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Sample chart request page, desktop."
+    },
+    {
+     "id": "elation-ebook-page",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Ebook download page with form, desktop."
+    },
+    {
      "id": "elation-1-3491",
      "status": "pass",
      "kind": "Finished",
