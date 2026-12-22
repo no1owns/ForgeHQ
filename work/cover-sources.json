@@ -1,0 +1,21 @@
+{
+  "source": "Figma Portfolio Studio",
+  "fileKey": "SOxnjGk0LRGqoMRURg3D0t",
+  "approved": "2026-12-14",
+  "covers": [
+    {
+      "slug": "apollo",
+      "frame": "54:3",
+      "artwork": "13:5",
+      "path": "assets/apollo/cover-figma-54-3.png",
+      "type": "Photographic mockup"
+    },
+    {
+      "slug": "still-spring",
+      "frame": "54:7",
+      "artwork": "8:4",
+      "path": "assets/still-spring/cover-figma-54-7.png",
+      "type": "Photographic mockup"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: BrandKicks v9 footwear QA
+on:
+  push:
+    branches: [feature/brandkicks-v9-lifestyle-studio]
+    paths: [projects/colorway-studio/**, .github/workflows/brandkicks-v9-qa.yml]
+  pull_request:
+    paths: [projects/colorway-studio/**]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify source and GLB zones
+        run: |
+          node --check projects/colorway-studio/studio-render.js
+          node --check projects/colorway-studio/studio.js
+          node --check projects/colorway-studio/configurator.js
+          node projects/colorway-studio/tests/v9-source-check.cjs
+      - name: Install browser test runner
+        run: npm install --no-save playwright@1.58.2
+      - name: Verify browser controls and capture screenshots
+        run: |
+          python3 -m http.server 8088 --bind 127.0.0.1 >/tmp/brandkicks-http.log 2>&1 &
+          node projects/colorway-studio/tests/v9-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brandkicks-v9-review-screenshots
+          path: brandkicks-v9-*.png
+          if-no-files-found: ignore

@@ -1,0 +1,43 @@
+name: BrandKicks runner texture detail rebuild
+on:
+  push:
+    branches: [feature/brandkicks-v9-lifestyle-studio]
+    paths:
+      - .github/workflows/brandkicks-runner-detail.yml
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/brandkicks-v9-lifestyle-studio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Generate detail-preserving neutral sneaker
+        run: |
+          python projects/colorway-studio/scripts/neutralize_glb.py projects/colorway-studio/running-sneaker.glb projects/colorway-studio/running-sneaker-neutral.glb
+          python - <<'PY'
+          import json,pathlib,struct
+          p=pathlib.Path('projects/colorway-studio/running-sneaker-neutral.glb')
+          b=p.read_bytes()
+          assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+          n=struct.unpack_from('<I',b,12)[0]
+          j=json.loads(b[20:20+n])
+          assert j['asset']['extras']['brandkicksTextureVersion']=='v9-detail'
+          assert len(j['materials'])==8
+          print('PASS neutral runner GLB with eight detailed material surfaces',len(b))
+          PY
+      - name: Commit generated asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/colorway-studio/running-sneaker-neutral.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate detailed neutral sneaker material textures"
+            git pull --rebase origin feature/brandkicks-v9-lifestyle-studio
+            git push origin HEAD:feature/brandkicks-v9-lifestyle-studio
+          fi
