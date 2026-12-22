@@ -122,7 +122,18 @@ window.PortfolioReview = (function () {
     var KEY = 'forge.paused', saved = null;
     try { saved = sessionStorage.getItem(KEY); } catch (e) {}
     var paused = saved === null ? reduced : saved === '1'; /* reduced motion starts paused; the user's choice persists for the session */
-    var f = ForgeProcedural.create(cv, { mode: 'arc', seed: 2, variation: 85, paused: paused, reduced: reduced });
+    /* Desktop: keep the field clear of the headline and controls (the mobile layout already separates them). */
+    function reserve(c) {
+      if (window.matchMedia('(max-width:820px)').matches) return null;
+      var h1 = document.querySelector('.hero h1'), lab = document.querySelector('.hero .lab'), hint = document.querySelector('.hero .hint');
+      if (!h1 || !lab || !hint) return null;
+      var cr = c.getBoundingClientRect(), a = lab.getBoundingClientRect(), b = hint.getBoundingClientRect();
+      var rng = document.createRange(); rng.selectNodeContents(h1); var tr = rng.getBoundingClientRect(), pad = 16;
+      var x0 = Math.min(a.left, tr.left) - cr.left - pad, x1 = Math.max(tr.right, document.querySelector('.hero .ctrl').getBoundingClientRect().right) - cr.left + pad;
+      var y0 = a.top - cr.top - pad;
+      return { x: x0, y: y0, w: x1 - x0, h: b.bottom - cr.top + pad - y0 };
+    }
+    var f = ForgeProcedural.create(cv, { mode: 'arc', seed: 2, variation: 85, paused: paused, reduced: reduced, reserve: reserve });
     var pb = document.getElementById('pause');
     function showPause() { pb.setAttribute('aria-pressed', paused ? 'true' : 'false'); pb.textContent = paused ? 'Resume' : 'Pause'; }
     showPause();
