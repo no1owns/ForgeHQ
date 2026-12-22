@@ -1,3 +1,6 @@
+# The Forge HQ agent entry point
+Read [BRAND.md](BRAND.md), [decision log](brand/DECISIONS.md), [workflow](brand/WORKFLOW.md), and [worklog](brand/WORKLOG.md) before brand-related work. Use the latest approved GitHub revision; GitHub authority is approved (CL-017); use brand/shared-definition until PR #27 is explicitly merged, then the approved main revision. Do not treat proposals as approvals. Both agents may propose updates via branches/PRs; owner approval is required for brand decisions and merges. No confidential assets or live deployment without separate approval. Read only relevant additional files.
+
 # The Forge HQ: agent instructions
 
 Read this before adding or editing anything under `work/` (the portfolio at theforgehq.com/work). Keep changes small, work on a topic branch, and open a PR. Do not merge, deploy or change live pages without owner approval.

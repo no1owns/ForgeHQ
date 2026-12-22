@@ -1,0 +1,3 @@
+A hero slab with the mark cropped huge behind an eyebrow and a headline, used once at the top of a page.
+
+The consumer provides `markSrc`, the mark alone in the opposite ink to the slab (`forge-mark-stone.svg` in the Stone theme, where the slab is ink; `forge-mark-ink.svg` in the Ink theme, where the slab is stone), an optional `eyebrow`, and the headline as children with one accent phrase in `<em>`. Use one Hero per page and no photography or stock imagery in its place. Do not recolour the mark to ember, shrink it so it is no longer cropped, or add a button on the slab; follow it with the work plates and put the call to action below. Under 720px the mark shrinks and moves up so the headline stays legible.

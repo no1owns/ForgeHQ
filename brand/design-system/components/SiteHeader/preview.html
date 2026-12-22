@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=176 subtitle="Horizontal lockup, navigation and one action; Stone and Ink" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+.g{display:grid;grid-template-columns:1fr 1fr}
+.cell{background:var(--surface);color:var(--text);padding:var(--space-5) var(--space-4);box-sizing:border-box}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.g{display:block}.cell{padding:0}
+</style></head><body>
+<div id="root"></div>
+<script>
+var F=window.ForgeHQ,h=React.createElement;
+function Both(render){return h('div',{className:'g'},['light','dark'].map(function(t){return h('div',{key:t,'data-theme':t,className:'cell'},render(t))}))}
+var links=[{label:'Work',href:'#',current:true},{label:'Capabilities',href:'#'},{label:'About',href:'#'},{label:'Contact',href:'#'}];
+function App(){return h('div',null,['light','dark'].map(function(t){
+ return h('div',{key:t,'data-theme':t,className:'cell'},h(F.SiteHeader,{logoSrc:t==='light'?'/_blob/11b0b074990b386317ae327d6a69ecf6':'/_blob/969f08e4221643cd4eb4e9a1021adfa5',markSrc:t==='light'?'/_blob/a85c20abe3dc76a7007a71a5ae07b82a':'/_blob/0e298d3cf0a4062358e60d11f64f1000',links:links,cta:{label:'Start a project',href:'#'}}))}))}
+ReactDOM.createRoot(document.getElementById('root')).render(App());
+</script></body></html>
