@@ -848,15 +848,39 @@
      "release": "published"
     },
     {
-     "id": "apollo-019-s01",
-     "src": "assets/apollo/apollo-019-s01.webp",
-     "width": 1920,
-     "height": 1080,
+     "id": "apollo-direction-1",
+     "src": "assets/apollo/apollo-direction-1.webp",
+     "width": 2000,
+     "height": 1125,
      "source_width": 2000,
      "source_height": 1125,
      "fit": "contain",
-     "caption": "Visual Identity V1.0 title slide",
-     "alt": "Apollo GraphQL Summit: Visual Identity V1.0 title slide",
+     "caption": "Keynote screen direction one, annotated",
+     "alt": "Apollo: Keynote screen direction one, annotated",
+     "release": "published"
+    },
+    {
+     "id": "apollo-direction-2",
+     "src": "assets/apollo/apollo-direction-2.webp",
+     "width": 2000,
+     "height": 1125,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Keynote screen direction two, annotated",
+     "alt": "Apollo: Keynote screen direction two, annotated",
+     "release": "published"
+    },
+    {
+     "id": "apollo-direction-3",
+     "src": "assets/apollo/apollo-direction-3.webp",
+     "width": 2000,
+     "height": 1125,
+     "source_width": 2000,
+     "source_height": 1125,
+     "fit": "contain",
+     "caption": "Keynote screen direction three, with palette",
+     "alt": "Apollo: Keynote screen direction three, with palette",
      "release": "published"
     },
     {
@@ -893,42 +917,6 @@
      "fit": "contain",
      "caption": "Sessions are being recorded screen",
      "alt": "Apollo GraphQL Summit: Sessions are being recorded screen",
-     "release": "published"
-    },
-    {
-     "id": "apollo-loop-social",
-     "src": "assets/apollo/apollo-loop-social.webp",
-     "width": 1920,
-     "height": 1080,
-     "source_width": 2000,
-     "source_height": 1125,
-     "fit": "contain",
-     "caption": "Looping social slide: hashtag call-out on arch pattern",
-     "alt": "Apollo GraphQL Summit: Looping social slide: hashtag call-out on arch pattern",
-     "release": "published"
-    },
-    {
-     "id": "apollo-loop-birthday",
-     "src": "assets/apollo/apollo-loop-birthday.webp",
-     "width": 1920,
-     "height": 1080,
-     "source_width": 2000,
-     "source_height": 1125,
-     "fit": "contain",
-     "caption": "Looping attendee celebration slide: event notice with 5-years badge",
-     "alt": "Apollo GraphQL Summit: Looping attendee celebration slide: event notice with 5-years badge",
-     "release": "published"
-    },
-    {
-     "id": "apollo-loop-candles",
-     "src": "assets/apollo/apollo-loop-candles.webp",
-     "width": 1920,
-     "height": 1080,
-     "source_width": 2000,
-     "source_height": 1125,
-     "fit": "contain",
-     "caption": "Looping celebration slide: five-candle arch motif with 5-years badge",
-     "alt": "Apollo GraphQL Summit: Looping celebration slide: five-candle arch motif with 5-years badge",
      "release": "published"
     }
    ],
