@@ -428,6 +428,78 @@
      "release": "published"
     },
     {
+     "id": "elation-contact-sheet",
+     "src": "assets/elation-health/elation-contact-sheet.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Contact sheet of campaign page layouts",
+     "alt": "Elation Health: Contact sheet of campaign page layouts",
+     "release": "published"
+    },
+    {
+     "id": "elation-angled-grid",
+     "src": "assets/elation-health/elation-angled-grid.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Angled grid of registration and landing page crops",
+     "alt": "Elation Health: Angled grid of registration and landing page crops",
+     "release": "published"
+    },
+    {
+     "id": "elation-overlapping-devices",
+     "src": "assets/elation-health/elation-overlapping-devices.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Overlapping devices, dark registration page",
+     "alt": "Elation Health: Overlapping devices, dark registration page",
+     "release": "published"
+    },
+    {
+     "id": "elation-webinar-dark",
+     "src": "assets/elation-health/elation-webinar-dark.webp",
+     "width": 1440,
+     "height": 1193,
+     "source_width": 1440,
+     "source_height": 1193,
+     "fit": "contain",
+     "caption": "Webinar registration page, dark mode, desktop",
+     "alt": "Elation Health: Webinar registration page, dark mode, desktop",
+     "release": "published"
+    },
+    {
+     "id": "elation-sample-chart",
+     "src": "assets/elation-health/elation-sample-chart.webp",
+     "width": 1440,
+     "height": 2111,
+     "source_width": 1440,
+     "source_height": 2111,
+     "fit": "contain",
+     "caption": "Sample chart request page, desktop",
+     "alt": "Elation Health: Sample chart request page, desktop",
+     "release": "published"
+    },
+    {
+     "id": "elation-ebook-page",
+     "src": "assets/elation-health/elation-ebook-page.webp",
+     "width": 1440,
+     "height": 3162,
+     "source_width": 1440,
+     "source_height": 3162,
+     "fit": "contain",
+     "caption": "Ebook download page with form, desktop",
+     "alt": "Elation Health: Ebook download page with form, desktop",
+     "release": "published"
+    },
+    {
      "id": "elation-1-3491",
      "src": "assets/elation-health/elation-1-3491.webp",
      "width": 1200,
