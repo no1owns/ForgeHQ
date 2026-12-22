@@ -293,8 +293,38 @@
    ]
   },
   "lyft": {
-   "cover": "lyft-new-1-24",
+   "cover": "lyft-devices-event",
    "plates": [
+    {
+     "id": "lyft-devices-event",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event landing page, desktop and mobile."
+    },
+    {
+     "id": "lyft-devices-photo",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event landing page with photography, desktop and mobile."
+    },
+    {
+     "id": "lyft-angled-grid",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event and webinar page system, angled grid."
+    },
+    {
+     "id": "lyft-mobile-sequence",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event page, mobile sequence."
+    },
+    {
+     "id": "lyft-contact-sheet",
+     "status": "pass",
+     "kind": "Process",
+     "caption": "Webinar page layouts, contact sheet."
+    },
     {
      "id": "lyft-new-1-2",
      "status": "omit",
