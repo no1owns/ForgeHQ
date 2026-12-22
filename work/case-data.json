@@ -44,8 +44,68 @@
    ]
   },
   "gong": {
-   "cover": "gong-1-3652",
+   "cover": "gong-mosaic",
    "plates": [
+    {
+     "id": "gong-mosaic",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Podcast, partner programme and product artwork, composed."
+    },
+    {
+     "id": "gong-paper-mockup",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Discovery Call Cheat Sheet, printed mockup."
+    },
+    {
+     "id": "gong-cheat-sheet",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Discovery Call Cheat Sheet, full artwork."
+    },
+    {
+     "id": "gong-macos-window",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Product walkthrough, macOS window."
+    },
+    {
+     "id": "gong-screen-share",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Screen-share interface artwork."
+    },
+    {
+     "id": "gong-swearing-page",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Editorial page built around a data finding."
+    },
+    {
+     "id": "gong-slide-scatter",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data slide, scatter plot."
+    },
+    {
+     "id": "gong-slide-table",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data slide, talk ratio."
+    },
+    {
+     "id": "gong-slide-sentiment",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data slide, sentiment score."
+    },
+    {
+     "id": "gong-slide-technical",
+     "status": "pass",
+     "kind": "Finished",
+     "caption": "Data slide, topic time comparison."
+    },
     {
      "id": "gong-002",
      "status": "pass",
@@ -103,8 +163,14 @@
    ]
   },
   "still-spring": {
-   "cover": "still-spring-002",
+   "cover": "still-spring-devices",
    "plates": [
+    {
+     "id": "still-spring-devices",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Homepage design across desktop and mobile."
+    },
     {
      "id": "still-spring-002",
      "status": "pass",
@@ -118,6 +184,24 @@
      "caption": "Identity guidelines, working draft."
     },
     {
+     "id": "still-spring-type-colour",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Typography and colour directions, compared."
+    },
+    {
+     "id": "still-spring-hero-concepts",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Alternative hero and mark concepts."
+    },
+    {
+     "id": "still-spring-direction-boards",
+     "status": "pass",
+     "kind": "Process",
+     "caption": "Direction boards for the website exploration."
+    },
+    {
      "id": "still-spring-004",
      "status": "pass",
      "kind": "Mockup",
@@ -126,8 +210,38 @@
    ]
   },
   "elation-health": {
-   "cover": "elation-1-3491",
+   "cover": "elation-ad-collage",
    "plates": [
+    {
+     "id": "elation-ad-collage",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Display ad campaign, angled grid."
+    },
+    {
+     "id": "elation-landing-composite",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Campaign landing page, desktop and mobile."
+    },
+    {
+     "id": "elation-landing-desktop",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Campaign landing page, desktop."
+    },
+    {
+     "id": "elation-landing-mobile-sequence",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Campaign landing page, mobile sequence."
+    },
+    {
+     "id": "elation-thank-you-desktop",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Campaign thank-you page, desktop."
+    },
     {
      "id": "elation-1-3491",
      "status": "pass",
@@ -179,8 +293,38 @@
    ]
   },
   "lyft": {
-   "cover": "lyft-new-1-24",
+   "cover": "lyft-devices-event",
    "plates": [
+    {
+     "id": "lyft-devices-event",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event landing page, desktop and mobile."
+    },
+    {
+     "id": "lyft-devices-photo",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event landing page with photography, desktop and mobile."
+    },
+    {
+     "id": "lyft-angled-grid",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event and webinar page system, angled grid."
+    },
+    {
+     "id": "lyft-mobile-sequence",
+     "status": "pass",
+     "kind": "Mockup",
+     "caption": "Event page, mobile sequence."
+    },
+    {
+     "id": "lyft-contact-sheet",
+     "status": "pass",
+     "kind": "Process",
+     "caption": "Webinar page layouts, contact sheet."
+    },
     {
      "id": "lyft-new-1-2",
      "status": "omit",

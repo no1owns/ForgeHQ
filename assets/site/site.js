@@ -38,7 +38,7 @@ window.PortfolioReview = (function () {
      Original artwork remains unchanged in the case-study galleries. */
   function coverComposition(p) {
     var specs = {
-      'still-spring': { src: 'assets/still-spring/cover-figma-54-7.png', alt: 'Photographic mockup of the original Still Spring Coaching homepage on a laptop.', width: 1200, height: 750 },
+      'still-spring': { src: 'assets/still-spring/cover-devices.webp', alt: 'Still Spring Coaching homepage design shown on a desktop and a phone.', width: 1800, height: 1200 },
       'apollo': { src: 'assets/apollo/cover-figma-54-3.png', alt: 'Photographic auditorium mockup displaying original Apollo welcome-screen artwork.', width: 1200, height: 750 }
     };
     var spec = specs[p.slug];
@@ -119,10 +119,22 @@ window.PortfolioReview = (function () {
   /* WEB-008 hero controls and WEB-010 behaviour. */
   function hero() {
     var cv = document.getElementById('field'); if (!cv || !window.ForgeProcedural) return;
+    var hero = cv.parentNode; /* Line keeps the cut-out layout; Arc and Dot run full-bleed under an Ink marker behind the words. */
     var KEY = 'forge.paused', saved = null;
     try { saved = sessionStorage.getItem(KEY); } catch (e) {}
     var paused = saved === null ? reduced : saved === '1'; /* reduced motion starts paused; the user's choice persists for the session */
-    var f = ForgeProcedural.create(cv, { mode: 'arc', seed: 2, variation: 85, paused: paused, reduced: reduced });
+    /* Desktop: keep the field clear of the headline and controls (the mobile layout already separates them). */
+    function reserve(c) {
+      if (window.matchMedia('(max-width:820px)').matches || !hero.classList.contains('cut')) return null;
+      var h1 = document.querySelector('.hero h1'), lab = document.querySelector('.hero .lab'), hint = document.querySelector('.hero .hint');
+      if (!h1 || !lab || !hint) return null;
+      var cr = c.getBoundingClientRect(), a = lab.getBoundingClientRect(), b = hint.getBoundingClientRect();
+      var rng = document.createRange(); rng.selectNodeContents(h1); var tr = rng.getBoundingClientRect(), pad = 16;
+      var x0 = Math.min(a.left, tr.left) - cr.left - pad, x1 = Math.max(tr.right, document.querySelector('.hero .ctrl').getBoundingClientRect().right) - cr.left + pad;
+      var y0 = a.top - cr.top - pad;
+      return { x: x0, y: y0, w: x1 - x0, h: b.bottom - cr.top + pad - y0 };
+    }
+    var f = ForgeProcedural.create(cv, { mode: 'arc', seed: 2, variation: 85, paused: paused, reduced: reduced, reserve: reserve });
     var pb = document.getElementById('pause');
     function showPause() { pb.setAttribute('aria-pressed', paused ? 'true' : 'false'); pb.textContent = paused ? 'Resume' : 'Pause'; }
     showPause();
@@ -132,7 +144,8 @@ window.PortfolioReview = (function () {
     });
     var modes = document.querySelectorAll('[data-mode]');
     modes.forEach(function (b) { b.addEventListener('click', function () {
-      modes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); f.set('mode', b.dataset.mode);
+      modes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      hero.setAttribute('data-mode', b.dataset.mode); hero.classList.toggle('cut', b.dataset.mode === 'line'); f.set('mode', b.dataset.mode);
     }); });
     document.getElementById('var').addEventListener('input', function (e) { f.set('variation', +e.target.value); });
     document.getElementById('remix').addEventListener('click', function () { f.remix(); });
