@@ -38,7 +38,7 @@ window.PortfolioReview = (function () {
      Original artwork remains unchanged in the case-study galleries. */
   function coverComposition(p) {
     var specs = {
-      'still-spring': { src: 'assets/still-spring/cover-figma-54-7.png', alt: 'Photographic mockup of the original Still Spring Coaching homepage on a laptop.', width: 1200, height: 750 },
+      'still-spring': { src: 'assets/still-spring/cover-devices.webp', alt: 'Still Spring Coaching homepage design shown on a desktop and a phone.', width: 1800, height: 1200 },
       'apollo': { src: 'assets/apollo/cover-figma-54-3.png', alt: 'Photographic auditorium mockup displaying original Apollo welcome-screen artwork.', width: 1200, height: 750 }
     };
     var spec = specs[p.slug];
