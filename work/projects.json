@@ -532,6 +532,66 @@
    "discipline": "Event and webinar pages",
    "media": [
     {
+     "id": "lyft-devices-event",
+     "src": "assets/lyft/lyft-devices-event.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Event landing page, desktop and mobile",
+     "alt": "Lyft: Event landing page, desktop and mobile",
+     "release": "published"
+    },
+    {
+     "id": "lyft-devices-photo",
+     "src": "assets/lyft/lyft-devices-photo.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Event landing page with photography, desktop and mobile",
+     "alt": "Lyft: Event landing page with photography, desktop and mobile",
+     "release": "published"
+    },
+    {
+     "id": "lyft-angled-grid",
+     "src": "assets/lyft/lyft-angled-grid.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Event and webinar page system, angled grid",
+     "alt": "Lyft: Event and webinar page system, angled grid",
+     "release": "published"
+    },
+    {
+     "id": "lyft-mobile-sequence",
+     "src": "assets/lyft/lyft-mobile-sequence.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Event page, mobile sequence",
+     "alt": "Lyft: Event page, mobile sequence",
+     "release": "published"
+    },
+    {
+     "id": "lyft-contact-sheet",
+     "src": "assets/lyft/lyft-contact-sheet.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Webinar page layouts, contact sheet",
+     "alt": "Lyft: Webinar page layouts, contact sheet",
+     "release": "published"
+    },
+    {
      "id": "lyft-new-1-4",
      "src": "assets/lyft/lyft-new-1-4.webp",
      "width": 1440,
@@ -568,7 +628,7 @@
      "release": "published"
     }
    ],
-   "cover": "lyft-new-1-2"
+   "cover": "lyft-devices-event"
   },
   {
    "slug": "guardant-health",
