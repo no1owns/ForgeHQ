@@ -16,7 +16,7 @@ const FIELD_TYPES = {
   yesno:     { label: 'Yes / No',        icon: 'Y/N', color: '#e879f9', hasPlaceholder: false, hasOptions: true },
   rating:    { label: 'Rating',          icon: '★',   color: '#fbbf24', hasPlaceholder: false },
   scale:     { label: 'Opinion Scale',   icon: '↔',   color: '#67e8f9', hasPlaceholder: false },
-  statement: { label: 'Statement',       icon: '✦',   color: '#e8ff47', hasPlaceholder: false, isContent: true },
+  statement: { label: 'Statement',       icon: '✦',   color: '#1F6B6B', hasPlaceholder: false, isContent: true },
   country:   { label: 'Country',         icon: '⊛',   color: '#22d3ee', hasPlaceholder: true  },
 };
 
@@ -1343,7 +1343,7 @@ function renderBuilder() {
 
   if (state.steps.length === 0) {
     const empty = document.createElement('div');
-    empty.style.cssText = 'text-align:center;color:#666;padding:40px 20px;font-size:13px;';
+    empty.style.cssText = 'text-align:center;color:var(--ink-mid);padding:40px 20px;font-size:13px;';
     empty.textContent = 'No steps yet — click "Add Step" to get started.';
     stepsList.appendChild(empty);
     return;
@@ -1561,7 +1561,7 @@ function renderPreview() {
     const tplHint = document.createElement('div');
     tplHint.className = 'preview-template-hint';
     const hintLabel = document.createElement('p');
-    hintLabel.textContent = 'Or jump-start with a template:';
+    hintLabel.textContent = 'Start from a template:';
     tplHint.appendChild(hintLabel);
     const grid = document.createElement('div');
     grid.className = 'preview-template-chips';
@@ -1623,7 +1623,7 @@ function renderPreview() {
 
     if (step.fields.length === 0) {
       const msg = document.createElement('p');
-      msg.style.cssText = 'color:#555;font-size:13px;font-style:italic;padding:12px 0;';
+      msg.style.cssText = 'color:var(--ink-mid);font-size:13px;font-style:italic;padding:12px 0;';
       msg.textContent = 'No fields in this step yet.';
       stepDiv.appendChild(msg);
     }
@@ -2009,44 +2009,44 @@ ${idx < state.steps.length - 1
   const progressCss  = buildExportProgressCss();
 
   return `<style>
-  .mfg-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;color:#1a1a1a;max-width:560px;margin:0 auto;padding:24px 0;${dirCss}}
+  .mfg-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;color:#1C1A17;max-width:560px;margin:0 auto;padding:24px 0;${dirCss}}
   ${progressCss}
   .mfg-step{display:none}
   .mfg-step.active{display:block}
   .mfg-field-group{margin-bottom:20px}
-  .mfg-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#111}
+  .mfg-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#1C1A17}
   .mfg-req{color:#c0392b;margin-left:3px}
-  .mfg-input{display:block;width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit;color:#1a1a1a;background:#fff;transition:border-color .15s;box-sizing:border-box}
-  .mfg-input:focus{outline:none;border-color:#333}
+  .mfg-input{display:block;width:100%;padding:10px 13px;border:1.5px solid #E0DEDB;border-radius:12px;font-size:15px;font-family:inherit;color:#1C1A17;background:#fff;accent-color:#1f6b6b;transition:border-color .15s,box-shadow .15s;box-sizing:border-box}
+  .mfg-input:focus{outline:none;border-color:#1f6b6b;box-shadow:0 0 0 3px rgba(31,107,107,0.10)}
   textarea.mfg-input{resize:vertical;min-height:90px}
-  select.mfg-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+  select.mfg-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236B685F'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
   .mfg-choice-group{display:flex;flex-direction:column;gap:10px}
   .mfg-choice-item{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
-  .mfg-choice-item input{accent-color:#333;width:16px;height:16px;cursor:pointer}
+  .mfg-choice-item input{accent-color:#1f6b6b;width:16px;height:16px;cursor:pointer}
   .mfg-yesno{display:flex;gap:12px}
-  .mfg-yesno-btn{flex:1;padding:14px;border:2px solid #ddd;border-radius:8px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#333;transition:all .15s}
-  .mfg-yesno-btn:hover,.mfg-yesno-btn.selected{border-color:#333;background:#333;color:#fff}
+  .mfg-yesno-btn{flex:1;padding:14px;border:1.5px solid #E0DEDB;border-radius:12px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#1C1A17;transition:all .15s}
+  .mfg-yesno-btn:hover,.mfg-yesno-btn.selected{border-color:#1f6b6b;background:rgba(31,107,107,0.07);color:#1f6b6b}
   .mfg-rating{display:flex;gap:4px}
-  .mfg-star{font-size:28px;color:#ddd;cursor:pointer;background:none;border:none;padding:0;line-height:1;transition:color .1s}
-  .mfg-star.on{color:#f5a623}
-  .mfg-scale-slider{width:100%;accent-color:#333;margin-bottom:6px}
+  .mfg-star{font-size:28px;color:#E0DEDB;cursor:pointer;background:none;border:none;padding:0;line-height:1;transition:color .1s}
+  .mfg-star.on{color:#C98B52}
+  .mfg-scale-slider{width:100%;accent-color:#1f6b6b;margin-bottom:6px}
   .mfg-scale-nums{display:flex;justify-content:space-between}
-  .mfg-scale-nums span{font-size:12px;color:#666}
+  .mfg-scale-nums span{font-size:12px;color:#6B685F}
   .mfg-scale-lbls{display:flex;justify-content:space-between;margin-top:4px}
-  .mfg-scale-lbls span{font-size:12px;color:#999;font-style:italic}
+  .mfg-scale-lbls span{font-size:12px;color:#A9A69F;font-style:italic}
   .mfg-statement{padding:4px 0 16px}
-  .mfg-statement p{font-size:16px;color:#444;line-height:1.6}
+  .mfg-statement p{font-size:16px;color:#6B685F;line-height:1.65}
   .mfg-nav{display:flex;gap:10px;margin-top:28px}
-  .mfg-btn{padding:11px 24px;border-radius:8px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:opacity .15s}
-  .mfg-btn-next,.mfg-btn-submit{background:#1a1a1a;color:#fff;border:none}
-  .mfg-btn-next:hover,.mfg-btn-submit:hover{opacity:.85}
-  .mfg-btn-back{background:transparent;color:#333;border:1.5px solid #ddd}
-  .mfg-btn-back:hover{background:#f5f5f5}
+  .mfg-btn{font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s,opacity .15s}
+  .mfg-btn-next,.mfg-btn-submit{background:#1f6b6b;color:#fff;border:none;padding:11px 28px;border-radius:100px}
+  .mfg-btn-next:hover,.mfg-btn-submit:hover{background:#1a5a5a}
+  .mfg-btn-back{background:transparent;color:#1C1A17;border:1.5px solid #E0DEDB;padding:11px 22px;border-radius:12px}
+  .mfg-btn-back:hover{background:#F3F2EF}
   .mfg-err{border-color:#c0392b!important}
   .mfg-err-msg{font-size:12px;color:#c0392b;margin-top:5px}
   .mfg-success{text-align:center;padding:48px 0}
-  .mfg-success h2{font-size:24px;font-weight:700;margin-bottom:10px}
-  .mfg-success p{color:#666;font-size:15px}
+  .mfg-success h2{font-size:24px;font-weight:700;margin-bottom:10px;color:#1f6b6b}
+  .mfg-success p{color:#6B685F;font-size:15px}
 </style>
 
 <div class="mfg-wrap" lang="${lang.code}"${lang.dir === 'rtl' ? ' dir="rtl"' : ''}>
