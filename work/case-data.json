@@ -462,10 +462,22 @@
      "caption": "Keynote screen exploration, arch pattern, placeholder copy."
     },
     {
-     "id": "apollo-019-s01",
+     "id": "apollo-direction-1",
      "status": "pass",
-     "kind": "Finished",
-     "caption": "Visual identity title slide, exploration."
+     "kind": "Exploration",
+     "caption": "Keynote screen direction one, annotated."
+    },
+    {
+     "id": "apollo-direction-2",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Keynote screen direction two, annotated."
+    },
+    {
+     "id": "apollo-direction-3",
+     "status": "pass",
+     "kind": "Exploration",
+     "caption": "Keynote screen direction three, with palette."
     },
     {
      "id": "apollo-020-s01",
@@ -490,24 +502,6 @@
      "status": "omit",
      "kind": "Finished",
      "caption": ""
-    },
-    {
-     "id": "apollo-loop-social",
-     "status": "pass",
-     "kind": "Finished",
-     "caption": "Looping social call-out slide."
-    },
-    {
-     "id": "apollo-loop-birthday",
-     "status": "pass",
-     "kind": "Finished",
-     "caption": "Looping celebration slide."
-    },
-    {
-     "id": "apollo-loop-candles",
-     "status": "pass",
-     "kind": "Finished",
-     "caption": "Looping celebration slide with arch motif."
     }
    ]
   },
