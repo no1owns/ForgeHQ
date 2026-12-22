@@ -64,6 +64,126 @@
    "discipline": "Campaign and brand graphics",
    "media": [
     {
+     "id": "gong-mosaic",
+     "src": "assets/gong/gong-mosaic.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Podcast, partner programme and product artwork, composed",
+     "alt": "Gong: Podcast, partner programme and product artwork, composed",
+     "release": "published"
+    },
+    {
+     "id": "gong-paper-mockup",
+     "src": "assets/gong/gong-paper-mockup.webp",
+     "width": 2400,
+     "height": 1800,
+     "source_width": 4096,
+     "source_height": 3072,
+     "fit": "contain",
+     "caption": "Discovery Call Cheat Sheet, printed mockup",
+     "alt": "Gong: Discovery Call Cheat Sheet, printed mockup",
+     "release": "published"
+    },
+    {
+     "id": "gong-cheat-sheet",
+     "src": "assets/gong/gong-cheat-sheet.webp",
+     "width": 1855,
+     "height": 2400,
+     "source_width": 3166,
+     "source_height": 4096,
+     "fit": "contain",
+     "caption": "Discovery Call Cheat Sheet, full artwork",
+     "alt": "Gong: Discovery Call Cheat Sheet, full artwork",
+     "release": "published"
+    },
+    {
+     "id": "gong-macos-window",
+     "src": "assets/gong/gong-macos-window.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Product walkthrough, macOS window",
+     "alt": "Gong: Product walkthrough, macOS window",
+     "release": "published"
+    },
+    {
+     "id": "gong-screen-share",
+     "src": "assets/gong/gong-screen-share.webp",
+     "width": 1200,
+     "height": 780,
+     "source_width": 1200,
+     "source_height": 780,
+     "fit": "contain",
+     "caption": "Screen-share interface artwork",
+     "alt": "Gong: Screen-share interface artwork",
+     "release": "published"
+    },
+    {
+     "id": "gong-swearing-page",
+     "src": "assets/gong/gong-swearing-page.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Editorial page built around a data finding",
+     "alt": "Gong: Editorial page built around a data finding",
+     "release": "published"
+    },
+    {
+     "id": "gong-slide-scatter",
+     "src": "assets/gong/gong-slide-scatter.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Data slide, scatter plot",
+     "alt": "Gong: Data slide, scatter plot",
+     "release": "published"
+    },
+    {
+     "id": "gong-slide-table",
+     "src": "assets/gong/gong-slide-table.webp",
+     "width": 1200,
+     "height": 629,
+     "source_width": 1200,
+     "source_height": 629,
+     "fit": "contain",
+     "caption": "Data slide, talk ratio",
+     "alt": "Gong: Data slide, talk ratio",
+     "release": "published"
+    },
+    {
+     "id": "gong-slide-sentiment",
+     "src": "assets/gong/gong-slide-sentiment.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Data slide, sentiment score",
+     "alt": "Gong: Data slide, sentiment score",
+     "release": "published"
+    },
+    {
+     "id": "gong-slide-technical",
+     "src": "assets/gong/gong-slide-technical.webp",
+     "width": 1200,
+     "height": 628,
+     "source_width": 1200,
+     "source_height": 628,
+     "fit": "contain",
+     "caption": "Data slide, topic time comparison",
+     "alt": "Gong: Data slide, topic time comparison",
+     "release": "published"
+    },
+    {
      "id": "gong-002",
      "src": "assets/gong/gong-002.webp",
      "width": 1200,
@@ -148,13 +268,25 @@
      "release": "published"
     }
    ],
-   "cover": "gong-002"
+   "cover": "gong-mosaic"
   },
   {
    "slug": "still-spring",
    "title": "Still Spring",
    "discipline": "Identity and website",
    "media": [
+    {
+     "id": "still-spring-devices",
+     "src": "assets/still-spring/still-spring-devices.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Homepage design across desktop and mobile",
+     "alt": "Still Spring: Homepage design across desktop and mobile",
+     "release": "published"
+    },
     {
      "id": "still-spring-002",
      "src": "assets/still-spring/still-spring-002.webp",
@@ -180,6 +312,42 @@
      "release": "published"
     },
     {
+     "id": "still-spring-type-colour",
+     "src": "assets/still-spring/still-spring-type-colour.webp",
+     "width": 1430,
+     "height": 1184,
+     "source_width": 1430,
+     "source_height": 1184,
+     "fit": "contain",
+     "caption": "Typography and colour directions, compared",
+     "alt": "Still Spring: Typography and colour directions, compared",
+     "release": "published"
+    },
+    {
+     "id": "still-spring-hero-concepts",
+     "src": "assets/still-spring/still-spring-hero-concepts.webp",
+     "width": 1536,
+     "height": 1024,
+     "source_width": 1536,
+     "source_height": 1024,
+     "fit": "contain",
+     "caption": "Alternative hero and mark concepts",
+     "alt": "Still Spring: Alternative hero and mark concepts",
+     "release": "published"
+    },
+    {
+     "id": "still-spring-direction-boards",
+     "src": "assets/still-spring/still-spring-direction-boards.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Direction boards for the website exploration",
+     "alt": "Still Spring: Direction boards for the website exploration",
+     "release": "published"
+    },
+    {
      "id": "still-spring-004",
      "src": "assets/still-spring/still-spring-004.webp",
      "width": 1361,
@@ -192,13 +360,73 @@
      "release": "published"
     }
    ],
-   "cover": "still-spring-002"
+   "cover": "still-spring-devices"
   },
   {
    "slug": "elation-health",
    "title": "Elation Health",
    "discipline": "Product marketing and print",
    "media": [
+    {
+     "id": "elation-ad-collage",
+     "src": "assets/elation-health/elation-ad-collage.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Display ad campaign, angled grid",
+     "alt": "Elation Health: Display ad campaign, angled grid",
+     "release": "published"
+    },
+    {
+     "id": "elation-landing-composite",
+     "src": "assets/elation-health/elation-landing-composite.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Campaign landing page, desktop and mobile",
+     "alt": "Elation Health: Campaign landing page, desktop and mobile",
+     "release": "published"
+    },
+    {
+     "id": "elation-landing-desktop",
+     "src": "assets/elation-health/elation-landing-desktop.webp",
+     "width": 1440,
+     "height": 1214,
+     "source_width": 1440,
+     "source_height": 1214,
+     "fit": "contain",
+     "caption": "Campaign landing page, desktop",
+     "alt": "Elation Health: Campaign landing page, desktop",
+     "release": "published"
+    },
+    {
+     "id": "elation-landing-mobile-sequence",
+     "src": "assets/elation-health/elation-landing-mobile-sequence.webp",
+     "width": 1800,
+     "height": 1200,
+     "source_width": 1800,
+     "source_height": 1200,
+     "fit": "contain",
+     "caption": "Campaign landing page, mobile sequence",
+     "alt": "Elation Health: Campaign landing page, mobile sequence",
+     "release": "published"
+    },
+    {
+     "id": "elation-thank-you-desktop",
+     "src": "assets/elation-health/elation-thank-you-desktop.webp",
+     "width": 1440,
+     "height": 1024,
+     "source_width": 1440,
+     "source_height": 1024,
+     "fit": "contain",
+     "caption": "Campaign thank-you page, desktop",
+     "alt": "Elation Health: Campaign thank-you page, desktop",
+     "release": "published"
+    },
     {
      "id": "elation-1-3491",
      "src": "assets/elation-health/elation-1-3491.webp",
@@ -296,7 +524,7 @@
      "release": "published"
     }
    ],
-   "cover": "elation-1-3491"
+   "cover": "elation-ad-collage"
   },
   {
    "slug": "lyft",
